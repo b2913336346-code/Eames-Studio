@@ -1,0 +1,28 @@
+import fs from 'node:fs/promises';
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const paragraphs = text => String(text ?? '').split(/\n\s*\n/).map(part => '<p>'+escape(part).replace(/\n/g,'<br>')+'</p>').join('');
+async function entries(kind) {
+  const names = await fs.readdir('content/'+kind);
+  const values = await Promise.all(names.filter(name=>name.endsWith('.json')).map(async name=>{
+    const value=JSON.parse(await fs.readFile('content/'+kind+'/'+name,'utf8'));
+    value.slug=name.slice(0,-5);
+    return value;
+  }));
+  return values.filter(value=>value.published===true);
+}
+const template=await fs.readFile('src/index.html','utf8');
+const projects=(await entries('projects')).sort((a,b)=>a.order-b.order);
+const articles=(await entries('articles')).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+await fs.rm('dist',{recursive:true,force:true});
+await fs.mkdir('dist/articles',{recursive:true});
+await fs.cp('public','dist',{recursive:true});
+const projectHTML=projects.map(item=>'<article id="'+escape(item.slug)+'">'+(item.cover?'<img style="width:100%;height:auto" src="'+escape(item.cover)+'" alt="">':'')+'<div class="meta">'+escape(item.company)+'</div><h3>'+escape(item.title)+'</h3><p>'+escape(item.summary)+'</p><details><summary>阅读项目复盘</summary>'+paragraphs(item.body)+'</details></article>').join('');
+const articleHTML='<section class="writing" id="writing"><div class="kicker">WRITING</div><h2>边做，边写。</h2>'+articles.map(item=>'<a class="article-row" href="articles/'+encodeURIComponent(item.slug)+'.html"><span>'+escape(item.category)+'</span><h3>'+escape(item.title)+'</h3><time datetime="'+escape(item.date)+'">'+escape(item.date)+'</time><span>↗</span></a>').join('')+(articles.length?'':'<p class="empty-writing">文章整理中。</p>')+'</section>';
+const css='<style>.writing{padding:70px 7%;border-top:1px solid #e6e7ea}.writing h2{font-size:44px;margin:12px 0 30px}.article-row{display:grid;grid-template-columns:96px 1fr 110px 24px;gap:24px;align-items:center;border-top:1px solid #e0e3e7;padding:24px 0}.article-row h3{font:400 24px/1.5 Georgia,SimSun,serif;margin:0}.article-row>span,.article-row time,.empty-writing{color:#707581;font-size:13px}.article-row:hover h3{color:#2b8bf2}@media(max-width:700px){.article-row{grid-template-columns:1fr auto;gap:6px}.article-row h3{grid-column:1;grid-row:2;font-size:21px}.article-row time{grid-column:1;grid-row:3}.article-row>span:last-child{grid-column:2;grid-row:2}}</style>';
+await fs.writeFile('dist/index.html',template.replace('{{PROJECTS}}',projectHTML).replace('{{ARTICLES}}',articleHTML).replace('</head>',css+'</head>').replace('</style><main', '</style>'+css+'<main'));
+for(const article of articles){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(article.date))throw Error('文章日期格式应为 YYYY-MM-DD');
+  const page='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(article.title)+' · 卜文旭</title><style>body{margin:0;color:#20242c;font:17px/1.9 Arial,sans-serif}main{max-width:760px;padding:40px 24px 100px;margin:auto}a{color:#2378cd}h1{font:400 36px/1.4 Georgia,SimSun,serif}time{color:#7b7f8a;font-size:14px}p{white-space:normal;overflow-wrap:anywhere}img{max-width:100%}</style><main><a href="../index.html#writing">← 返回文章列表</a><h1>'+escape(article.title)+'</h1><time datetime="'+escape(article.date)+'">'+escape(article.date)+'</time>'+paragraphs(article.body)+'</main></html>';
+  await fs.writeFile('dist/articles/'+article.slug+'.html',page);
+}
+console.log('Built '+projects.length+' projects and '+articles.length+' articles');

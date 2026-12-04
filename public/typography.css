@@ -1,0 +1,148 @@
+/* Shared type scale for the portfolio and its reading pages. */
+:root {
+  --serif: "Newsreader", "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+  --sans: "Inter Tight", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --display-size: clamp(2rem, 1.55rem + 2.1vw, 3.5rem);
+  --section-size: clamp(1.75rem, 1.45rem + 1.35vw, 2.625rem);
+  --project-size: clamp(1.3125rem, 1.16rem + .66vw, 1.8125rem);
+  --list-size: clamp(1.125rem, 1.03rem + .43vw, 1.4375rem);
+  --body-size: 1rem;
+  --ui-size: .875rem;
+  --caption-size: .8125rem;
+}
+
+body {
+  font-family: var(--sans);
+  font-size: var(--body-size);
+  letter-spacing: normal;
+  line-break: strict;
+}
+
+.intro h1, .projects h2, .writing h2, .credentials h2, .night h2,
+.workgrid h3, .article-row h3, .signature > a, .reading h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+
+.intro h1 {
+  font-size: var(--display-size);
+  line-height: 1.35;
+  margin-top: .65rem;
+}
+
+.by, .kicker, .meta, .article-row > span, .article-row time, .footer-base {
+  font-size: var(--caption-size);
+  line-height: 1.55;
+}
+
+.kicker {
+  font-size: .75rem;
+  letter-spacing: .12em;
+}
+
+.hero-links, .workgrid summary, .older summary, .night a, .site-footer {
+  font-size: var(--ui-size);
+  line-height: 1.6;
+}
+
+header small {
+  font-size: .75rem;
+  line-height: 1.6;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+
+.projects h2, .writing h2, .credentials h2, .night h2 {
+  font-size: var(--section-size);
+  line-height: 1.28;
+}
+
+.projects h2, .writing h2, .credentials h2 {
+  margin: .4rem 0 clamp(1.5rem, 2.3vw, 2rem);
+}
+
+.workgrid h3 {
+  font-size: var(--project-size);
+  line-height: 1.43;
+  margin: .65rem 0;
+}
+
+.bio, .workgrid p, .credentials dd {
+  font-size: var(--body-size);
+  line-height: 1.85;
+}
+
+.bio {
+  max-width: 38em;
+  margin-top: 1rem;
+}
+
+.credentials dt {
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+.article-row {
+  grid-template-columns: 6rem minmax(0, 1fr) 6.5rem 1.5rem;
+}
+
+.article-row h3 {
+  font-size: var(--list-size);
+  line-height: 1.48;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.article-row time, .reading time { font-variant-numeric: tabular-nums; }
+.night p { font-size: var(--ui-size); line-height: 1.7; }
+.signature > a { font-size: 1.5rem; line-height: 1.35; }
+
+.reading {
+  box-sizing: content-box;
+  max-width: 38em;
+  margin: auto;
+  padding: clamp(1.75rem, 4vw, 3.75rem) clamp(1.125rem, 4vw, 2rem) 5rem;
+  font-size: clamp(1rem, .97rem + .15vw, 1.0625rem);
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.reading h1 {
+  font-size: var(--section-size);
+  line-height: 1.4;
+  margin: 1.5rem 0 .6rem;
+}
+
+.reading > a { font-size: var(--ui-size); color: #1967ae; }
+.reading time { display: block; font-size: var(--caption-size); color: #606571; margin-bottom: 1.8rem; }
+.reading p { margin: 0 0 1.1em; }
+.reading img { max-width: 100%; }
+
+@media (max-width: 700px) {
+  .article-row { grid-template-columns: minmax(0, 1fr) auto; }
+}
+
+/* Section rhythm and project density */
+header { height: clamp(310px, 31vw, 490px); }
+.projects, .writing, .credentials { padding-block: clamp(2.25rem, 3.6vw, 3.5rem); }
+.workgrid { row-gap: clamp(1rem, 2vw, 1.75rem); }
+.workgrid article { padding: 1rem 0 0; }
+.project-copy > p { margin: .55rem 0; }
+.workgrid summary { padding: .45rem 0; }
+.article-row { padding-block: clamp(.95rem, 1.4vw, 1.25rem); }
+.older summary { padding: .875rem 1rem; }
+.night { height: clamp(245px, 24vw, 340px); }
+.footer-grid { padding-block: 2.15rem 1.75rem; }
+@media (min-width: 701px) {
+  .workgrid article:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 6%;
+    align-items: start;
+  }
+  .workgrid article:last-child:nth-child(odd) > img { grid-column: 1 / -1; }
+  .workgrid article:last-child:nth-child(odd) .project-copy > p { margin-top: 0; }
+}

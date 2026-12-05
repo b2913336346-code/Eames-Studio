@@ -10,7 +10,7 @@ content:
     filename: "{primary}.json"
     fields:
       - { name: title, label: 标题, type: string, required: true }
-      - { name: category, label: 分类, type: string }
+      - { name: category, label: 文章板块, type: select, required: true, options: { values: ["AI 产品设计","模型选型与评测","AI 工作流与应用部署","Vibe Coding 实践"] } }
       - name: date
         label: 文章日期
         type: date

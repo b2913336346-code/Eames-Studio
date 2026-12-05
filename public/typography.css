@@ -146,3 +146,15 @@ header { height: clamp(310px, 31vw, 490px); }
   .workgrid article:last-child:nth-child(odd) > img { grid-column: 1 / -1; }
   .workgrid article:last-child:nth-child(odd) .project-copy > p { margin-top: 0; }
 }
+
+.project-detail-scroll {
+  max-height: min(42vh, 22rem);
+  max-height: min(42svh, 22rem);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  padding-inline-end: .75rem;
+}
+.project-detail-scroll > :first-child { margin-top: 0; }
+.project-detail-scroll > :last-child { margin-bottom: 0; }
+.project-detail-scroll:focus-visible { outline: 2px solid #2378cd; outline-offset: 2px; }

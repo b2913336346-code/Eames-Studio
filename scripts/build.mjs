@@ -16,7 +16,12 @@ const articles=(await entries('articles')).sort((a,b)=>String(b.date).localeComp
 await fs.rm('dist',{recursive:true,force:true});
 await fs.mkdir('dist/articles',{recursive:true});
 await fs.cp('public','dist',{recursive:true});
-const projectHTML=projects.map(item=>'<article id="'+escape(item.slug)+'">'+(item.cover?'<img style="width:100%;height:auto" src="'+escape(item.cover)+'" alt="">':'')+'<div class="project-heading"><div class="meta">'+escape(item.company)+'</div><h3>'+escape(item.title)+'</h3></div><div class="project-copy"><p>'+escape(item.summary)+'</p>'+(item.body?.trim()?'<details><summary>查看项目详情</summary>'+paragraphs(item.body)+'</details>':'')+'</div></article>').join('');
+const projectCard=item=>'<article id="'+escape(item.slug)+'">'+(item.cover?'<img style="width:100%;height:auto" src="'+escape(item.cover)+'" alt="">':'')+'<div class="project-heading"><div class="meta">'+escape(item.company)+'</div><h3>'+escape(item.title)+'</h3></div><div class="project-copy"><p>'+escape(item.summary)+'</p>'+(item.body?.trim()?'<details><summary>查看项目详情</summary>'+paragraphs(item.body)+'</details>':'')+'</div></article>';
+const projectHTML=['工作项目','Vibe Coding 项目'].map(category=>{
+  const cards=projects.filter(item=>(item.category || 'Vibe Coding 项目')===category);
+  if (!cards.length) return '';
+  return '<div class="project-group"><h3 class="group-title">'+category+'</h3><div class="workgrid">'+cards.map(projectCard).join('')+'</div></div>';
+}).join('');
 const footerProjects=projects.map(item=>{
   const label=item.footerTitle?.trim() || String(item.title ?? '').split(' · ')[0];
   return '<a href="#'+encodeURIComponent(item.slug)+'">'+escape(label)+'</a>';

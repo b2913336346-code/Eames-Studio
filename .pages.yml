@@ -26,6 +26,14 @@ content:
     filename: "{primary}.json"
     fields:
       - { name: title, label: 项目名称, type: string, required: true }
+      - name: category
+        label: 项目分类
+        type: select
+        required: true
+        default: Vibe Coding 项目
+        options:
+          values: ["工作项目", "Vibe Coding 项目"]
+      - { name: footerTitle, label: 页脚短名称, type: string }
       - { name: company, label: 公司与方向, type: string }
       - { name: cover, label: 封面, type: image }
       - { name: summary, label: 项目简介, type: text }

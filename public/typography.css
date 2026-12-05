@@ -158,3 +158,7 @@ header { height: clamp(310px, 31vw, 490px); }
 .project-detail-scroll > :first-child { margin-top: 0; }
 .project-detail-scroll > :last-child { margin-bottom: 0; }
 .project-detail-scroll:focus-visible { outline: 2px solid #2378cd; outline-offset: 2px; }
+
+.project-copy .project-hide, .project-copy details[open] .project-show { display:none; }
+.project-copy details[open] .project-hide { display:inline; }
+.project-detail-scroll { border-inline-start:2px solid #bdc8d5; padding-inline-start:12px; }

@@ -1,6 +1,13 @@
 import fs from 'node:fs/promises';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const paragraphs = text => String(text ?? '').split(/\n\s*\n/).map(part => '<p>'+escape(part).replace(/\n/g,'<br>')+'</p>').join('');
+function articleBody(body) {
+  return String(body ?? '').split(/\n\s*\n/).map(part => {
+    const image = part.trim().match(/^!\[([^\]]*)\]\((\/uploads\/articles\/[\w.-]+)\)$/);
+    if (!image) return paragraphs(part);
+    return '<figure style="margin:1.5em 0"><img loading="lazy" decoding="async" style="display:block;max-width:100%;height:auto;margin:auto" src="'+escape(image[2])+'" alt="'+escape(image[1])+'"></figure>';
+  }).join('');
+}
 async function entries(kind) {
   const names = await fs.readdir('content/'+kind);
   const values = await Promise.all(names.filter(name=>name.endsWith('.json')).map(async name=>{
@@ -32,7 +39,7 @@ const css='<style>.older summary{list-style:none;cursor:pointer;color:#2378cd;te
 await fs.writeFile('dist/index.html',template.replace('{{PROJECTS}}',projectHTML).replace('{{ARTICLES}}',articleHTML).replace('{{FOOTER_PROJECTS}}',footerProjects).replace('</head>',css+'</head>').replace('</style><main', '</style>'+css+'<main'));
 for(const article of articles){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(article.date))throw Error('文章日期格式应为 YYYY-MM-DD');
-  const page='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(article.title)+' · 卜文旭</title><link rel="stylesheet" href="../typography.css"><style>body{margin:0;color:#20242c}</style><main class="reading"><a href="../index.html#writing">← 返回文章列表</a><h1>'+escape(article.title)+'</h1><time datetime="'+escape(article.date)+'">'+escape(article.date)+'</time>'+paragraphs(article.body)+'</main></html>';
+  const page='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escape(article.title)+' · 卜文旭</title><link rel="stylesheet" href="../typography.css"><style>body{margin:0;color:#20242c}</style><main class="reading"><a href="../index.html#writing">← 返回文章列表</a><h1>'+escape(article.title)+'</h1><time datetime="'+escape(article.date)+'">'+escape(article.date)+'</time>'+articleBody(article.body)+'</main></html>';
   await fs.writeFile('dist/articles/'+article.slug+'.html',page);
 }
 console.log('Built '+projects.length+' projects and '+articles.length+' articles');

@@ -118,6 +118,7 @@
     }
     .split-word-inner {
       display: inline-block;
+      white-space: nowrap;
       will-change: opacity, filter, transform;
     }
 
@@ -2113,8 +2114,12 @@
       }
       const el = document.querySelector(selector);
       if (!el) return;
-      if (lenis) lenis.scrollTo(el, { offset: -24 });
-      else el.scrollIntoView({ behavior: 'smooth' });
+      const headerOffset = window.innerWidth < 1024 ? -76 : -24;
+      if (lenis) lenis.scrollTo(el, { offset: headerOffset });
+      else {
+        const y = el.getBoundingClientRect().top + window.scrollY + headerOffset;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
     }
 
     document.querySelectorAll('[data-nav]').forEach(link => {

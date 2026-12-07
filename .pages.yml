@@ -282,6 +282,11 @@
           "name": "body",
           "label": "正文",
           "type": "rich-text"
+        },
+        {
+          "name": "source",
+          "label": "原始发布链接（可选）",
+          "type": "string"
         }
       ]
     },

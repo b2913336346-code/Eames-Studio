@@ -1,0 +1,50 @@
+{
+  "title": "Eames Book · 书籍式交互作品集",
+  "slug": "eames-book",
+  "description": "尝试把职业经历、项目和成长日志组织成一本可翻阅的网页书，通过封面开合、章节导航和书页阅读探索个人作品集的叙事方式。",
+  "category": "Web 应用",
+  "status": "archived",
+  "cover": "",
+  "gallery": [],
+  "features": [
+    "打开封面",
+    "选择章节",
+    "翻页阅读"
+  ],
+  "aiTools": [],
+  "techStack": [
+    "Astro",
+    "TypeScript",
+    "Markdown / MDX"
+  ],
+  "demoUrl": "",
+  "sourceUrl": "",
+  "startDate": "",
+  "endDate": "",
+  "isOngoing": false,
+  "createdDate": "",
+  "publishDate": "",
+  "updatedDate": "",
+  "featured": true,
+  "sortOrder": 5,
+  "developmentProcess": {
+    "idea": "### 探索目标\n\n希望访客像翻阅一本书一样了解我的经历与作品，因此将个人资料、职业经历、项目和日志编排为连续章节，探索内容顺序与书籍交互之间的关系。",
+    "implementation": "### 实现与验证\n\n基于 Astro、TypeScript 和 Markdown/MDX 组织页面与内容，采用静态构建。围绕开合状态、翻页、媒体阅读及异常恢复迭代，并对桌面和手机视口的章内滚动、刷新位置恢复与章节切换进行验证。",
+    "result": "### 已完成的体验\n\n实现硬封面开合、软纸三维翻页、拖动惯性与跨章跳转，配合章节索引组织内容。项目章节采用左侧固定索引、右侧滚动阅读，并提供图片放大、视频播放和阅读位置恢复。手机端采用单列阅读布局。\n\n### 阶段记录\n\n完成了可翻阅的网页作品集，记录从内容编排、视觉实现到桌面和手机阅读体验调试的过程。"
+  },
+  "body": "",
+  "tags": [],
+  "draft": false,
+  "legacyImport": {
+    "filename": "eames-book.json",
+    "company": "个人交互探索 · 网页作品集",
+    "category": "Vibe Coding 项目",
+    "originalPublished": true,
+    "originalOrder": 5,
+    "originalBody": "探索目标\n希望访客像翻阅一本书一样了解我的经历与作品，因此将个人资料、职业经历、项目和日志编排为连续章节，探索内容顺序与书籍交互之间的关系。\n\n已完成的体验\n实现硬封面开合、软纸三维翻页、拖动惯性与跨章跳转，配合章节索引组织内容。项目章节采用左侧固定索引、右侧滚动阅读，并提供图片放大、视频播放和阅读位置恢复。手机端采用单列阅读布局。\n\n实现与验证\n基于 Astro、TypeScript 和 Markdown/MDX 组织页面与内容，采用静态构建。围绕开合状态、翻页、媒体阅读及异常恢复迭代，并对桌面和手机视口的章内滚动、刷新位置恢复与章节切换进行验证。\n\n阶段记录\n完成了可翻阅的网页作品集，记录从内容编排、视觉实现到桌面和手机阅读体验调试的过程。",
+    "visual": "打开封面\n选择章节\n翻页阅读",
+    "detailTitle": "交互细节",
+    "detailNote": "桌面端可以拖动书页、通过索引跨章跳转。手机端采用单列阅读，再次打开时可恢复阅读位置。",
+    "sourceSHA256": "cb19987028aada81e89323f33e3acded5c3480989915e236be57786c27146af4"
+  }
+}

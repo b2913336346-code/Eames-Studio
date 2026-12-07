@@ -1,10 +1,10 @@
 {
-  "checks": 16,
+  "checks": 18,
   "result": {
-    "pages": 5,
+    "pages": 30,
     "projects": 3,
-    "thoughts": 0,
-    "vibes": 0,
+    "thoughts": 21,
+    "vibes": 4,
     "out": "D:\\成长\\个人网站维护V2\\dist"
   },
   "fixtures": "仅 .test-output，永不发布",

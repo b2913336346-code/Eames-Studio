@@ -1,0 +1,25 @@
+{
+  "title": "企业要好 AI，别急接模型，先整理好数据！",
+  "slug": "xhs-6b004c29000000001603feba",
+  "type": "thought",
+  "category": "AI 工作流与应用部署",
+  "description": "如果不先整理，就直接交给 AI 检索，很容易出现找不到、找错或者答非所问的情况。",
+  "body": "![配图 1](/assets/uploads/articles/xhs-6b004c29000000001603feba-1.jpg)\n\n![配图 2](/assets/uploads/articles/xhs-6b004c29000000001603feba-2.jpg)\n\n![配图 3](/assets/uploads/articles/xhs-6b004c29000000001603feba-3.jpg)\n\n![配图 4](/assets/uploads/articles/xhs-6b004c29000000001603feba-4.jpg)\n\n![配图 5](/assets/uploads/articles/xhs-6b004c29000000001603feba-5.jpg)\n\n很多企业想要引入 AI，第一反应就是：\n\n买一个大模型、搭建知识库、接入企业内部资料。\n\n但有一个问题经常被忽略：\n\n如果企业自己的数据本身就很混乱，AI 又怎么能准确找到答案？\n\n📌 为什么数据治理很重要？\n\n假设一家企业有几十万条历史业务数据：\n\n数据格式不统一\n\n存在重复记录\n\n重要信息没有分类\n\n历史资料缺少标签\n\n同一个问题可能有多个不同答案\n\n如果不先整理，就直接交给 AI 检索，很容易出现找不到、找错或者答非所问的情况。\n\n📌 企业应该怎么做？\n\n① 数据盘点：明确企业有哪些数据，分别存在哪里。\n\n② 数据清洗：处理错误、重复和无效信息。\n\n③ 数据分类：按照业务场景和内容建立分类与标签。\n\n④ 接入 AI：将整理好的数据接入知识库或检索系统。\n\n⑤ 效果验证：使用真实业务问题测试答案准确性、查准率和召回率。\n\n📌 还有一个容易忽略的问题：\n\n企业 AI 不只是需要模型，还需要把企业自己的经验沉淀下来。\n\n例如：\n\n历史业务案例\n\n客户服务话术\n\n行业知识\n\n员工的专业判断标准\n\n这些内容可以整理成知识库或 Agent Skill，帮助 AI 更好地完成具体工作。\n\n💡 最后总结：\n\n企业 AI 落地，不是简单地接入一个大模型，而是让数据、业务规则、专业经验和 AI 能力真正结合起来。\n\n#深圳且曼Ai产品经理就业班[话题]# #求职[话题]# #就业[话题]# #AI[话题]# #实习[话题]# #企业赋能[话题]# #howto用好AI[话题]# #AIAgent [话题]# I#企业AI[话题]# #AI落地[话题]#\n",
+  "cover": "",
+  "createdDate": "",
+  "publishDate": "",
+  "updatedDate": "",
+  "tags": [],
+  "series": "",
+  "featured": false,
+  "draft": true,
+  "sortOrder": 0,
+  "source": "https://www.xiaohongshu.com/explore/6b004c29000000001603feba",
+  "legacyImport": {
+    "filename": "xhs-6b004c29000000001603feba.json",
+    "originalCategory": "AI 工作流与应用部署",
+    "originalDate": "",
+    "originalPublished": false,
+    "sourceSHA256": "d7dc6a76a51772ed4d7086d7a74433d6c5afed0b8751a13a78a6335833f05e91"
+  }
+}

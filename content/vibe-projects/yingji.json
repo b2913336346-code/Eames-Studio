@@ -1,0 +1,54 @@
+{
+  "title": "影迹 · Android 观影记录与 AI 推荐",
+  "slug": "yingji",
+  "description": "将观影记录、观看状态、分类标签和个人习惯放在同一款应用中，并基于真实影视资料与偏好摘要探索个性化推荐。",
+  "category": "Android 应用",
+  "status": "in_progress",
+  "cover": "",
+  "gallery": [],
+  "features": [
+    "记录观影",
+    "整理偏好",
+    "确认画像",
+    "获取推荐"
+  ],
+  "aiTools": [],
+  "techStack": [
+    "Kotlin",
+    "Jetpack Compose",
+    "MVVM",
+    "Room",
+    "Coroutines / Flow",
+    "DeepSeek API"
+  ],
+  "demoUrl": "",
+  "sourceUrl": "",
+  "startDate": "",
+  "endDate": "",
+  "isOngoing": true,
+  "createdDate": "",
+  "publishDate": "",
+  "updatedDate": "",
+  "featured": true,
+  "sortOrder": 3,
+  "developmentProcess": {
+    "idea": "### 产品出发点\n\n围绕记录观影经历、整理观影习惯和寻找下一部作品的需求，个人开发 Android 应用，串联作品管理、分类标签、观看状态与影视推荐。",
+    "implementation": "### 实现与技术\n\n采用 Kotlin、Jetpack Compose、MVVM、Room 与 Coroutines / Flow，接入 DeepSeek API。个性化推荐前展示本次使用的画像摘要，由用户确认后发起请求。\n\n### 推荐链路\n\n通过影视资料网关读取 TMDB 候选及详情，由模型提供推荐方向和筛选条件，应用在本地完成候选筛选与排序。针对资料获取失败或缺少有效候选的情况提供明确反馈，持续完善网络异常与数据源验证。",
+    "result": "### 公开交付\n\n项目源码和版本安装包已发布到 GitHub。开发版本保留 Mock 测试模式，用于验证交互和异常流程。"
+  },
+  "body": "",
+  "tags": [],
+  "draft": false,
+  "legacyImport": {
+    "filename": "yingji.json",
+    "company": "个人开发 · 已实现并持续迭代",
+    "category": "Vibe Coding 项目",
+    "originalPublished": true,
+    "originalOrder": 3,
+    "originalBody": "产品出发点\n围绕记录观影经历、整理观影习惯和寻找下一部作品的需求，个人开发 Android 应用，串联作品管理、分类标签、观看状态与影视推荐。\n\n实现与技术\n采用 Kotlin、Jetpack Compose、MVVM、Room 与 Coroutines / Flow，接入 DeepSeek API。个性化推荐前展示本次使用的画像摘要，由用户确认后发起请求。\n\n推荐链路\n通过影视资料网关读取 TMDB 候选及详情，由模型提供推荐方向和筛选条件，应用在本地完成候选筛选与排序。针对资料获取失败或缺少有效候选的情况提供明确反馈，持续完善网络异常与数据源验证。\n\n公开交付\n项目源码和版本安装包已发布到 GitHub。开发版本保留 Mock 测试模式，用于验证交互和异常流程。",
+    "visual": "记录观影\n整理偏好\n确认画像\n获取推荐",
+    "detailTitle": "推荐怎么生成？",
+    "detailNote": "先展示本次使用的偏好摘要，由用户确认。应用结合真实影视资料筛选候选作品，再给出推荐。",
+    "sourceSHA256": "d394d58515f33309fd0c4b3b845a2950e5d845c5e69ec879ecd53d7ea109bff0"
+  }
+}

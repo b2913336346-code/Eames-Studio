@@ -15,7 +15,7 @@
 ## 时间编辑
 项目开始/结束时间保存为 YYYY-MM，原履历仅有年月。CMS 日期控件显示每月 1 日作为选择载体，保存只保留年月，不表示已知具体日期。项目展示时间为手工覆盖字段；要让起止时间变化自动显示，请清空展示时间。进行中项目允许结束时间为空。
 
-文章创建、发布、更新时间以及作品五类时间全部可手工编辑。日期按 YYYY-MM-DD 存储，无时区换算；正文修改不会自动改写日期。历史文章请保留原 publishDate，手工填写 updatedDate。无效日期会阻止构建并给出文件标识；已发布文章/作品必须有 publishDate。
+文章创建、发布、更新时间以及作品五类时间全部可手工编辑。日期按 YYYY-MM-DD 存储，无时区换算；正文修改不会自动改写日期。历史文章请保留原 publishDate，手工填写 updatedDate。无效日期会阻止构建并给出文件标识；已发布文章必须有 publishDate；历史作品的未知日期可以留空，页面不显示空日期。无日期作品仍进入作品列表和归档，但暂不进入 RSS。
 
 ## 正文、过程与图片
 正文和五部分开发过程使用富文本编辑器，来源模式可直接编辑 Markdown；JSON 中 body 仍是 Markdown 字符串。支持标题、列表、引用、代码、表格、图片等。原始 HTML 不执行。
@@ -35,3 +35,9 @@ https://pagescms.org/docs/configuration/content/formats/
 https://pagescms.org/docs/configuration/fields/
 https://pagescms.org/docs/configuration/fields/date/
 https://pagescms.org/docs/configuration/media/
+
+## 本次旧站内容导入（2026-12-07）
+
+32 篇文章/笔记已整理到「思考与文章」，其中 21 篇公开、11 篇草稿；4 个个人作品整理到「Vibe Coding」。117 张配图在媒体库的 articles 目录。保留旧站最新正文、分类、发布时间和发布状态。
+
+后台修改正文、分类、日期或草稿开关后保存即可，不需要修改网页代码。技术栈字段仍会展示，在线体验和源码跳转按钮已移除。开发分支同步状态见 LEGACY_CONTENT_IMPORT_REPORT.md。

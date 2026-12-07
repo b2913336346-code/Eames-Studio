@@ -1,0 +1,43 @@
+{
+  "title": "网页计算器交互练习",
+  "slug": "calculator-playground",
+  "description": "在极简个人页面中实现加减乘除、小数、百分比和清空等操作，用小工具练习网页结构、状态管理与即时反馈。",
+  "category": "开发实验",
+  "status": "completed",
+  "cover": "/assets/uploads/vibe/calculator-playground.svg",
+  "gallery": [],
+  "features": [
+    "基础四则运算",
+    "小数与百分比",
+    "正负切换与清空",
+    "即时结果反馈"
+  ],
+  "aiTools": [],
+  "techStack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "demoUrl": "",
+  "sourceUrl": "",
+  "startDate": "",
+  "endDate": "",
+  "isOngoing": false,
+  "createdDate": "",
+  "publishDate": "",
+  "updatedDate": "2026-12-07",
+  "featured": false,
+  "sortOrder": 10,
+  "developmentProcess": {
+    "idea": "从边界清楚的小工具开始，实践从页面布局到交互逻辑的完整开发过程。",
+    "productDesign": "将结果显示区与按键区域分开，用按钮样式区分数字、运算和辅助操作。",
+    "implementation": "使用原生网页技术组织计算状态、输入和运算结果，没有后端或模型服务依赖。",
+    "result": "完成可在浏览器运行的计算器页面，作为基础交互与开发练习归档展示。"
+  },
+  "body": "",
+  "tags": [
+    "交互练习",
+    "前端基础"
+  ],
+  "draft": false
+}

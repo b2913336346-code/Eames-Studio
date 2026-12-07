@@ -1,0 +1,42 @@
+{
+  "title": "会员权益展示交互练习",
+  "slug": "membership-prototype",
+  "description": "围绕多服务权益的发现与查看，整理分类导航、权益卡片、详情弹层和账户状态等移动端交互。",
+  "category": "交互原型",
+  "status": "completed",
+  "cover": "/assets/uploads/vibe/membership-prototype.svg",
+  "gallery": [],
+  "features": [
+    "权益分类与服务切换",
+    "详情弹层",
+    "账户演示状态",
+    "移动端布局适配"
+  ],
+  "aiTools": [],
+  "techStack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "demoUrl": "",
+  "sourceUrl": "",
+  "startDate": "",
+  "endDate": "",
+  "isOngoing": false,
+  "createdDate": "",
+  "publishDate": "",
+  "updatedDate": "2026-12-07",
+  "featured": false,
+  "sortOrder": 9,
+  "developmentProcess": {
+    "idea": "权益内容较多时，用户需要快速理解包含哪些服务、如何查看详情，因此以信息分组和清晰入口为重点进行界面练习。",
+    "productDesign": "围绕分类、服务卡片、详情和账户状态组织导航，通过展开和弹层逐层呈现信息。",
+    "implementation": "使用原生 HTML、CSS 和 JavaScript 编写移动端静态演示页面，素材由本地文件提供。",
+    "result": "完成视觉与交互练习。作品介绍采用通用权益场景，不展示具体联名机构，也不提供真实权益领取、购买或账号绑定服务。"
+  },
+  "body": "",
+  "tags": [
+    "交互练习"
+  ],
+  "draft": false
+}

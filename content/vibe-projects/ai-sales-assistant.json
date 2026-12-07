@@ -1,0 +1,44 @@
+{
+  "title": "AI 销售协作助手原型",
+  "slug": "ai-sales-assistant",
+  "description": "将沟通记录、客户需求整理、知识辅助和跟进报告串成轻量工作流，通过人工确认控制生成内容的使用与共享。",
+  "category": "AI 工作流",
+  "status": "in_progress",
+  "cover": "/assets/uploads/vibe/ai-sales-assistant.png",
+  "gallery": [],
+  "features": [
+    "沟通信息采集",
+    "需求结构化",
+    "跟进建议与报告",
+    "人工确认与授权共享"
+  ],
+  "aiTools": [],
+  "techStack": [
+    "HTML",
+    "CSS",
+    "JavaScript"
+  ],
+  "demoUrl": "",
+  "sourceUrl": "",
+  "startDate": "",
+  "endDate": "",
+  "isOngoing": true,
+  "createdDate": "",
+  "publishDate": "",
+  "updatedDate": "2026-12-07",
+  "featured": true,
+  "sortOrder": 2,
+  "developmentProcess": {
+    "idea": "销售沟通中的信息往往分散在文字、录音和截图中，会后整理与跨角色交接存在重复劳动，因此探索轻量的信息整理助手。",
+    "productDesign": "围绕沟通采集、需求分析、资料查询、跟进建议与报告设计连续路径。对缺失或冲突信息保留待核实状态，将生成建议与人工确认分开。",
+    "aiCollaboration": "配套资料包含信息结构化、录音分析、跟进记录与报告分析等工作流包。将 AI 处理环节嵌入可审核的流程，而不是直接替用户联系客户。",
+    "implementation": "资料包含产品方案 PDF、多个工作流包与 HTML 演示原型。当前页面使用示例数据呈现业务过程，语音、图像和知识检索的真实服务链路仍需单独部署验证。",
+    "result": "形成方案、工作流配置与交互演示的组合交付。网站采用概括后的行业描述和示例界面展示，不公开具体客户、调查明细或业务数据。"
+  },
+  "body": "",
+  "tags": [
+    "产品原型",
+    "人机协作"
+  ],
+  "draft": false
+}

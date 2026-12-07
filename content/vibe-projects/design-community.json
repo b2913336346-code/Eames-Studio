@@ -1,0 +1,44 @@
+{
+  "title": "设计分享社区交互原型",
+  "slug": "design-community",
+  "description": "以移动端作品浏览为核心，完成分类、搜索、作品详情、关注与收藏等社交交互练习，并组织本地示例素材。",
+  "category": "交互原型",
+  "status": "completed",
+  "cover": "/assets/uploads/vibe/design-community.png",
+  "gallery": [],
+  "features": [
+    "作品分类与搜索",
+    "详情与作者视图",
+    "关注、点赞与收藏",
+    "本地音乐播放"
+  ],
+  "aiTools": [],
+  "techStack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "localStorage"
+  ],
+  "demoUrl": "",
+  "sourceUrl": "",
+  "startDate": "",
+  "endDate": "",
+  "isOngoing": false,
+  "createdDate": "",
+  "publishDate": "",
+  "updatedDate": "2026-12-07",
+  "featured": false,
+  "sortOrder": 8,
+  "developmentProcess": {
+    "idea": "围绕设计作品的发现、浏览与收藏，探索移动端内容社区的信息组织方式。",
+    "productDesign": "从分类列表进入作品详情，再衔接作者、关注、收藏与个人空间，保持移动端导航和滚动区域清晰。",
+    "implementation": "使用原生网页技术实现页面切换、交互状态与本地存储，并搭配本地图片和音频。素材与用户记录均用于演示。",
+    "result": "已形成离线可浏览的前端原型，展示内容发现与社交交互流程；不包含真实社区后端或跨设备账户同步。"
+  },
+  "body": "",
+  "tags": [
+    "产品原型",
+    "交互练习"
+  ],
+  "draft": false
+}

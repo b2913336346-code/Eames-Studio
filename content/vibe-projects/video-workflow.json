@@ -1,10 +1,10 @@
 {
   "title": "AI 视频剪辑工作流",
   "slug": "video-workflow",
-  "description": "在 Mac 上，把课程、访谈和直播回放剪成竖屏短视频。AI 推荐片段并完成剪辑，创作者挑片、看片，决定何时发布。",
+  "description": "基于开源 SOP 模板探索长视频到短视频的人机协作流程，串联选片、剪辑、看片、发布审核与数据复盘。",
   "category": "开发实验",
-  "status": "planned",
-  "cover": "",
+  "status": "in_progress",
+  "cover": "/assets/uploads/vibe/video-workflow.svg",
   "gallery": [],
   "features": [
     "AI 推荐片段",
@@ -13,7 +13,11 @@
     "人工看片"
   ],
   "aiTools": [],
-  "techStack": [],
+  "techStack": [
+    "Python",
+    "SQLite",
+    "FFmpeg"
+  ],
   "demoUrl": "",
   "sourceUrl": "",
   "startDate": "",
@@ -21,13 +25,17 @@
   "isOngoing": false,
   "createdDate": "",
   "publishDate": "",
-  "updatedDate": "",
+  "updatedDate": "2026-12-07",
   "featured": true,
   "sortOrder": 3.5,
   "developmentProcess": {
-    "productDesign": "### 选片\n\nAI 根据逐字稿挑出能独立讲清一个话题的片段，列出起止时间和推荐理由。创作者回看原片后，可以给选中的片段留一句剪辑要求，例如「从嘉宾回答问题的第一句开始」。\n\n### 剪辑与看片\n\nAI 按要求剪出竖屏成片并配好字幕。看片时，创作者可以直接通过，也可以标出时间点和修改意见。重剪时保留上一版意见，方便逐条核对。\n\n### 发布与复盘\n\n看片通过后，AI 准备标题、文案和封面，经创作者确认后安排定时发布。发布后按作品记录播放量、完播率和收藏数，为下一轮选题提供参考。"
+    "idea": "将长录像整理为可交付片段，并让内容处理、人工审核与后续复盘有明确的衔接方式。",
+    "productDesign": "围绕素材归档、候选片段、剪辑、看片、文案与封面、发布审核及复盘组织流程，关键判断由使用者确认。",
+    "aiCollaboration": "在现有 SOP 结构中安排转写、选片建议与内容整理任务，通过人工挑选和看片反馈调整后续步骤。",
+    "implementation": "本地资料包含开源工作流模板、Python 工具、SQLite 状态记录与工作台说明。剪辑与转写等外部工具按实际环境配置，资料中的模板能力不等于当前设备已完成全链路运行。",
+    "result": "整理为基于模板的工作流实践，保留人工审核与发布授权环节。当前网站展示流程结构，不执行视频发布或修改平台账号。"
   },
-  "body": "",
+  "body": "## 实践基础\n\n本项基于开源 SOP 模板进行本地使用与流程探索。参考项目：[video-clip-sop](https://github.com/CrazyGoudanli/video-clip-sop)。",
   "tags": [],
   "draft": false,
   "legacyImport": {

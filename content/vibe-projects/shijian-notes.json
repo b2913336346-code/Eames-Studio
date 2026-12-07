@@ -1,0 +1,46 @@
+{
+  "title": "碎片笔记与 AI 复盘原型",
+  "slug": "shijian-notes",
+  "description": "围绕随手记录、标签整理、多视角洞察和碎片复盘，设计从捕捉想法到回看脉络的使用流程，并完成响应式交互原型。",
+  "category": "交互原型",
+  "status": "in_progress",
+  "cover": "/assets/uploads/vibe/shijian-notes.png",
+  "gallery": [
+    "/assets/uploads/vibe/shijian-review.png"
+  ],
+  "features": [
+    "文字与多媒体记录入口",
+    "标签与笔记浏览",
+    "多视角洞察原型",
+    "复盘与回收站流程"
+  ],
+  "aiTools": [],
+  "techStack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "localStorage"
+  ],
+  "demoUrl": "",
+  "sourceUrl": "",
+  "startDate": "",
+  "endDate": "",
+  "isOngoing": true,
+  "createdDate": "",
+  "publishDate": "",
+  "updatedDate": "2026-12-07",
+  "featured": true,
+  "sortOrder": 1,
+  "developmentProcess": {
+    "idea": "碎片记录容易累积却难以再次利用，因此把快速输入、内容整理与主动回顾连接起来，让用户能够从已有记录中发现脉络。",
+    "productDesign": "规划记录、洞察、复盘和个人空间等页面，覆盖草稿恢复、标签筛选、历史报告与回收站。区分手机导航和桌面工作台布局。",
+    "aiCollaboration": "在原型中展示标签建议、单条洞察和多条记录复盘的交互方式。当前演示采用模拟结果，服务接入与任务处理在技术方案中另行规划。",
+    "implementation": "当前资料包含原生网页交互原型、产品需求、前端与接口说明，以及跨端和后端技术方案。React、Capacitor 与后端组件属于后续方案，不作为当前已完成技术栈展示。",
+    "result": "已完成可浏览和操作的高保真原型，可体验笔记、标签、洞察与复盘路径。演示登录为本地模拟，后端业务和真实 AI 服务接入仍需继续实现与验证。"
+  },
+  "body": "",
+  "tags": [
+    "产品原型"
+  ],
+  "draft": false
+}

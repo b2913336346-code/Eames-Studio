@@ -1,0 +1,47 @@
+{
+  "title": "移动端角色对话应用",
+  "slug": "android-chat",
+  "description": "围绕连续对话体验实现原生 Android 聊天应用，支持流式回复、停止生成、重试、历史搜索与草稿留存。",
+  "category": "Android 应用",
+  "status": "completed",
+  "cover": "/assets/uploads/vibe/android-chat.svg",
+  "gallery": [
+    "/assets/uploads/vibe/android-chat-screen.png"
+  ],
+  "features": [
+    "流式回复与停止生成",
+    "失败重试",
+    "本地会话历史与搜索",
+    "草稿与文本复制"
+  ],
+  "aiTools": [
+    "Dify"
+  ],
+  "techStack": [
+    "Java",
+    "Android SDK",
+    "Gradle"
+  ],
+  "demoUrl": "",
+  "sourceUrl": "",
+  "startDate": "",
+  "endDate": "",
+  "isOngoing": false,
+  "createdDate": "",
+  "publishDate": "",
+  "updatedDate": "2026-12-07",
+  "featured": false,
+  "sortOrder": 6,
+  "developmentProcess": {
+    "idea": "将模型对话能力放入原生移动端界面，关注输入、回复、等待、停止和重试之间的连续体验。",
+    "productDesign": "围绕会话列表、聊天内容和输入区域组织操作，支持历史检索、草稿保留与内容复制，使中断后仍能继续对话。",
+    "aiCollaboration": "通过 Dify 对话接口生成回复，结合流式显示和停止控制呈现模型输出过程。角色信息作为对话设定的一部分。",
+    "implementation": "资料包含原生 Android 源码、构建脚本、服务中转代码、截图和个人试用安装包。使用 Java 与 Android SDK，区分直连和中转接入方式。",
+    "result": "已形成可构建的 Android 应用及本地交付包。当前网站展示界面与功能，不提供内含个人配置的安装包；运行体验依赖另行配置的模型服务。"
+  },
+  "body": "",
+  "tags": [
+    "移动应用"
+  ],
+  "draft": false
+}

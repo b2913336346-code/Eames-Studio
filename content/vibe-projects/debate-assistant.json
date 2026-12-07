@@ -1,0 +1,43 @@
+{
+  "title": "辩论流程与计时助手",
+  "slug": "debate-assistant",
+  "description": "将辩题、双方名单、环节计时、规则提示和现场记录集中到一个页面，帮助主持人按流程推进活动。",
+  "category": "本地工具",
+  "status": "completed",
+  "cover": "/assets/uploads/vibe/debate-assistant.png",
+  "gallery": [],
+  "features": [
+    "辩题与名单管理",
+    "分环节计时与切换",
+    "规则与人员提示",
+    "现场备注与记录导出"
+  ],
+  "aiTools": [],
+  "techStack": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "localStorage"
+  ],
+  "demoUrl": "",
+  "sourceUrl": "",
+  "startDate": "",
+  "endDate": "",
+  "isOngoing": false,
+  "createdDate": "",
+  "publishDate": "",
+  "updatedDate": "2026-12-07",
+  "featured": false,
+  "sortOrder": 7,
+  "developmentProcess": {
+    "idea": "现场活动需要同时关注顺序、时间和规则，单独查看多个文档容易遗漏，因此将主持信息整理为同一工作区。",
+    "productDesign": "提供现场主持、辩题与名单和规则手册三个视图。当前环节显示剩余时间、操作按钮与提示，现场记录可按归属和类型整理。",
+    "implementation": "使用单页 HTML、CSS 和 JavaScript 实现计时、环节切换和记录管理，通过当前浏览器保存本地状态。",
+    "result": "形成可本地使用的活动辅助工具，支持主持流程与备注导出；作品截图保留通用辩题与空白名单，不展示参与者资料。"
+  },
+  "body": "",
+  "tags": [
+    "人机协作"
+  ],
+  "draft": false
+}

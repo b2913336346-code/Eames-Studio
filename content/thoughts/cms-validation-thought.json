@@ -3,12 +3,14 @@
   "slug": "cms-validation-thought",
   "description": "隔离开发分支的 CMS 测试内容，不是正式文章。",
   "category": "测试验证",
+  "gallery": [],
+  "tags": [],
   "featured": true,
   "sortOrder": 0,
-  "draft": true,
+  "draft": false,
   "type": "thought",
-  "createdDate": "2020-01-02",
+  "createdDate": "2019-02-03",
   "publishDate": "2021-03-04",
-  "updatedDate": "2026-12-07",
-  "body": "# CMS 联通测试\n\n这是开发分支上的临时验证内容。\n\n![上传验证](/assets/uploads/cms-verification.svg)"
+  "updatedDate": "2026-12-06",
+  "body": "# CMS 联通测试\n\n正文已修改，保留历史发布时间。\n\n![上传验证](/assets/uploads/cms-verification.svg)"
 }

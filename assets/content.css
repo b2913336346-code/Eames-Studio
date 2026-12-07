@@ -9,7 +9,9 @@
 .content-text-link{display:inline-flex;align-items:center;gap:20px;color:var(--signal);font-size:14px;white-space:nowrap;padding:12px 0;min-height:44px;text-decoration:none}
 .content-text-link:hover{color:white}.content-text-link span{font-size:22px}
 .content-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.content-card{background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.01)),#100823;border:1px solid rgba(255,255,255,.12);border-radius:24px;overflow:hidden;transition:border-color .2s,transform .2s;min-width:0}
+/* Match the core project .white-card obsidian glass surface. */
+.content-card{position:relative;background:linear-gradient(165deg,rgba(16,18,32,.76) 0%,rgba(9,10,20,.84) 100%);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 24px 64px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.10),0 0 42px rgba(82,255,165,.05);color:#fdfdfd;border:1px solid rgba(255,255,255,.12);border-radius:24px;overflow:hidden;transition:border-color .2s,transform .2s;min-width:0}
+.content-card::before{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(108,243,163,.62),rgba(107,253,255,.48),transparent);pointer-events:none;z-index:2}
 .content-card:hover{border-color:rgba(108,243,163,.55);transform:translateY(-3px)}
 .content-card-inner{padding:28px}.content-card h3{font-size:25px;line-height:1.45;letter-spacing:-.02em;font-weight:400;margin:0 0 16px;overflow-wrap:anywhere}.content-card h3 a{color:var(--chalk);text-decoration:none}
 .content-cover{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--surface-raised)}
@@ -53,3 +55,9 @@
 @media(max-width:719.98px){.content-search-label{min-width:0;justify-content:space-between}.content-search-label input{max-width:75%}.content-tag-filters legend{float:none;margin-bottom:8px}.article-pagination{flex-direction:column}.related-content .content-grid{grid-template-columns:minmax(0,1fr)}.content-toc{padding:16px}}
 
 .archive-year{margin:45px 0}.archive-year h2{font-weight:400;font-size:30px;color:var(--signal);margin-bottom:20px}.archive-year ul{list-style:none;padding:0}.archive-year li{display:flex;gap:24px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:16px;line-height:1.7}.archive-year time{color:rgba(255,255,255,.45);font-size:13px;flex-shrink:0}.archive-year a{color:white;overflow-wrap:anywhere}@media(max-width:719.98px){.archive-year li{flex-direction:column;gap:8px}}
+
+/* Article pages share the homepage flame-wash backdrop. */
+.reading-page{background:#170a2b}
+#reading-backdrop{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.reading-page .content-main,.reading-page .content-footer{position:relative;z-index:1}
+.content-footer nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}

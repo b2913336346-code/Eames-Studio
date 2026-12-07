@@ -1349,11 +1349,14 @@
       color: rgba(253, 253, 253, 0.78);
     }
     .footer-cols {
-      display: flex;
-      gap: 5.5vw;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 2vw;
+      width: 64vw;
     }
     .footer-col {
-      width: 13.5vw;
+      min-width: 0;
+      overflow-wrap: anywhere;
       display: flex;
       flex-direction: column;
       gap: 1.25vw;
@@ -2605,6 +2608,14 @@ GitHub：自定义域名 Vibe Coding 实践" data-tags="[]" data-series="" data-
                 <li><a href="#faq" data-open-acc="1">小鹏汽车科技 (23-24)</a></li>
                 <li><a href="#faq" data-open-acc="2">网易游戏 (22-23)</a></li>
                 <li><a href="#financial" data-nav="about">核心竞争力概览</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h3 class="tag-copy footer-col-heading">探索与创造</h3>
+              <ul class="footer-col-links">
+                <li><a href="/vibe-coding/">Vibe Coding</a></li>
+                <li><a href="/thoughts/">思考与文章</a></li>
               </ul>
             </div>
 

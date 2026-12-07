@@ -221,7 +221,7 @@
       left: 50%;
       transform: translateX(-50%);
       height: 3.542vw;
-      width: 49.514vw;
+      width: 54vw;
       max-width: 95vw;
       z-index: 50;
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -857,6 +857,198 @@
       letter-spacing: 0.02em;
     }
 
+    /* Section 3: AI Tool Stack — 3D Cylindrical Carousel over live WebGL shader */
+    #toolstack {
+      padding: 6.2vw 0 2.6vw;
+      position: relative;
+      z-index: 10;
+      color: #fdfdfd;
+      user-select: none;
+    }
+    .ts-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 1.667vw;
+    }
+    .ts-title .split-letters-wrap,
+    .ts-title .split-words-wrap {
+      justify-content: center;
+    }
+    .ts-subtitle {
+      margin-top: 1.25vw;
+      max-width: 52vw;
+      color: rgba(253, 253, 253, 0.72);
+      font-size: 1.042vw;
+      line-height: 1.55;
+    }
+    .ts-subtitle .split-words-wrap {
+      justify-content: center;
+    }
+    .ts-stage {
+      margin: 2.8vw auto 0;
+      width: min(83.333vw, 1240px);
+      height: clamp(23.5rem, 30.5vw, 29rem);
+      perspective: 1600px;
+      perspective-origin: 50% 48%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+    }
+    .ts-stage:focus-visible {
+      outline: 1px solid rgba(107, 253, 255, 0.55);
+      outline-offset: 8px;
+      border-radius: 20px;
+    }
+    .ts-ring {
+      position: relative;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .ts-card {
+      --ring-radius: 340px;
+      position: absolute;
+      top: calc(clamp(19.5rem, 25.5vw, 23.5rem) * -0.5);
+      left: 0;
+      width: clamp(19.5rem, 24.5vw, 22.5rem);
+      height: clamp(19.5rem, 25.5vw, 23.5rem);
+      border-radius: 24px;
+      background-color: #0b0b14;
+      padding: 1.85vw 1.95vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backface-visibility: hidden;
+      transition: opacity 340ms ease, border-color 340ms ease, box-shadow 340ms ease;
+    }
+    .ts-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ts-card-num {
+      font-family: var(--font-tag);
+      font-size: 0.86vw;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.45);
+    }
+    .ts-icon-badge {
+      width: 2.78vw;
+      height: 2.78vw;
+      min-width: 38px;
+      min-height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 300ms ease;
+    }
+    .ts-card-title {
+      margin-top: 1.35vw;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.32rem, 1.62vw, 1.72rem);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: #f5f7ff;
+    }
+    .ts-card-desc {
+      margin-top: 0.95vw;
+      font-family: var(--font-display);
+      font-size: clamp(0.84rem, 0.94vw, 0.98rem);
+      line-height: 1.72;
+      color: rgba(240, 244, 255, 0.78);
+    }
+    .ts-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5vw;
+      padding-top: 0.8vw;
+    }
+    .ts-pill {
+      font-family: var(--font-display);
+      font-size: clamp(0.72rem, 0.78vw, 0.82rem);
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.68);
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0.28vw 0.75vw;
+    }
+    .ts-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 80;
+      width: 3.333vw;
+      height: 3.333vw;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 9999px;
+      background: rgba(11, 11, 20, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 220ms ease, color 220ms ease;
+    }
+    .ts-arrow-prev { left: 0.75rem; }
+    .ts-arrow-next { right: 0.75rem; }
+    .ts-arrow:hover {
+      border-color: rgba(107, 253, 255, 0.5);
+      color: #ffffff;
+    }
+    .ts-reticle {
+      position: absolute;
+      inset: -6px;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(1.14);
+      transition: opacity 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .ts-arrow:hover .ts-reticle {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .ts-reticle span {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-color: #6bfdff;
+    }
+    .ts-reticle .tl { top: 0; left: 0; border-top: 1.5px solid; border-left: 1.5px solid; }
+    .ts-reticle .tr { top: 0; right: 0; border-top: 1.5px solid; border-right: 1.5px solid; }
+    .ts-reticle .bl { bottom: 0; left: 0; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+    .ts-reticle .br { bottom: 0; right: 0; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+    .ts-dots {
+      margin-top: 1.6vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+    .ts-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.22);
+      transition: transform 220ms ease, background-color 220ms ease;
+    }
+    .ts-dot[aria-current="true"] {
+      background: rgba(255, 255, 255, 0.92);
+      transform: scale(1.4);
+    }
+
     /* Footer — transparent over live shader */
     .site-footer {
       padding-top: 4.444vw;
@@ -1218,6 +1410,57 @@
         padding: 0.2rem 0.5rem;
       }
 
+      /* AI Tool Stack mobile */
+      #toolstack {
+        padding: 4rem 0 1.5rem;
+      }
+      .ts-header {
+        padding: 0 1.5rem;
+      }
+      .ts-subtitle {
+        margin-top: 0.85rem;
+        max-width: 100%;
+        font-size: 0.9375rem;
+      }
+      .ts-stage {
+        margin-top: 1.75rem;
+        width: 100%;
+        height: 22.5rem;
+      }
+      .ts-card {
+        --ring-radius: 215px;
+        width: min(17.5rem, 72vw);
+        height: 19.5rem;
+        top: -9.75rem;
+        padding: 1.35rem 1.4rem;
+        border-radius: 20px;
+      }
+      .ts-card-num {
+        font-size: 0.75rem;
+      }
+      .ts-card-title {
+        margin-top: 0.95rem;
+        font-size: 1.28rem;
+      }
+      .ts-card-desc {
+        margin-top: 0.65rem;
+        font-size: 0.85rem;
+        line-height: 1.65;
+      }
+      .ts-card-tags {
+        gap: 0.4rem;
+      }
+      .ts-pill {
+        font-size: 0.72rem;
+        padding: 0.22rem 0.6rem;
+      }
+      .ts-arrow {
+        display: none;
+      }
+      .ts-dots {
+        margin-top: 1rem;
+      }
+
       /* Footer mobile */
       .site-footer {
         padding-top: 3.5rem;
@@ -1325,6 +1568,7 @@
       <a href="#track2" data-nav="metrics">商业战绩</a>
       <a href="#financial" data-nav="about">核心优势</a>
       <a href="#faq" data-nav="experience">项目履历</a>
+      <a href="#toolstack" data-nav="toolstack">工具栈</a>
     </nav>
     <a href="#contact" class="header-cta" data-nav="contact">
       <span>联系我</span>
@@ -1342,6 +1586,7 @@
     <a href="#track2" data-nav="metrics">商业战绩</a>
     <a href="#financial" data-nav="about">核心优势</a>
     <a href="#faq" data-nav="experience">项目履历</a>
+    <a href="#toolstack" data-nav="toolstack">工具栈</a>
     <a href="#contact" data-nav="contact">联系我</a>
   </div>
 
@@ -1560,6 +1805,38 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- Section 3: AI Tool Stack (3D Cylindrical Ring over live WebGL shader) -->
+      <section id="toolstack" aria-label="AI 工具栈">
+        <div class="ts-header">
+          <h2 class="display-title ts-title" data-reveal="letter" data-mode="always" data-delay="0">AI 工具栈</h2>
+          <p class="body-copy ts-subtitle" data-reveal="word" data-mode="always" data-delay="140">按场景选模型与管线：私有化底座演进、多模态交叉核验、黄金评测治理与强化学习决策沙盒。</p>
+        </div>
+
+        <div class="ts-stage" id="ts-stage" tabindex="0" role="region" aria-label="AI 工具栈卡片轮播，支持拖拽或左右方向键切换" data-reveal="unit" data-mode="always" data-delay="220">
+          <button type="button" class="ts-arrow ts-arrow-prev" id="ts-prev" aria-label="上一张工具卡片">
+            <span class="ts-reticle" aria-hidden="true">
+              <span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span>
+            </span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+
+          <div class="ts-ring" id="ts-ring"></div>
+
+          <button type="button" class="ts-arrow ts-arrow-next" id="ts-next" aria-label="下一张工具卡片">
+            <span class="ts-reticle" aria-hidden="true">
+              <span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span>
+            </span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="ts-dots" id="ts-dots" data-reveal="unit" data-mode="always" data-delay="280"></div>
       </section>
 
       <!-- Footer -->
@@ -2025,6 +2302,7 @@
     const brainOverlayEl = document.getElementById('brain-overlay');
     const financialSecEl = document.getElementById('financial');
     const faqSecEl = document.getElementById('faq');
+    const toolstackSecEl = document.getElementById('toolstack');
     const footerEl = document.getElementById('contact');
 
     const collectReveals = root => Array.from(root.querySelectorAll('[data-reveal]')).map(el => new RevealController(el));
@@ -2034,6 +2312,7 @@
     const brainReveals = collectReveals(brainOverlayEl);
     const financialReveals = collectReveals(financialSecEl);
     const faqReveals = collectReveals(faqSecEl);
+    const toolstackReveals = collectReveals(toolstackSecEl);
     const footerReveals = collectReveals(footerEl);
 
     // IntersectionObserver for in-flow cards, footer, and spinning asterisk
@@ -2048,6 +2327,8 @@
           if (!REDUCED_MOTION && faqAsteriskEl) {
             faqAsteriskEl.classList.toggle('spinning', entry.isIntersecting);
           }
+        } else if (entry.target === toolstackSecEl) {
+          toolstackReveals.forEach(r => r.setActive(entry.isIntersecting));
         } else if (entry.target === footerEl) {
           if (entry.isIntersecting) {
             footerReveals.forEach(r => r.setActive(true));
@@ -2058,6 +2339,7 @@
 
     io.observe(financialSecEl);
     io.observe(faqSecEl);
+    io.observe(toolstackSecEl);
     io.observe(footerEl);
 
     /* =========================================================================
@@ -2166,6 +2448,220 @@
       contactFeedback.textContent = `感谢留言，${name}！已记录联络意向，您亦可直接致信 b2913336346@gmail.com。`;
       contactForm.reset();
     });
+
+    /* =========================================================================
+       AI TOOL STACK — 3D CYLINDRICAL CAROUSEL
+    ========================================================================= */
+    const TOOL_STACK_ITEMS = [
+      {
+        num: '01',
+        title: 'Qwen3 私有化底座',
+        desc: '推进企业内网底座由 Qwen2.5 平滑升级至 Qwen3，结合语音转写、多模态文档解析与混合 RAG 检索落地知识闭环。',
+        tags: ['Qwen3 内网部署', '混合 RAG 检索'],
+        rgb: '82, 255, 165',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#52ffa5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/><circle cx="12" cy="12" r="3.2"/></svg>`
+      },
+      {
+        num: '02',
+        title: 'Claude & GPT 评测工程',
+        desc: '用于复杂业务 PRD 架构推演、黄金评测集构造、Badcase 归因分类迭代及多厂商专业术语映射字典治理。',
+        tags: ['黄金评测集', 'Badcase 归因'],
+        rgb: '216, 76, 255',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e879f9" stroke-width="1.85" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>`
+      },
+      {
+        num: '03',
+        title: 'Gemini 多模态核验',
+        desc: '对照复杂工业设备图纸、泊车弱光遮挡实拍与双栏原文溯源界面，完成跨模态解析盲测与边界判例复核。',
+        tags: ['多模态解析', '双栏原文溯源'],
+        rgb: '255, 216, 74',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C12.5 7.5 16.5 11.5 22 12C16.5 12.5 12.5 16.5 12 22C11.5 16.5 7.5 12.5 2 12C7.5 11.5 11.5 7.5 12 2Z" stroke="#ffd84a" stroke-width="1.7" fill="rgba(255,216,74,0.16)"/></svg>`
+      },
+      {
+        num: '04',
+        title: 'SAM 视觉预标注管线',
+        desc: '引入分割大模型辅助车位、锥桶、限位器等异形轮廓分割与紧致外接框生成，制定置信度分层过滤策略。',
+        tags: ['2D 离线预标注', '置信度分层'],
+        rgb: '0, 200, 255',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/></svg>`
+      },
+      {
+        num: '05',
+        title: 'DeepSeek 检索与轨迹',
+        desc: '辅助验证数据清洗管线、检索召回约束与接口契约，结合执行轨迹核验结果并定位跨型号误召回与时间线混淆。',
+        tags: ['检索策略调优', '执行轨迹核验'],
+        rgb: '74, 144, 255',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c3-5 8-6 13-3 2 1.2 3.5 1 5-1-1 5-4 8-9 8-4.5 0-7.5-1.5-9-4z"/><circle cx="13.5" cy="12" r="1" fill="#60a5fa"/></svg>`
+      },
+      {
+        num: '06',
+        title: 'RL + 行为树决策沙盒',
+        desc: '面向高并发竞技对局，引入人类反应延迟窗口、视野盲区与受控失误率约束强化学习输出，平衡拟人爽感与算力开销。',
+        tags: ['拟人化约束', '混合盲测准入'],
+        rgb: '255, 106, 26',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M10.8 7.2L7.2 15.8M13.2 7.2l3.6 8.6M8.5 18h7"/></svg>`
+      }
+    ];
+
+    const tsStageEl = document.getElementById('ts-stage');
+    const tsRingEl = document.getElementById('ts-ring');
+    const tsDotsEl = document.getElementById('ts-dots');
+    const tsMod = (n, m) => ((n % m) + m) % m;
+
+    let tsTargetStep = 0;
+    let tsCurrentAngle = 0;
+    let tsRingVel = 0;
+    let tsDragging = false;
+    let tsDragStartX = 0;
+    let tsDragDeltaDeg = 0;
+    let tsDragMoved = false;
+
+    function updateToolStackActiveStyles() {
+      const len = TOOL_STACK_ITEMS.length;
+      const activeIdx = tsMod(tsTargetStep, len);
+      const prevIdx = tsMod(activeIdx - 1, len);
+      const nextIdx = tsMod(activeIdx + 1, len);
+
+      const cards = tsRingEl.children;
+      for (let i = 0; i < cards.length; i++) {
+        const card = cards[i];
+        const badge = card.querySelector('.ts-icon-badge');
+        const item = TOOL_STACK_ITEMS[i];
+        const isCenter = i === activeIdx;
+        const isSide = i === prevIdx || i === nextIdx;
+        const baseTf = `translateX(-50%) rotateY(${i * 60}deg) translateZ(var(--ring-radius))`;
+
+        if (isCenter) {
+          card.style.transform = `${baseTf} scale(1.04)`;
+          card.style.opacity = '1';
+          card.style.zIndex = '70';
+          card.style.pointerEvents = 'auto';
+          card.style.cursor = tsDragging ? 'grabbing' : 'grab';
+          card.style.border = `1px solid rgba(${item.rgb}, 0.4)`;
+          card.style.boxShadow = `0 16px 48px rgba(0,0,0,0.55), 0 0 32px rgba(${item.rgb}, 0.15), inset 0 1px 0 rgba(255,255,255,0.06)`;
+          badge.style.border = `1px solid rgba(${item.rgb}, 0.4)`;
+        } else if (isSide) {
+          card.style.transform = `${baseTf} scale(0.88)`;
+          card.style.opacity = '0.67';
+          card.style.zIndex = '60';
+          card.style.pointerEvents = 'auto';
+          card.style.cursor = 'pointer';
+          card.style.border = '1px solid rgba(255,255,255,0.11)';
+          card.style.boxShadow = '0 10px 32px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.03)';
+          badge.style.border = '1px solid rgba(255,255,255,0.12)';
+        } else {
+          card.style.transform = `${baseTf} scale(0.82)`;
+          card.style.opacity = '0';
+          card.style.zIndex = '10';
+          card.style.pointerEvents = 'none';
+        }
+      }
+
+      const dots = tsDotsEl.children;
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].setAttribute('aria-current', i === activeIdx ? 'true' : 'false');
+      }
+    }
+
+    (function initToolStack() {
+      const len = TOOL_STACK_ITEMS.length;
+      TOOL_STACK_ITEMS.forEach((item, i) => {
+        const card = document.createElement('article');
+        card.className = 'ts-card';
+        card.style.backgroundImage = `
+          radial-gradient(circle at 26% 24%, rgba(${item.rgb}, 0.22), transparent 58%),
+          radial-gradient(circle at 74% 68%, rgba(${item.rgb}, 0.14), transparent 55%)
+        `;
+        card.innerHTML = `
+          <div>
+            <div class="ts-card-top">
+              <span class="ts-card-num">${item.num}</span>
+              <span class="ts-icon-badge" aria-hidden="true">${item.icon}</span>
+            </div>
+            <h3 class="ts-card-title">${item.title}</h3>
+            <p class="ts-card-desc">${item.desc}</p>
+          </div>
+          <div class="ts-card-tags">
+            ${item.tags.map(t => `<span class="ts-pill">${t}</span>`).join('')}
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          if (tsDragMoved) return;
+          const activeIdx = tsMod(tsTargetStep, len);
+          if (i === activeIdx) return;
+          let diff = i - activeIdx;
+          if (diff > len / 2) diff -= len;
+          if (diff < -len / 2) diff += len;
+          tsTargetStep += diff;
+          updateToolStackActiveStyles();
+        });
+        tsRingEl.appendChild(card);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'ts-dot';
+        dot.setAttribute('aria-label', `切换到 ${item.title}`);
+        dot.addEventListener('click', () => {
+          const activeIdx = tsMod(tsTargetStep, len);
+          let diff = i - activeIdx;
+          if (diff > len / 2) diff -= len;
+          if (diff < -len / 2) diff += len;
+          tsTargetStep += diff;
+          updateToolStackActiveStyles();
+        });
+        tsDotsEl.appendChild(dot);
+      });
+
+      updateToolStackActiveStyles();
+
+      document.getElementById('ts-prev').addEventListener('click', () => {
+        tsTargetStep -= 1;
+        updateToolStackActiveStyles();
+      });
+      document.getElementById('ts-next').addEventListener('click', () => {
+        tsTargetStep += 1;
+        updateToolStackActiveStyles();
+      });
+
+      tsStageEl.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        tsDragging = true;
+        tsDragMoved = false;
+        tsDragStartX = e.clientX;
+        tsDragDeltaDeg = 0;
+        tsStageEl.setPointerCapture(e.pointerId);
+        updateToolStackActiveStyles();
+      });
+      tsStageEl.addEventListener('pointermove', (e) => {
+        if (!tsDragging) return;
+        const dx = e.clientX - tsDragStartX;
+        if (Math.abs(dx) > 6) tsDragMoved = true;
+        tsDragDeltaDeg = dx * 0.22;
+      });
+      function finishTsDrag() {
+        if (!tsDragging) return;
+        tsDragging = false;
+        if (tsDragDeltaDeg < -16) tsTargetStep += 1;
+        else if (tsDragDeltaDeg > 16) tsTargetStep -= 1;
+        tsDragDeltaDeg = 0;
+        updateToolStackActiveStyles();
+        setTimeout(() => { tsDragMoved = false; }, 35);
+      }
+      tsStageEl.addEventListener('pointerup', finishTsDrag);
+      tsStageEl.addEventListener('pointercancel', finishTsDrag);
+
+      tsStageEl.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          tsTargetStep += 1;
+          updateToolStackActiveStyles();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          tsTargetStep -= 1;
+          updateToolStackActiveStyles();
+        }
+      });
+    })();
 
     /* =========================================================================
        LOADER & 2D SHOOTING STAR FIELD
@@ -3481,6 +3977,17 @@
       atmoUniforms.uSpread.value = lerp(ATMO_ORB.atmoSpread, ATMO_GALAXY.atmoSpread, presence);
       atmoUniforms.uFadeNear.value = lerp(ATMO_ORB.atmoFadeNear, ATMO_GALAXY.atmoFadeNear, presence);
       atmoUniforms.uFadeFar.value = lerp(ATMO_ORB.atmoFadeFar, ATMO_GALAXY.atmoFadeFar, presence);
+
+      // 7. AI Tool Stack 3D Ring Spring Update
+      const tsTargetAngle = -tsTargetStep * 60 + (tsDragging ? tsDragDeltaDeg : 0);
+      if (REDUCED_MOTION) {
+        tsCurrentAngle = tsTargetAngle;
+      } else {
+        const tsDiff = tsTargetAngle - tsCurrentAngle;
+        tsRingVel = tsRingVel * 0.76 + tsDiff * 0.085;
+        tsCurrentAngle += tsRingVel;
+      }
+      tsRingEl.style.transform = `rotateY(${tsCurrentAngle.toFixed(3)}deg)`;
 
       // Render
       if (composer) {

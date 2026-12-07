@@ -2089,9 +2089,9 @@
           <h2 class="display-title faq-title" data-reveal="letter" data-mode="always" data-delay="60">实战履历与核心项目</h2>
 
           <div class="accordion-list" data-reveal="unit" data-mode="always" data-delay="180">
-            <!-- Item 1: ZDT (Starts Open) -->
-            <div class="accordion-item is-open">
-              <button class="accordion-trigger" type="button" aria-expanded="true">
+            <!-- Item 1: ZDT (Collapsed by Default) -->
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false">
                 <span class="accordion-q-wrap">
                   <span class="accordion-meta">2024.11 — 2026.10 · 臻鼎科技集团 · AI 产品经理</span>
                   <span class="accordion-q">智慧工厂 AI 设备维修知识闭环与协同系统</span>
@@ -2911,19 +2911,19 @@
     const TOOL_STACK_ITEMS = [
       {
         num: '01',
-        title: 'Qwen3 私有化底座',
-        desc: '推进企业内网底座由 Qwen2.5 平滑升级至 Qwen3，结合语音转写、多模态文档解析与混合 RAG 检索落地知识闭环。',
-        tags: ['Qwen3 内网部署', '混合 RAG 检索'],
-        rgb: '82, 255, 165',
-        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#52ffa5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/><circle cx="12" cy="12" r="3.2"/></svg>`
+        title: 'Claude · 需求与方案推演',
+        desc: '从访谈记录与业务资料中梳理角色、流程和约束，拆解 PRD、异常场景与验收标准；通过多轮追问补齐方案边界，把模糊需求转成可讨论、可落地的产品设计。',
+        tags: ['PRD 拆解', '方案推演'],
+        rgb: '216, 76, 255',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e879f9" stroke-width="1.85" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>`
       },
       {
         num: '02',
-        title: 'Claude & GPT 评测工程',
-        desc: '用于复杂业务 PRD 架构推演、黄金评测集构造、Badcase 归因分类迭代及多厂商专业术语映射字典治理。',
-        tags: ['黄金评测集', 'Badcase 归因'],
-        rgb: '216, 76, 255',
-        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e879f9" stroke-width="1.85" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>`
+        title: 'GPT · 评测与问题归因',
+        desc: '围绕真实任务设计测试问题、参考答案和评分规则，整理模型输出中的遗漏、幻觉与格式偏差；辅助归纳 Badcase、对照提示词版本，形成可复查的评测记录与迭代清单。',
+        tags: ['评测集设计', 'Badcase 归因'],
+        rgb: '82, 255, 165',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#52ffa5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4V4Z"/><path d="m8 10 2.5 2.5L16 7"/></svg>`
       },
       {
         num: '03',
@@ -2985,7 +2985,7 @@
         const item = TOOL_STACK_ITEMS[i];
         const isCenter = i === activeIdx;
         const isSide = i === prevIdx || i === nextIdx;
-        const baseTf = `translateX(-50%) rotateY(${i * 60}deg) translateZ(var(--ring-radius))`;
+        const baseTf = `translateX(-50%) rotateY(${i * (360 / len)}deg) translateZ(var(--ring-radius))`;
 
         if (isCenter) {
           card.style.transform = `${baseTf} scale(1.04)`;
@@ -4435,7 +4435,7 @@
       atmoUniforms.uFadeFar.value = lerp(ATMO_ORB.atmoFadeFar, ATMO_GALAXY.atmoFadeFar, presence);
 
       // 7. AI Tool Stack 3D Ring Spring Update
-      const tsTargetAngle = -tsTargetStep * 60 + (tsDragging ? tsDragDeltaDeg : 0);
+      const tsTargetAngle = -tsTargetStep * (360 / TOOL_STACK_ITEMS.length) + (tsDragging ? tsDragDeltaDeg : 0);
       if (REDUCED_MOTION) {
         tsCurrentAngle = tsTargetAngle;
       } else {

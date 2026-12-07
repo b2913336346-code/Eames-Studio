@@ -12,6 +12,6 @@
 
 验证：18 项自动检查通过，30 个页面、776 个本地链接/资源通过检查；迁移逐项核对、内容质量检查通过。详见 test-results/legacy-import.json。
 
-状态：本地导入完成；GitHub 连接反复出现 TLS 握手失败，连接器也返回传输错误，因此导入内容尚未同步到远程开发分支，Pages CMS 暂时不会显示本次新增内容。main 和生产网站未更新。网络恢复后须先读取远程分支并保留其已有提交，再同步开发分支；不强制覆盖远程历史。
+状态：本地导入与校验完成。2026-12-07 GitHub 连接恢复，用户已授权部署；本次将保留远程 CMS 提交历史并同步至 main，由 GitHub Pages 自动构建发布。后续通过 Pages CMS 的 main 分支管理正式内容。实际发布结果以 GitHub Actions 为准。
 
 重导脚本 scripts/import-legacy.mjs 会跳过已经存在的条目，以免覆盖后续 CMS 编辑；逐项导入清单位于 import/legacy-import-manifest.json。

@@ -1,9 +1,0 @@
-{
-  "title": "CMS 项目创建验证（测试后移除）",
-  "slug": "cms-validation-project",
-  "description": "仅用于开发分支 CMS 新建项目的草稿验证。",
-  "featured": false,
-  "sortOrder": 0,
-  "draft": true,
-  "isOngoing": false
-}

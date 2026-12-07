@@ -1,0 +1,510 @@
+{
+  "media": {
+    "input": "assets/uploads",
+    "output": "/assets/uploads"
+  },
+  "content": [
+    {
+      "name": "projects",
+      "label": "项目管理",
+      "type": "collection",
+      "path": "content/projects",
+      "format": "json",
+      "filename": "{fields.slug}.json",
+      "view": {
+        "fields": [
+          "title",
+          "company",
+          "displayDate",
+          "draft",
+          "sortOrder"
+        ],
+        "default": {
+          "sort": "sortOrder",
+          "order": "asc"
+        }
+      },
+      "fields": [
+        {
+          "name": "title",
+          "label": "标题",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "label": "URL 标识",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        {
+          "name": "description",
+          "label": "简介 / 摘要",
+          "type": "text"
+        },
+        {
+          "name": "category",
+          "label": "分类",
+          "type": "string"
+        },
+        {
+          "name": "cover",
+          "label": "封面",
+          "type": "image"
+        },
+        {
+          "name": "gallery",
+          "label": "图片集",
+          "type": "image",
+          "list": true
+        },
+        {
+          "name": "tags",
+          "label": "标签",
+          "type": "string",
+          "list": true
+        },
+        {
+          "name": "featured",
+          "label": "首页精选",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "sortOrder",
+          "label": "排序（数字越小越靠前）",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "draft",
+          "label": "草稿（不公开）",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "company",
+          "label": "公司",
+          "type": "string"
+        },
+        {
+          "name": "role",
+          "label": "职位",
+          "type": "string"
+        },
+        {
+          "name": "background",
+          "label": "项目背景",
+          "type": "text"
+        },
+        {
+          "name": "responsibilities",
+          "label": "核心职责",
+          "type": "text"
+        },
+        {
+          "name": "achievements",
+          "label": "项目成果",
+          "type": "string",
+          "list": true
+        },
+        {
+          "name": "startDate",
+          "label": "开始时间",
+          "type": "date",
+          "default": "",
+          "options": {
+            "format": "yyyy-MM"
+          },
+          "description": "原始履历仅提供年月，不补造具体日期。"
+        },
+        {
+          "name": "endDate",
+          "label": "结束时间",
+          "type": "date",
+          "default": "",
+          "options": {
+            "format": "yyyy-MM"
+          },
+          "description": "原始履历仅提供年月，不补造具体日期。"
+        },
+        {
+          "name": "isOngoing",
+          "label": "进行中",
+          "type": "boolean"
+        },
+        {
+          "name": "displayDate",
+          "label": "展示时间（留空自动按起止年月显示）",
+          "type": "string"
+        },
+        {
+          "name": "updatedDate",
+          "label": "更新时间",
+          "type": "date",
+          "default": "",
+          "options": {
+            "format": "yyyy-MM-dd"
+          }
+        }
+      ]
+    },
+    {
+      "name": "thoughts",
+      "label": "思考与文章",
+      "type": "collection",
+      "path": "content/thoughts",
+      "format": "json",
+      "filename": "{fields.slug}.json",
+      "view": {
+        "fields": [
+          "title",
+          "type",
+          "publishDate",
+          "draft"
+        ],
+        "default": {
+          "sort": "publishDate",
+          "order": "desc"
+        }
+      },
+      "fields": [
+        {
+          "name": "title",
+          "label": "标题",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "label": "URL 标识",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        {
+          "name": "description",
+          "label": "简介 / 摘要",
+          "type": "text"
+        },
+        {
+          "name": "category",
+          "label": "分类",
+          "type": "string"
+        },
+        {
+          "name": "cover",
+          "label": "封面",
+          "type": "image"
+        },
+        {
+          "name": "gallery",
+          "label": "图片集",
+          "type": "image",
+          "list": true
+        },
+        {
+          "name": "tags",
+          "label": "标签",
+          "type": "string",
+          "list": true
+        },
+        {
+          "name": "featured",
+          "label": "首页精选",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "sortOrder",
+          "label": "排序（数字越小越靠前）",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "draft",
+          "label": "草稿（不公开）",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "type",
+          "label": "内容类型",
+          "type": "select",
+          "options": {
+            "values": [
+              {
+                "value": "thought",
+                "label": "思考"
+              },
+              {
+                "value": "article",
+                "label": "文章"
+              }
+            ]
+          },
+          "default": "thought"
+        },
+        {
+          "name": "createdDate",
+          "label": "创建时间",
+          "type": "date",
+          "default": "",
+          "options": {
+            "format": "yyyy-MM-dd"
+          }
+        },
+        {
+          "name": "publishDate",
+          "label": "发布时间",
+          "type": "date",
+          "default": "",
+          "options": {
+            "format": "yyyy-MM-dd"
+          }
+        },
+        {
+          "name": "updatedDate",
+          "label": "更新时间",
+          "type": "date",
+          "default": "",
+          "options": {
+            "format": "yyyy-MM-dd"
+          }
+        },
+        {
+          "name": "body",
+          "label": "正文",
+          "type": "rich-text"
+        }
+      ]
+    },
+    {
+      "name": "vibe-projects",
+      "label": "Vibe Coding",
+      "type": "collection",
+      "path": "content/vibe-projects",
+      "format": "json",
+      "filename": "{fields.slug}.json",
+      "view": {
+        "fields": [
+          "title",
+          "status",
+          "updatedDate",
+          "draft"
+        ],
+        "default": {
+          "sort": "sortOrder",
+          "order": "asc"
+        }
+      },
+      "fields": [
+        {
+          "name": "title",
+          "label": "标题",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "slug",
+          "label": "URL 标识",
+          "type": "string",
+          "required": true,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        {
+          "name": "description",
+          "label": "简介 / 摘要",
+          "type": "text"
+        },
+        {
+          "name": "category",
+          "label": "分类",
+          "type": "string"
+        },
+        {
+          "name": "cover",
+          "label": "封面",
+          "type": "image"
+        },
+        {
+          "name": "gallery",
+          "label": "图片集",
+          "type": "image",
+          "list": true
+        },
+        {
+          "name": "tags",
+          "label": "标签",
+          "type": "string",
+          "list": true
+        },
+        {
+          "name": "featured",
+          "label": "首页精选",
+          "type": "boolean",
+          "default": false
+        },
+        {
+          "name": "sortOrder",
+          "label": "排序（数字越小越靠前）",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "name": "draft",
+          "label": "草稿（不公开）",
+          "type": "boolean",
+          "default": true
+        },
+        {
+          "name": "status",
+          "label": "开发状态",
+          "type": "select",
+          "options": {
+            "values": [
+              {
+                "value": "planned",
+                "label": "规划中"
+              },
+              {
+                "value": "in_progress",
+                "label": "开发中"
+              },
+              {
+                "value": "completed",
+                "label": "已完成"
+              },
+              {
+                "value": "archived",
+                "label": "已归档"
+              }
+            ]
+          },
+          "default": "planned"
+        },
+        {
+          "name": "features",
+          "label": "核心功能",
+          "type": "string",
+          "list": true
+        },
+        {
+          "name": "aiTools",
+          "label": "AI 工具",
+          "type": "string",
+          "list": true
+        },
+        {
+          "name": "techStack",
+          "label": "技术栈",
+          "type": "string",
+          "list": true
+        },
+        {
+          "name": "demoUrl",
+          "label": "在线体验 URL",
+          "type": "string"
+        },
+        {
+          "name": "sourceUrl",
+          "label": "源码 URL",
+          "type": "string"
+        },
+        {
+          "name": "startDate",
+          "label": "开始时间",
+          "type": "date",
+          "default": "",
+          "options": {
+            "format": "yyyy-MM-dd"
+          }
+        },
+        {
+          "name": "endDate",
+          "label": "结束时间",
+          "type": "date",
+          "default": "",
+          "options": {
+            "format": "yyyy-MM-dd"
+          }
+        },
+        {
+          "name": "isOngoing",
+          "label": "进行中",
+          "type": "boolean"
+        },
+        {
+          "name": "createdDate",
+          "label": "创建时间",
+          "type": "date",
+          "default": "",
+          "options": {
+            "format": "yyyy-MM-dd"
+          }
+        },
+        {
+          "name": "publishDate",
+          "label": "发布时间",
+          "type": "date",
+          "default": "",
+          "options": {
+            "format": "yyyy-MM-dd"
+          }
+        },
+        {
+          "name": "updatedDate",
+          "label": "更新时间",
+          "type": "date",
+          "default": "",
+          "options": {
+            "format": "yyyy-MM-dd"
+          }
+        },
+        {
+          "name": "developmentProcess",
+          "label": "开发过程",
+          "type": "object",
+          "fields": [
+            {
+              "name": "idea",
+              "label": "01 创意来源",
+              "type": "rich-text"
+            },
+            {
+              "name": "productDesign",
+              "label": "02 产品设计",
+              "type": "rich-text"
+            },
+            {
+              "name": "aiCollaboration",
+              "label": "03 AI 协作",
+              "type": "rich-text"
+            },
+            {
+              "name": "implementation",
+              "label": "04 技术实现",
+              "type": "rich-text"
+            },
+            {
+              "name": "result",
+              "label": "05 最终成果",
+              "type": "rich-text"
+            }
+          ]
+        },
+        {
+          "name": "body",
+          "label": "作品详情",
+          "type": "rich-text"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "content": {
+      "merge": true
+    }
+  }
+}

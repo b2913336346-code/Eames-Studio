@@ -1,0 +1,4449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>卜文旭 · Eames — AI 产品经理</title>
+  <meta name="description" content="卜文旭（Eames）个人网站 — 3年+全职AI产品经理，深耕LLM私有化与RAG检索（臻鼎科技）、CV视觉预标注（小鹏汽车）与强化学习游戏AI（网易《永劫无间》），围绕业务ROI构建数据—评测—调优闭环。">
+  <meta name="author" content="卜文旭 (Eames Bu)">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://wenxv.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="卜文旭 · Eames — AI 产品经理">
+  <meta property="og:title" content="卜文旭 · Eames — AI 产品经理">
+  <meta property="og:description" content="计算机科班 · 3年+全职AI产品经验 — 覆盖LLM私有化与RAG、CV视觉感知及强化学习决策AI，在智慧工厂、自动泊车与《永劫无间》落地高可靠AI产品。">
+  <meta property="og:url" content="https://wenxv.com/">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="卜文旭 · Eames — AI 产品经理">
+  <meta name="twitter:description" content="围绕业务ROI构建“数据—评测—调优”闭环，覆盖LLM & RAG、CV视觉感知与强化学习决策AI。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "卜文旭",
+    "alternateName": "Eames Bu",
+    "jobTitle": "AI 产品经理",
+    "url": "https://wenxv.com/",
+    "email": "mailto:b2913336346@gmail.com",
+    "telephone": "+86-178-2940-7286",
+    "description": "计算机科班出身，3年+全职AI产品经理经验，覆盖LLM私有化与混合RAG检索（臻鼎科技）、CV自动泊车视觉预标注（小鹏汽车）与强化学习游戏AI（网易《永劫无间》）。",
+    "knowsAbout": ["LLM 私有化部署", "混合 RAG 检索", "多模态文档解析", "CV 离线预标注", "强化学习与行为树", "AI 黄金评测集与 Badcase 治理"]
+  }
+  </script>
+
+  <!-- Fonts: General Sans + Mulish + Noto Sans SC for crisp CJK light/regular rendering -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@300;400&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- Smooth Scroll: Lenis 1.3.19 -->
+  <script src="https://unpkg.com/lenis@1.3.19/dist/lenis.min.js"></script>
+
+  <!-- Three.js r0.185 via unpkg importmap -->
+  <script type="importmap">
+  {"imports":{
+    "three":"https://unpkg.com/three@0.185.0/build/three.module.js",
+    "three/addons/":"https://unpkg.com/three@0.185.0/examples/jsm/"
+  }}
+  </script>
+
+  <style>
+    :root {
+      --background: #170a2b;   /* deep violet page bg — only ever seen for one frame */
+      --foreground: #fdfdfd;
+      --void: #170a2b;
+      --chalk: #fdfdfd;
+      --signal: #6cf3a3;       /* accent / focus ring / hover ink */
+      --surface: #100823;
+      --surface-raised: #17102e;
+      --font-display: 'General Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-tag: 'Mulish', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* The vw scaling model */
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    @media (max-width: 1920px)   { html { font-size: 0.833333vw; } }  /* 16*100/1920 */
+    @media (max-width: 1440px)   { html { font-size: 1.111111vw; } }  /* 16*100/1440 */
+    @media (max-width: 1023.98px){ html { font-size: 16px; } }        /* rem means real px again */
+
+    html, body { overflow-x: clip; }
+    body {
+      background: #170a2b;
+      color: #fdfdfd;
+      font-family: var(--font-display);
+      font-weight: 400;
+      overscroll-behavior-y: none;
+    }
+    body::-webkit-scrollbar { width: 0; height: 0; }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    input { font: inherit; color: inherit; background: none; border: none; }
+
+    /* Focus rings — never animated */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--signal);
+      outline-offset: 4px;
+    }
+
+    /* Typography base classes */
+    .display-title {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: 5.556vw;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+    }
+    .tag-copy {
+      font-family: var(--font-tag);
+      font-weight: 400;
+      font-size: 1.111vw;
+      line-height: 1.35;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .body-copy {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.111vw;
+      line-height: 1.4;
+    }
+
+    /* Split text helpers */
+    .split-letters-wrap,
+    .split-words-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 0.25em;
+      row-gap: 0.08em;
+    }
+    .split-letters-wrap.no-word-gap {
+      column-gap: 0.02em;
+    }
+    .split-word-group {
+      display: inline-flex;
+      white-space: nowrap;
+    }
+    .split-line-break {
+      flex-basis: 100%;
+      width: 100%;
+      height: 0;
+    }
+    .split-letter {
+      display: inline-block;
+      will-change: opacity, filter;
+    }
+    .split-word-outer {
+      display: inline-block;
+      overflow: visible;
+    }
+    .split-word-inner {
+      display: inline-block;
+      white-space: nowrap;
+      will-change: opacity, filter, transform;
+    }
+
+    /* WebGL Canvas */
+    #webgl-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+      display: block;
+    }
+
+    /* Loader Curtain */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: #000000;
+      color: var(--chalk);
+      font-family: var(--font-tag);
+      text-transform: uppercase;
+      font-size: 1.111vw;
+      line-height: 1.2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem 2rem;
+      transform-origin: center center;
+      will-change: opacity, transform;
+    }
+    #loader-stars {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .loader-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      letter-spacing: 0.08em;
+    }
+    .loader-sys {
+      opacity: 0.35;
+    }
+    .loader-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .loader-status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .loader-init {
+      font-size: 0.972vw;
+      opacity: 0.4;
+      letter-spacing: 0.08em;
+    }
+    .loader-counter {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+    .loader-num {
+      opacity: 0.8;
+    }
+    .loader-pct {
+      opacity: 0.35;
+    }
+    .loader-track {
+      width: 100%;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .loader-bar {
+      height: 100%;
+      width: 0%;
+      background: #ffffff;
+      transition: width 220ms cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+
+    /* Fixed Header */
+    .site-header {
+      position: fixed;
+      top: 0.694vw;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 3.542vw;
+      width: 54vw;
+      max-width: 95vw;
+      z-index: 50;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.556vw;
+      padding-left: 0.833vw;
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.556vw;
+      height: 1.806vw;
+      flex-shrink: 0;
+    }
+    .brand-mark-icon {
+      width: 1.806vw;
+      height: 1.806vw;
+      display: block;
+    }
+    .brand-mark-text {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.18vw;
+      letter-spacing: 0.08em;
+      color: #fdfdfd;
+      line-height: 1;
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 2.222vw;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.111vw;
+    }
+    .header-nav a {
+      color: rgba(253, 253, 253, 0.82);
+      transition: color 220ms ease;
+    }
+    .header-nav a:hover {
+      color: var(--signal);
+    }
+    .header-cta {
+      align-self: stretch;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.556vw;
+      padding-inline: 1.111vw;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.111vw;
+      color: #fdfdfd;
+      transition: color 220ms ease, border-color 220ms ease, background-color 220ms ease;
+    }
+    .header-cta:hover {
+      color: var(--signal);
+      border-color: var(--signal);
+      background: rgba(108, 243, 163, 0.1);
+    }
+    .header-cta-dot {
+      width: 0.18vw;
+      height: 0.18vw;
+      min-width: 2px;
+      min-height: 2px;
+      background: currentColor;
+      display: inline-block;
+    }
+    .burger-btn {
+      display: none;
+      width: 2.5rem;
+      height: 2.5rem;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .burger-btn span {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: #fdfdfd;
+      transition: transform 240ms ease, opacity 240ms ease;
+    }
+    .burger-btn[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(3.25px) rotate(45deg);
+    }
+    .burger-btn[aria-expanded="true"] span:nth-child(2) {
+      transform: translateY(-3.25px) rotate(-45deg);
+    }
+
+    /* Mobile Full-screen Menu */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 49;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms ease;
+    }
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mobile-menu a {
+      font-size: 1.75rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      transition: color 200ms ease;
+    }
+    .mobile-menu a:hover {
+      color: var(--signal);
+    }
+
+    /* Shared Send Request CTA */
+    .cta-send {
+      display: inline-flex;
+      align-items: stretch;
+      gap: 0.278vw;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .cta-send-block {
+      background: #fdfdfd;
+      color: #000000;
+      padding: 1.111vw 4.167vw;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 1.111vw;
+      line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 260ms cubic-bezier(0.23, 1, 0.32, 1), color 260ms ease;
+    }
+    .cta-send-tile {
+      width: 3.542vw;
+      height: 3.542vw;
+      display: block;
+      flex-shrink: 0;
+      background: #fdfdfd;
+      transition: background-color 260ms cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cta-send-tile svg,
+    .cta-send-tile img {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .cta-send-tile svg rect {
+      fill: #fdfdfd;
+      transition: fill 260ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .cta-send:hover .cta-send-block {
+      background: #6cf3a3;
+    }
+    .cta-send:hover .cta-send-tile svg rect {
+      fill: #6cf3a3;
+    }
+    .cta-send:active .cta-send-block {
+      background: #4bd888;
+    }
+    .cta-send:active .cta-send-tile svg rect {
+      fill: #4bd888;
+    }
+
+    /* Fixed Overlays Base */
+    .fixed-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      will-change: opacity;
+    }
+
+    /* 1. Hero Overlay */
+    #hero-overlay .hero-title {
+      position: absolute;
+      top: 9.028vw;
+      left: 1.667vw;
+      width: 44.5vw;
+    }
+    #hero-overlay .hero-bottom {
+      position: absolute;
+      left: 1.667vw;
+      right: 1.667vw;
+      bottom: 2.153vw;
+      height: 14.514vw;
+    }
+    #hero-overlay .hero-tagline {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 29.5vw;
+    }
+    #hero-overlay .hero-support {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 21.5vw;
+      color: rgba(253, 253, 253, 0.88);
+    }
+    #hero-overlay .hero-tags {
+      position: absolute;
+      top: 13.194vw;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 1.667vw;
+    }
+    .tag-dot {
+      width: 0.208vw;
+      height: 0.208vw;
+      min-width: 3px;
+      min-height: 3px;
+      background: #ffffff;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    #hero-overlay .hero-cta-wrap {
+      position: absolute;
+      top: 10.972vw;
+      right: 0;
+      pointer-events: auto;
+    }
+
+    /* 2. Galaxy Overlay */
+    #galaxy-overlay {
+      opacity: 0;
+    }
+    #galaxy-overlay .galaxy-title {
+      position: absolute;
+      top: 7.014vw;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58vw;
+      text-align: center;
+    }
+    #galaxy-overlay .galaxy-title .split-letters-wrap,
+    #galaxy-overlay .galaxy-title .split-words-wrap {
+      justify-content: center;
+    }
+    #galaxy-overlay .galaxy-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 16.181vw;
+    }
+    #galaxy-overlay .galaxy-support {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 39vw;
+      text-align: center;
+      color: rgba(253, 253, 253, 0.94);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
+    }
+    #galaxy-overlay .galaxy-support .split-words-wrap {
+      justify-content: center;
+    }
+    #galaxy-overlay .galaxy-rule {
+      position: absolute;
+      top: 4.792vw;
+      left: 0;
+      right: 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    #galaxy-overlay .galaxy-divider {
+      position: absolute;
+      top: 4.792vw;
+      height: 11.389vw;
+      border-left: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    #galaxy-overlay .div-1 { left: 25vw; }
+    #galaxy-overlay .div-2 { left: 50vw; }
+    #galaxy-overlay .div-3 { left: 75vw; }
+
+    #galaxy-overlay .stat-item {
+      position: absolute;
+      top: 8.333vw;
+      width: 14.5vw;
+      border-left: 1px solid rgba(255, 255, 255, 0.8);
+      padding-left: 1.111vw;
+      display: flex;
+      flex-direction: column;
+      gap: 0.833vw;
+    }
+    #galaxy-overlay .stat-1 { left: 6.944vw; }
+    #galaxy-overlay .stat-2 { left: 31.944vw; }
+    #galaxy-overlay .stat-3 { left: 56.944vw; }
+    #galaxy-overlay .stat-4 { left: 81.944vw; }
+
+    .stat-value {
+      font-family: var(--font-tag);
+      font-weight: 300;
+      font-size: 2.222vw;
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: var(--font-tag);
+      font-weight: 400;
+      font-size: 1.04vw;
+      line-height: 1.25;
+      color: rgba(253, 253, 253, 0.85);
+    }
+
+    /* 3. Brain Overlay */
+    #brain-overlay {
+      opacity: 0;
+    }
+    #brain-overlay .brain-title-tl {
+      position: absolute;
+      top: 9.028vw;
+      left: 1.667vw;
+      width: 48vw;
+    }
+    #brain-overlay .brain-title-br {
+      position: absolute;
+      right: 1.667vw;
+      bottom: 1.667vw;
+      width: 48vw;
+      text-align: right;
+    }
+    #brain-overlay .brain-title-br .split-letters-wrap,
+    #brain-overlay .brain-title-br .split-words-wrap {
+      justify-content: flex-end;
+    }
+    #brain-overlay .brain-tag-left {
+      position: absolute;
+      top: calc(50% + 2.361vw);
+      left: 1.667vw;
+      width: 28vw;
+    }
+    #brain-overlay .brain-tag-right {
+      position: absolute;
+      top: calc(50% + 2.361vw);
+      right: 1.667vw;
+      width: 20vw;
+      text-align: right;
+    }
+    #brain-overlay .brain-tag-right .split-words-wrap {
+      justify-content: flex-end;
+    }
+    #brain-overlay .brain-cta-wrap {
+      position: absolute;
+      bottom: 1.667vw;
+      left: 1.667vw;
+      pointer-events: auto;
+    }
+
+    /* In-flow Content Layer */
+    .inflow-content {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Section 1 & 2: Scheme A Obsidian Translucent Frosted Glass Cards */
+    #financial {
+      margin: 0 auto 2.2vw;
+      height: 45.5vw;
+      width: 80vw;
+      perspective: 1400px;
+    }
+    .white-card {
+      height: 100%;
+      width: 100%;
+      transform-origin: bottom center;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      background: linear-gradient(165deg, rgba(16, 18, 32, 0.76) 0%, rgba(9, 10, 20, 0.84) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        0 0 42px rgba(82, 255, 165, 0.05);
+      color: #fdfdfd;
+      position: relative;
+      overflow: hidden;
+      will-change: opacity, transform, filter;
+    }
+    .white-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(108, 243, 163, 0.62), rgba(107, 253, 255, 0.48), transparent);
+      pointer-events: none;
+      z-index: 2;
+    }
+    #financial .fin-title {
+      position: absolute;
+      top: 2.5vw;
+      left: 2.6vw;
+      width: 47vw;
+      color: #fdfdfd;
+    }
+    #financial .fin-subtitle-badge {
+      position: absolute;
+      top: 14.4vw;
+      left: 2.6vw;
+      width: 46vw;
+      display: flex;
+      flex-direction: column;
+      gap: 0.833vw;
+    }
+    .fin-meta-line {
+      font-family: var(--font-tag);
+      font-size: 0.92vw;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(108, 243, 163, 0.85);
+    }
+    .fin-lead-text {
+      font-family: var(--font-display);
+      font-size: 1.12vw;
+      line-height: 1.48;
+      color: rgba(240, 244, 255, 0.84);
+    }
+    #financial .fin-divider {
+      position: absolute;
+      top: 27.6vw;
+      left: 2.6vw;
+      width: 48vw;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    #financial .fin-arch-panel {
+      position: absolute;
+      top: 2.222vw;
+      right: 2.2vw;
+      height: 41vw;
+      width: 24.8vw;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(var(--arch-rgb, 108, 243, 163), 0.13) 0%, rgba(16, 18, 34, 0) 64%),
+        linear-gradient(180deg, rgba(11, 13, 26, 0.94) 0%, rgba(8, 9, 19, 0.98) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 18px 44px rgba(0, 0, 0, 0.48);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.15vw 1.25vw 1.18vw;
+      --arch-rgb: 108, 243, 163;
+    }
+    #financial .fin-arch-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 1.8vw 1.8vw;
+      mask-image: radial-gradient(circle at 50% 40%, #000 25%, transparent 82%);
+      -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 25%, transparent 82%);
+      pointer-events: none;
+    }
+    .arch-top-bar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.72vw;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-tag);
+      font-size: 0.74vw;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(235, 240, 252, 0.68);
+    }
+    .arch-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42vw;
+      color: rgb(var(--arch-rgb));
+      font-weight: 400;
+      transition: color 260ms ease;
+    }
+    .arch-live-dot {
+      width: 0.44vw;
+      height: 0.44vw;
+      min-width: 6px;
+      min-height: 6px;
+      border-radius: 50%;
+      background: rgb(var(--arch-rgb));
+      box-shadow: 0 0 10px rgba(var(--arch-rgb), 0.85);
+      animation: archPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes archPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.38; }
+    }
+    .arch-svg-stage {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35vw 0;
+    }
+    .arch-svg-stage svg {
+      width: 100%;
+      height: 100%;
+      max-height: 20.4vw;
+      overflow: visible;
+      display: block;
+    }
+    .arch-orbit-spin {
+      transform-origin: 180px 132px;
+      animation: archOrbitRotate 18s linear infinite;
+    }
+    @keyframes archOrbitRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .arch-node-pill {
+      transition: stroke 260ms ease, fill 260ms ease;
+    }
+    .arch-node-group.is-highlight .arch-node-pill {
+      stroke: rgba(var(--arch-rgb), 0.72);
+      fill: rgba(var(--arch-rgb), 0.11);
+    }
+    .arch-console {
+      position: relative;
+      z-index: 1;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(16, 19, 36, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 0.78vw 0.88vw;
+      display: flex;
+      flex-direction: column;
+      gap: 0.62vw;
+    }
+    .arch-tabs {
+      display: flex;
+      gap: 0.38vw;
+    }
+    .arch-tab {
+      flex: 1 1 auto;
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(235, 240, 252, 0.68);
+      border-radius: 6px;
+      padding: 0.38vw 0.3vw;
+      font-family: var(--font-tag);
+      font-size: 0.73vw;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease;
+    }
+    .arch-tab:hover {
+      color: #fdfdfd;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .arch-tab.is-active {
+      color: #fdfdfd;
+      border-color: rgba(var(--arch-rgb), 0.65);
+      background: rgba(var(--arch-rgb), 0.14);
+    }
+    .arch-tele-flow {
+      font-family: var(--font-display);
+      font-size: 0.78vw;
+      line-height: 1.42;
+      color: rgba(235, 240, 252, 0.84);
+      padding-bottom: 0.5vw;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .arch-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55vw;
+    }
+    .arch-metric-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.14vw;
+    }
+    .arch-metric-label {
+      font-family: var(--font-tag);
+      font-size: 0.68vw;
+      color: rgba(235, 240, 252, 0.54);
+      letter-spacing: 0.03em;
+    }
+    .arch-metric-val {
+      font-family: var(--font-display);
+      font-size: 0.96vw;
+      font-weight: 500;
+      color: rgb(var(--arch-rgb));
+      letter-spacing: 0.01em;
+      transition: color 260ms ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .arch-orbit-spin,
+      .arch-live-dot {
+        animation: none !important;
+      }
+    }
+    #financial .fin-idx-1 {
+      position: absolute;
+      top: 29.8vw;
+      left: 2.6vw;
+      color: var(--signal);
+    }
+    #financial .fin-body-1 {
+      position: absolute;
+      top: 32.3vw;
+      left: 2.6vw;
+      width: 14.8vw;
+      color: rgba(235, 240, 252, 0.80);
+      font-size: 0.93vw;
+      line-height: 1.52;
+    }
+    #financial .fin-idx-2 {
+      position: absolute;
+      top: 29.8vw;
+      left: 19.2vw;
+      color: var(--signal);
+    }
+    #financial .fin-body-2 {
+      position: absolute;
+      top: 32.3vw;
+      left: 19.2vw;
+      width: 14.8vw;
+      color: rgba(235, 240, 252, 0.80);
+      font-size: 0.93vw;
+      line-height: 1.52;
+    }
+    #financial .fin-idx-3 {
+      position: absolute;
+      top: 29.8vw;
+      left: 35.8vw;
+      color: var(--signal);
+    }
+    #financial .fin-body-3 {
+      position: absolute;
+      top: 32.3vw;
+      left: 35.8vw;
+      width: 14.8vw;
+      color: rgba(235, 240, 252, 0.80);
+      font-size: 0.93vw;
+      line-height: 1.52;
+    }
+
+    /* Section 2: Second Obsidian Glass Card — Experience & FAQ Accordion */
+    #faq {
+      margin: 0 auto;
+      width: 80vw;
+      perspective: 1400px;
+    }
+    #faq .faq-card {
+      padding: 2.6vw 0 3.3vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: auto;
+    }
+    .asterisk-mark {
+      width: 1.806vw;
+      height: 1.806vw;
+      display: block;
+      filter: invert(1);
+      opacity: 0.9;
+    }
+    @keyframes spinClockwise {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .asterisk-mark.spinning {
+      animation: spinClockwise 9s linear infinite;
+    }
+    #faq .faq-title {
+      margin-top: 1.111vw;
+      text-align: center;
+      color: #fdfdfd;
+    }
+    #faq .faq-title .split-letters-wrap,
+    #faq .faq-title .split-words-wrap {
+      justify-content: center;
+    }
+    .accordion-list {
+      margin-top: 3.6vw;
+      width: 56vw;
+      border-top: 1px solid rgba(255, 255, 255, 0.13);
+    }
+    .accordion-item {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+    }
+    .accordion-trigger {
+      width: 100%;
+      padding: 1.667vw 0.85vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5vw;
+      text-align: left;
+      transition: background-color 200ms ease;
+      border-radius: 8px;
+    }
+    .accordion-trigger:hover {
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+    .accordion-q-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.32vw;
+    }
+    .accordion-meta {
+      font-family: var(--font-tag);
+      font-size: 0.86vw;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(108, 243, 163, 0.78);
+    }
+    .accordion-q {
+      font-family: var(--font-tag);
+      font-weight: 400;
+      font-size: 1.111vw;
+      line-height: 1.32;
+      text-transform: uppercase;
+      color: #fdfdfd;
+    }
+    .accordion-icon {
+      position: relative;
+      width: 1.389vw;
+      height: 1.389vw;
+      min-width: 16px;
+      min-height: 16px;
+      flex-shrink: 0;
+      transition: transform 360ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease;
+      opacity: 0.82;
+    }
+    .accordion-trigger:hover .accordion-icon {
+      opacity: 1;
+    }
+    .accordion-icon::before,
+    .accordion-icon::after {
+      content: '';
+      position: absolute;
+      background: #fdfdfd;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .accordion-icon::before {
+      width: 100%;
+      height: 1px;
+    }
+    .accordion-icon::after {
+      width: 1px;
+      height: 100%;
+    }
+    .accordion-item.is-open .accordion-icon {
+      transform: rotate(45deg);
+    }
+    .accordion-item.is-open .accordion-icon::before,
+    .accordion-item.is-open .accordion-icon::after {
+      background: var(--signal);
+    }
+    .accordion-panel {
+      height: 0;
+      overflow: hidden;
+      transition: height 420ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .accordion-panel-inner {
+      padding: 0 0.85vw 1.8vw;
+      width: 48vw;
+      font-family: var(--font-display);
+      font-size: 0.972vw;
+      line-height: 1.6;
+      color: rgba(235, 240, 252, 0.80);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75vw;
+    }
+    .acc-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5vw;
+      margin-top: 0.25vw;
+    }
+    .acc-pill {
+      font-family: var(--font-tag);
+      font-size: 0.833vw;
+      padding: 0.26vw 0.7vw;
+      border-radius: 6px;
+      background: rgba(108, 243, 163, 0.08);
+      border: 1px solid rgba(108, 243, 163, 0.24);
+      color: #dcffec;
+      letter-spacing: 0.02em;
+    }
+
+    /* Section 3: AI Tool Stack — 3D Cylindrical Carousel over live WebGL shader */
+    #toolstack {
+      padding: 6.2vw 0 2.6vw;
+      position: relative;
+      z-index: 10;
+      color: #fdfdfd;
+      user-select: none;
+    }
+    .ts-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 1.667vw;
+    }
+    .ts-title .split-letters-wrap,
+    .ts-title .split-words-wrap {
+      justify-content: center;
+    }
+    .ts-subtitle {
+      margin-top: 1.25vw;
+      max-width: 52vw;
+      color: rgba(253, 253, 253, 0.72);
+      font-size: 1.042vw;
+      line-height: 1.55;
+    }
+    .ts-subtitle .split-words-wrap {
+      justify-content: center;
+    }
+    .ts-stage {
+      margin: 2.8vw auto 0;
+      width: min(83.333vw, 1240px);
+      height: clamp(23.5rem, 30.5vw, 29rem);
+      perspective: 1600px;
+      perspective-origin: 50% 48%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+    }
+    .ts-stage:focus-visible {
+      outline: 1px solid rgba(107, 253, 255, 0.55);
+      outline-offset: 8px;
+      border-radius: 20px;
+    }
+    .ts-ring {
+      position: relative;
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .ts-card {
+      --ring-radius: 340px;
+      position: absolute;
+      top: calc(clamp(19.5rem, 25.5vw, 23.5rem) * -0.5);
+      left: 0;
+      width: clamp(19.5rem, 24.5vw, 22.5rem);
+      height: clamp(19.5rem, 25.5vw, 23.5rem);
+      border-radius: 24px;
+      background-color: #0b0b14;
+      padding: 1.85vw 1.95vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backface-visibility: hidden;
+      transition: opacity 340ms ease, border-color 340ms ease, box-shadow 340ms ease;
+    }
+    .ts-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ts-card-num {
+      font-family: var(--font-tag);
+      font-size: 0.86vw;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.45);
+    }
+    .ts-icon-badge {
+      width: 2.78vw;
+      height: 2.78vw;
+      min-width: 38px;
+      min-height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 300ms ease;
+    }
+    .ts-card-title {
+      margin-top: 1.35vw;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: clamp(1.32rem, 1.62vw, 1.72rem);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: #f5f7ff;
+    }
+    .ts-card-desc {
+      margin-top: 0.95vw;
+      font-family: var(--font-display);
+      font-size: clamp(0.84rem, 0.94vw, 0.98rem);
+      line-height: 1.72;
+      color: rgba(240, 244, 255, 0.78);
+    }
+    .ts-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5vw;
+      padding-top: 0.8vw;
+    }
+    .ts-pill {
+      font-family: var(--font-display);
+      font-size: clamp(0.72rem, 0.78vw, 0.82rem);
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.68);
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0.28vw 0.75vw;
+    }
+    .ts-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 80;
+      width: 3.333vw;
+      height: 3.333vw;
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 9999px;
+      background: rgba(11, 11, 20, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 220ms ease, color 220ms ease;
+    }
+    .ts-arrow-prev { left: 0.75rem; }
+    .ts-arrow-next { right: 0.75rem; }
+    .ts-arrow:hover {
+      border-color: rgba(107, 253, 255, 0.5);
+      color: #ffffff;
+    }
+    .ts-reticle {
+      position: absolute;
+      inset: -6px;
+      pointer-events: none;
+      opacity: 0;
+      transform: scale(1.14);
+      transition: opacity 200ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .ts-arrow:hover .ts-reticle {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .ts-reticle span {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-color: #6bfdff;
+    }
+    .ts-reticle .tl { top: 0; left: 0; border-top: 1.5px solid; border-left: 1.5px solid; }
+    .ts-reticle .tr { top: 0; right: 0; border-top: 1.5px solid; border-right: 1.5px solid; }
+    .ts-reticle .bl { bottom: 0; left: 0; border-bottom: 1.5px solid; border-left: 1.5px solid; }
+    .ts-reticle .br { bottom: 0; right: 0; border-bottom: 1.5px solid; border-right: 1.5px solid; }
+
+    .ts-dots {
+      margin-top: 1.6vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+    .ts-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.22);
+      transition: transform 220ms ease, background-color 220ms ease;
+    }
+    .ts-dot[aria-current="true"] {
+      background: rgba(255, 255, 255, 0.92);
+      transform: scale(1.4);
+    }
+
+    /* Footer — transparent over live shader */
+    .site-footer {
+      padding-top: 4.444vw;
+      color: #fdfdfd;
+      position: relative;
+      z-index: 10;
+    }
+    .footer-title {
+      text-align: center;
+    }
+    .footer-title .split-letters-wrap,
+    .footer-title .split-words-wrap {
+      justify-content: center;
+    }
+    .contact-pill {
+      margin: 2.917vw auto 0;
+      width: 42vw;
+      height: 3.542vw;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 0.556vw;
+      padding-left: 1.667vw;
+      display: flex;
+      align-items: center;
+      gap: 1.111vw;
+    }
+    .contact-pill input {
+      width: 12.5vw;
+      font-family: var(--font-display);
+      font-size: 1.042vw;
+      color: #fdfdfd;
+    }
+    .contact-pill input::placeholder {
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .contact-submit {
+      margin-left: auto;
+      align-self: stretch;
+      padding-inline: 1.25vw;
+      border: 1px solid rgba(108, 243, 163, 0.45);
+      color: var(--signal);
+      font-family: var(--font-display);
+      font-size: 1.042vw;
+      font-weight: 500;
+      transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease;
+      white-space: nowrap;
+    }
+    .contact-submit:hover {
+      border-color: var(--signal);
+      background: rgba(108, 243, 163, 0.12);
+    }
+    .contact-feedback {
+      text-align: center;
+      margin-top: 0.9vw;
+      min-height: 1.4em;
+      font-family: var(--font-tag);
+      font-size: 0.972vw;
+      color: var(--signal);
+      letter-spacing: 0.04em;
+    }
+    .footer-divider {
+      margin-top: 3.6vw;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      width: 100%;
+    }
+    .footer-bottom {
+      margin: 2.014vw auto 0;
+      width: 96.667vw;
+      padding-bottom: 4.444vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 4vw;
+    }
+    .footer-brand-col {
+      max-width: 28vw;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25vw;
+    }
+    .footer-tagline {
+      color: rgba(253, 253, 253, 0.78);
+    }
+    .footer-cols {
+      display: flex;
+      gap: 5.5vw;
+    }
+    .footer-col {
+      width: 13.5vw;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25vw;
+    }
+    .footer-col-heading {
+      color: #fdfdfd;
+    }
+    .footer-col-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.833vw;
+      list-style: none;
+    }
+    .footer-col-links a,
+    .footer-col-links span {
+      font-family: var(--font-display);
+      font-size: 1.042vw;
+      color: rgba(255, 255, 255, 0.7);
+      transition: color 200ms ease;
+      word-break: break-all;
+    }
+    .footer-col-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Responsive (< 1024px) */
+    @media (max-width: 1023.98px) {
+      .display-title {
+        font-size: 3.1rem;
+        line-height: 1.02;
+      }
+      .tag-copy {
+        font-size: 0.875rem;
+        line-height: 1.4;
+      }
+      .body-copy {
+        font-size: 0.9375rem;
+        line-height: 1.5;
+      }
+
+      /* Loader mobile */
+      #loader {
+        font-size: 0.875rem;
+        padding: 1.25rem 1.5rem;
+      }
+      .loader-init {
+        font-size: 0.75rem;
+      }
+
+      /* Header tablet & split-screen (720px - 1023px keeps full top nav!) */
+      .site-header {
+        top: 0.85rem;
+        height: 3.25rem;
+        width: min(46rem, calc(100% - 2rem));
+        max-width: none;
+        padding: 0.45rem 0.55rem 0.45rem 0.9rem;
+      }
+      .brand-mark {
+        height: 1.35rem;
+        gap: 0.45rem;
+      }
+      .brand-mark-icon {
+        width: 1.35rem;
+        height: 1.35rem;
+      }
+      .brand-mark-text {
+        font-size: 0.95rem;
+      }
+      .header-nav {
+        gap: 1.35rem;
+        font-size: 0.875rem;
+      }
+      .header-cta {
+        font-size: 0.875rem;
+        padding-inline: 0.85rem;
+        gap: 0.4rem;
+      }
+    }
+
+    @media (max-width: 719.98px) {
+      .site-header {
+        top: 1rem;
+        height: 3.35rem;
+        width: calc(100% - 2.5rem);
+        padding: 0.5rem 0.75rem 0.5rem 1rem;
+      }
+      .header-nav,
+      .header-cta {
+        display: none;
+      }
+      .burger-btn {
+        display: inline-flex;
+      }
+      .mobile-menu {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 1023.98px) {
+
+      /* CTA mobile */
+      .cta-send {
+        gap: 4px;
+      }
+      .cta-send-block {
+        padding: 0.95rem 2.25rem;
+        font-size: 0.9375rem;
+      }
+      .cta-send-tile {
+        width: 3.1rem;
+        height: 3.1rem;
+      }
+
+      /* Hero overlay mobile */
+      #hero-overlay {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 6.5rem 1.5rem 2rem;
+      }
+      #hero-overlay .hero-title,
+      #hero-overlay .hero-bottom,
+      #hero-overlay .hero-tagline,
+      #hero-overlay .hero-support,
+      #hero-overlay .hero-tags,
+      #hero-overlay .hero-cta-wrap {
+        position: static;
+        width: auto;
+        height: auto;
+      }
+      #hero-overlay .hero-title {
+        font-size: 3.25rem;
+      }
+      #hero-overlay .hero-bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+      #hero-overlay .hero-tags {
+        flex-wrap: wrap;
+        gap: 0.65rem;
+      }
+      .tag-dot {
+        width: 4px;
+        height: 4px;
+      }
+
+      /* Galaxy overlay mobile */
+      #galaxy-overlay {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 6.5rem 1.5rem 2rem;
+      }
+      #galaxy-overlay .galaxy-title,
+      #galaxy-overlay .galaxy-bottom,
+      #galaxy-overlay .galaxy-support,
+      #galaxy-overlay .stat-item {
+        position: static;
+        transform: none;
+        width: 100%;
+        height: auto;
+      }
+      #galaxy-overlay .galaxy-rule,
+      #galaxy-overlay .galaxy-divider {
+        display: none;
+      }
+      #galaxy-overlay .galaxy-bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .stats-mobile-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .stat-value {
+        font-size: 1.75rem;
+      }
+      .stat-label {
+        font-size: 0.8125rem;
+      }
+      #galaxy-overlay .stat-item {
+        padding-left: 0.75rem;
+        gap: 0.35rem;
+      }
+
+      /* Brain overlay mobile */
+      #brain-overlay {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 1.25rem;
+        padding: 6rem 1.5rem 2rem;
+      }
+      #brain-overlay .brain-title-tl,
+      #brain-overlay .brain-title-br,
+      #brain-overlay .brain-tag-left,
+      #brain-overlay .brain-tag-right,
+      #brain-overlay .brain-cta-wrap {
+        position: static;
+        width: 100%;
+        text-align: center;
+      }
+      #brain-overlay .brain-title-tl .split-letters-wrap,
+      #brain-overlay .brain-title-br .split-letters-wrap,
+      #brain-overlay .brain-tag-left .split-words-wrap,
+      #brain-overlay .brain-tag-right .split-words-wrap {
+        justify-content: center;
+      }
+
+      /* Obsidian Glass Card 1 mobile */
+      #financial {
+        height: auto;
+        width: calc(100% - 3rem);
+        margin-bottom: 1.5rem;
+      }
+      .white-card {
+        border-radius: 20px;
+      }
+      #financial .white-card {
+        padding: 1.6rem 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+      #financial .fin-divider {
+        position: static;
+        width: 100%;
+      }
+      #financial .fin-title,
+      #financial .fin-subtitle-badge,
+      #financial .fin-arch-panel,
+      #financial .fin-idx-1,
+      #financial .fin-body-1,
+      #financial .fin-idx-2,
+      #financial .fin-body-2,
+      #financial .fin-idx-3,
+      #financial .fin-body-3 {
+        position: static;
+        width: 100%;
+      }
+      #financial .fin-arch-panel {
+        height: auto;
+        border-radius: 14px;
+        padding: 1.1rem 1rem 1.15rem;
+        gap: 0.85rem;
+      }
+      #financial .fin-arch-panel::before {
+        background-size: 22px 22px;
+      }
+      .arch-top-bar {
+        font-size: 0.6875rem;
+        padding-bottom: 0.65rem;
+      }
+      .arch-live-badge {
+        gap: 0.35rem;
+      }
+      .arch-svg-stage {
+        padding: 0.25rem 0;
+      }
+      .arch-svg-stage svg {
+        max-height: 220px;
+      }
+      .arch-console {
+        padding: 0.75rem 0.8rem;
+        gap: 0.6rem;
+      }
+      .arch-tabs {
+        gap: 0.3rem;
+      }
+      .arch-tab {
+        font-size: 0.6875rem;
+        padding: 0.38rem 0.15rem;
+        letter-spacing: 0;
+      }
+      .arch-tele-flow {
+        font-size: 0.8125rem;
+        padding-bottom: 0.45rem;
+      }
+      .arch-metrics-grid {
+        gap: 0.5rem;
+      }
+      .arch-metric-label {
+        font-size: 0.6875rem;
+      }
+      .arch-metric-val {
+        font-size: 0.9375rem;
+      }
+      .fin-meta-line {
+        font-size: 0.8125rem;
+      }
+      .fin-lead-text,
+      #financial .fin-body-1,
+      #financial .fin-body-2,
+      #financial .fin-body-3 {
+        font-size: 0.9375rem;
+      }
+
+      /* White Card 2 (FAQ) mobile */
+      #faq {
+        width: calc(100% - 3rem);
+      }
+      #faq .faq-card {
+        padding: 2rem 1.5rem 2.5rem;
+      }
+      .asterisk-mark {
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+      .accordion-list {
+        margin-top: 2rem;
+        width: 100%;
+      }
+      .accordion-trigger {
+        padding: 1.15rem 0.25rem;
+      }
+      .accordion-meta {
+        font-size: 0.75rem;
+      }
+      .accordion-q {
+        font-size: 0.9375rem;
+      }
+      .accordion-panel-inner {
+        width: 100%;
+        padding: 0 0.25rem 1.25rem;
+        font-size: 0.9rem;
+      }
+      .acc-pill {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.5rem;
+      }
+
+      /* AI Tool Stack mobile */
+      #toolstack {
+        padding: 4rem 0 1.5rem;
+      }
+      .ts-header {
+        padding: 0 1.5rem;
+      }
+      .ts-subtitle {
+        margin-top: 0.85rem;
+        max-width: 100%;
+        font-size: 0.9375rem;
+      }
+      .ts-stage {
+        margin-top: 1.75rem;
+        width: 100%;
+        height: 22.5rem;
+      }
+      .ts-card {
+        --ring-radius: 215px;
+        width: min(17.5rem, 72vw);
+        height: 19.5rem;
+        top: -9.75rem;
+        padding: 1.35rem 1.4rem;
+        border-radius: 20px;
+      }
+      .ts-card-num {
+        font-size: 0.75rem;
+      }
+      .ts-card-title {
+        margin-top: 0.95rem;
+        font-size: 1.28rem;
+      }
+      .ts-card-desc {
+        margin-top: 0.65rem;
+        font-size: 0.85rem;
+        line-height: 1.65;
+      }
+      .ts-card-tags {
+        gap: 0.4rem;
+      }
+      .ts-pill {
+        font-size: 0.72rem;
+        padding: 0.22rem 0.6rem;
+      }
+      .ts-arrow {
+        display: none;
+      }
+      .ts-dots {
+        margin-top: 1rem;
+      }
+
+      /* Footer mobile */
+      .site-footer {
+        padding-top: 3.5rem;
+      }
+      .contact-pill {
+        margin: 2rem auto 0;
+        width: calc(100% - 3rem);
+        height: auto;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem;
+        gap: 0.85rem;
+      }
+      .contact-pill input {
+        width: 100%;
+        font-size: 0.95rem;
+        padding: 0.65rem 0.5rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .contact-submit {
+        margin-left: 0;
+        width: 100%;
+        padding: 0.85rem 1rem;
+        font-size: 0.95rem;
+        text-align: center;
+      }
+      .contact-feedback {
+        font-size: 0.85rem;
+      }
+      .footer-divider {
+        margin-top: 3rem;
+      }
+      .footer-bottom {
+        width: calc(100% - 3rem);
+        flex-direction: column;
+        gap: 2.5rem;
+        padding-bottom: 3rem;
+      }
+      .footer-brand-col {
+        max-width: 100%;
+        gap: 0.75rem;
+      }
+      .footer-cols {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem 1.5rem;
+      }
+      .footer-col {
+        width: 100%;
+        gap: 0.75rem;
+      }
+      .footer-col-links {
+        gap: 0.5rem;
+      }
+      .footer-col-links a,
+      .footer-col-links span {
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 639.98px) {
+      .stats-mobile-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- WebGL Scene Canvas -->
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+  <!-- Loader Curtain -->
+  <div id="loader" aria-label="Loading">
+    <canvas id="loader-stars" aria-hidden="true"></canvas>
+    <div class="loader-top">
+      <span>EAMES · 卜文旭</span>
+      <span class="loader-sys">AI—PM</span>
+    </div>
+    <div class="loader-bottom">
+      <div class="loader-status-row">
+        <span class="loader-init">INITIALIZING PORTFOLIO ENVIRONMENT</span>
+        <span class="loader-counter">
+          <span class="loader-num" id="loader-num">000</span><span class="loader-pct">%</span>
+        </span>
+      </div>
+      <div class="loader-track">
+        <div class="loader-bar" id="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Glass Pill Header -->
+  <header class="site-header">
+    <a href="#top" class="brand-mark" data-nav="top" aria-label="卜文旭 Eames 首页">
+      <img class="brand-mark-icon" src="./assets/asterisk.svg" alt="" style="filter: invert(1);">
+      <span class="brand-mark-text">EAMES</span>
+    </a>
+    <nav class="header-nav" aria-label="主导航">
+      <a href="#top" data-nav="top">首页</a>
+      <a href="#track2" data-nav="metrics">商业战绩</a>
+      <a href="#financial" data-nav="about">核心优势</a>
+      <a href="#faq" data-nav="experience">项目履历</a>
+      <a href="#toolstack" data-nav="toolstack">工具栈</a>
+    </nav>
+    <a href="#contact" class="header-cta" data-nav="contact">
+      <span>联系我</span>
+      <span class="header-cta-dot" aria-hidden="true"></span>
+    </a>
+    <button class="burger-btn" id="burger-btn" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Mobile Overlay Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#top" data-nav="top">首页</a>
+    <a href="#track2" data-nav="metrics">商业战绩</a>
+    <a href="#financial" data-nav="about">核心优势</a>
+    <a href="#faq" data-nav="experience">项目履历</a>
+    <a href="#toolstack" data-nav="toolstack">工具栈</a>
+    <a href="#contact" data-nav="contact">联系我</a>
+  </div>
+
+  <main id="top">
+    <!-- 1. Hero Fixed Overlay -->
+    <section id="hero-overlay" class="fixed-overlay" aria-label="个人简介">
+      <h1 class="display-title hero-title" data-reveal="letter" data-mode="once" data-delay="200">卜文旭<br>AI 产品经理</h1>
+      <div class="hero-bottom">
+        <p class="tag-copy hero-tagline" data-reveal="word" data-mode="once" data-delay="500">计算机科班 · 3年+ 全职 AI 产品经验 — 覆盖 LLM、CV 与游戏决策 AI。</p>
+        <p class="body-copy hero-support" data-reveal="word" data-mode="once" data-delay="560">围绕业务 ROI 构建“数据—评测—调优”闭环，在智慧工厂、自动泊车与《永劫无间》落地高可靠 AI 产品。</p>
+        <div class="tag-copy hero-tags" data-reveal="unit" data-mode="once" data-delay="700">
+          <span>[ LLM &amp; RAG ]</span>
+          <span class="tag-dot" aria-hidden="true"></span>
+          <span>[ CV 视觉感知 ]</span>
+          <span class="tag-dot" aria-hidden="true"></span>
+          <span>[ 强化学习决策 ]</span>
+        </div>
+        <div class="hero-cta-wrap" data-reveal="unit" data-mode="once" data-delay="820">
+          <a href="#contact" class="cta-send" data-nav="contact">
+            <span class="cta-send-block">发起沟通</span>
+            <span class="cta-send-tile" aria-hidden="true">
+              <svg viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="51" height="51" fill="white"/>
+                <path d="M26.293 23.583L34.4834 15.3926L35.6064 16.5156L27.416 24.7061H39V26.2939H27.418L35.6084 34.4844L34.4854 35.6074L26.293 27.415V39H24.7051V27.417L16.5146 35.6074L15.3916 34.4844L23.582 26.2939H12V24.7061H23.584L15.3936 16.5156L16.5166 15.3926L24.7051 23.5811V12H26.293V23.583Z" fill="black"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Galaxy Fixed Overlay -->
+    <section id="galaxy-overlay" class="fixed-overlay" aria-label="核心量化战绩">
+      <h2 class="display-title galaxy-title" data-reveal="letter" data-mode="always" data-delay="0">数据评测调优 · 驱动业务 ROI</h2>
+      <div class="galaxy-bottom">
+        <p class="body-copy galaxy-support" data-reveal="word" data-mode="always" data-delay="200">跨越工业多模态知识库、智驾视觉预标注管线与高并发对局强化学习，让每一次模型演进都可量化、可追溯、可兜底。</p>
+        <div class="galaxy-rule" aria-hidden="true"></div>
+        <div class="galaxy-divider div-1" aria-hidden="true"></div>
+        <div class="galaxy-divider div-2" aria-hidden="true"></div>
+        <div class="galaxy-divider div-3" aria-hidden="true"></div>
+
+        <div class="stats-mobile-grid">
+          <div class="stat-item stat-1" data-reveal="unit" data-mode="always" data-delay="260">
+            <span class="stat-value">92.3%</span>
+            <span class="stat-label">臻鼎 · 维修字段 AI 提取率</span>
+          </div>
+          <div class="stat-item stat-2" data-reveal="unit" data-mode="always" data-delay="320">
+            <span class="stat-value">-64%</span>
+            <span class="stat-label">臻鼎 · 单次维修准备耗时</span>
+          </div>
+          <div class="stat-item stat-3" data-reveal="unit" data-mode="always" data-delay="380">
+            <span class="stat-value">15w+</span>
+            <span class="stat-label">小鹏 · 泊车感知图像交付</span>
+          </div>
+          <div class="stat-item stat-4" data-reveal="unit" data-mode="always" data-delay="440">
+            <span class="stat-value">28%</span>
+            <span class="stat-label">网易 · 盲测 AI 指认检出率</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Brain Fixed Overlay -->
+    <section id="brain-overlay" class="fixed-overlay" aria-label="产品方法论">
+      <h2 class="display-title brain-title-tl" data-reveal="letter" data-mode="always" data-delay="0">评测治理 · 人机兜底</h2>
+      <h2 class="display-title brain-title-br" data-reveal="letter" data-mode="always" data-delay="120">容错隔离 · 算力权衡</h2>
+      <p class="tag-copy brain-tag-left" data-reveal="word" data-mode="always" data-delay="200">黄金评测集搭建 · 混合盲测准入 · BADCASE 归因迭代 · 双栏原文溯源审核与异常无感降级。</p>
+      <p class="tag-copy brain-tag-right" data-reveal="word" data-mode="always" data-delay="260">数据不出域与内外网权限隔离 · 推理成本与实时体验最优解</p>
+      <div class="brain-cta-wrap" data-reveal="unit" data-mode="always" data-delay="500">
+        <a href="#faq" class="cta-send" data-nav="experience">
+          <span class="cta-send-block">查看项目履历</span>
+          <span class="cta-send-tile" aria-hidden="true">
+            <svg viewBox="0 0 51 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="51" height="51" fill="white"/>
+              <path d="M26.293 23.583L34.4834 15.3926L35.6064 16.5156L27.416 24.7061H39V26.2939H27.418L35.6084 34.4844L34.4854 35.6074L26.293 27.415V39H24.7051V27.417L16.5146 35.6074L15.3916 34.4844L23.582 26.2939H12V24.7061H23.584L15.3936 16.5156L16.5166 15.3926L24.7051 23.5811V12H26.293V23.583Z" fill="black"/>
+            </svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Scroll Clock Tracks (0 → 4) -->
+    <div aria-hidden="true" style="pointer-events:none">
+      <div id="track1" style="height:200lvh"></div>
+      <div id="track2" style="height:200lvh"></div>
+      <div id="track3" style="height:200lvh"></div>
+      <div style="height:100lvh"></div>
+    </div>
+
+    <!-- In-Flow Cards & Footer -->
+    <div class="inflow-content">
+
+      <!-- Card 1: Core Advantages ("复合型 AI 产品架构") -->
+      <section id="financial" aria-label="个人优势">
+        <div class="white-card" data-reveal="card" data-mode="always">
+          <h2 class="display-title fin-title" data-reveal="letter" data-mode="always" data-delay="60">复合型 AI 产品架构</h2>
+
+          <div class="fin-subtitle-badge" data-reveal="unit" data-mode="always" data-delay="140">
+            <span class="fin-meta-line">EAMES BU · 卜文旭 · AI PRODUCT MANAGER · WENXV.COM</span>
+            <p class="fin-lead-text">兼具智慧工厂 ToB（臻鼎科技）、智驾自动泊车（小鹏汽车）与竞技动作游戏（网易《永劫无间》）三类高复杂度场景的从 0 到 1 商业化落地经验。</p>
+          </div>
+
+          <div class="fin-arch-panel" id="fin-arch-panel" data-reveal="unit" data-mode="always" data-delay="120" aria-label="数据—评测—调优 AI 闭环架构">
+            <div class="arch-top-bar">
+              <span>[ CLOSED-LOOP ENGINE ]</span>
+              <span class="arch-live-badge"><span class="arch-live-dot" aria-hidden="true"></span>ROI DRIVEN</span>
+            </div>
+
+            <div class="arch-svg-stage" aria-hidden="true">
+              <svg viewBox="0 0 360 264" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="arch-orbit-grad" x1="60" y1="30" x2="300" y2="234" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#6cf3a3" stop-opacity="0.88"/>
+                    <stop offset="50%" stop-color="#6cf3a3" stop-opacity="0.08"/>
+                    <stop offset="100%" stop-color="#a882ff" stop-opacity="0.65"/>
+                  </linearGradient>
+                  <radialGradient id="arch-core-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#6cf3a3" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#6cf3a3" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Subtle radar axes & reference rings -->
+                <line x1="180" y1="20" x2="180" y2="244" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+                <line x1="36" y1="132" x2="324" y2="132" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+                <circle cx="180" cy="132" r="102" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                <circle cx="180" cy="132" r="78" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="4 5"/>
+
+                <!-- Rotating closed-loop signal arc -->
+                <g class="arch-orbit-spin">
+                  <circle cx="180" cy="132" r="78" stroke="url(#arch-orbit-grad)" stroke-width="1.8" stroke-dasharray="110 380" stroke-linecap="round"/>
+                  <circle cx="180" cy="54" r="3.5" fill="#6cf3a3"/>
+                </g>
+
+                <!-- Clockwise directional chevrons -->
+                <path d="M235 74 L241 75 L239 81" stroke="rgba(108,243,163,0.62)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M238 186 L237 192 L231 190" stroke="rgba(108,243,163,0.62)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M125 190 L119 189 L121 183" stroke="rgba(108,243,163,0.62)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M122 78 L123 72 L129 74" stroke="rgba(108,243,163,0.62)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Center ROI Hub -->
+                <circle cx="180" cy="132" r="46" fill="url(#arch-core-glow)"/>
+                <circle cx="180" cy="132" r="35" fill="rgba(12,15,29,0.95)" stroke="rgba(108,243,163,0.45)" stroke-width="1.2"/>
+                <circle cx="180" cy="132" r="29" stroke="rgba(255,255,255,0.09)" stroke-width="0.8"/>
+                <text x="180" y="129" text-anchor="middle" fill="#fdfdfd" font-size="11.5" font-weight="500" letter-spacing="0.8">业务 ROI</text>
+                <text x="180" y="143" text-anchor="middle" fill="rgba(108,243,163,0.88)" font-size="7.8" letter-spacing="1.2">CLOSED LOOP</text>
+
+                <!-- Node 01: Top (Data Pipeline) -->
+                <g class="arch-node-group is-highlight" data-stage="0">
+                  <rect class="arch-node-pill" x="122" y="12" width="116" height="36" rx="9" fill="rgba(15,18,34,0.92)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                  <text x="180" y="27" text-anchor="middle" fill="#fdfdfd" font-size="10.5" font-weight="500">01 · 数据管线</text>
+                  <text id="arch-sub-0" x="180" y="40" text-anchor="middle" fill="rgba(235,240,252,0.62)" font-size="8.2">多模态文档与图纸解析</text>
+                </g>
+
+                <!-- Node 02: Right (Golden Eval) -->
+                <g class="arch-node-group is-highlight" data-stage="1">
+                  <rect class="arch-node-pill" x="246" y="114" width="108" height="36" rx="9" fill="rgba(15,18,34,0.92)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                  <text x="300" y="129" text-anchor="middle" fill="#fdfdfd" font-size="10.5" font-weight="500">02 · 黄金评测</text>
+                  <text id="arch-sub-1" x="300" y="142" text-anchor="middle" fill="rgba(235,240,252,0.62)" font-size="8.2">盲测准入 / Badcase</text>
+                </g>
+
+                <!-- Node 03: Bottom (Model Evolution) -->
+                <g class="arch-node-group is-highlight" data-stage="2">
+                  <rect class="arch-node-pill" x="122" y="216" width="116" height="36" rx="9" fill="rgba(15,18,34,0.92)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                  <text x="180" y="231" text-anchor="middle" fill="#fdfdfd" font-size="10.5" font-weight="500">03 · 模型演进</text>
+                  <text id="arch-sub-2" x="180" y="244" text-anchor="middle" fill="rgba(235,240,252,0.62)" font-size="8.2">Qwen3 + 混合 RAG</text>
+                </g>
+
+                <!-- Node 04: Left (Human-in-the-loop Fallback) -->
+                <g class="arch-node-group is-highlight" data-stage="3">
+                  <rect class="arch-node-pill" x="6" y="114" width="108" height="36" rx="9" fill="rgba(15,18,34,0.92)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                  <text x="60" y="129" text-anchor="middle" fill="#fdfdfd" font-size="10.5" font-weight="500">04 · 人机兜底</text>
+                  <text id="arch-sub-3" x="60" y="142" text-anchor="middle" fill="rgba(235,240,252,0.62)" font-size="8.2">双栏溯源 / 零阻断</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="arch-console">
+              <div class="arch-tabs" role="tablist" aria-label="三大落地场景切换">
+                <button type="button" class="arch-tab is-active" role="tab" aria-selected="true" data-arch-domain="0">智慧工厂 · LLM</button>
+                <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch-domain="1">智能驾驶 · CV</button>
+                <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch-domain="2">游戏决策 · RL</button>
+              </div>
+              <div class="arch-tele-flow" id="arch-tele-flow">臻鼎科技 · 内网 Qwen3 升级 + 混合 RAG 维修知识闭环</div>
+              <div class="arch-metrics-grid">
+                <div class="arch-metric-box">
+                  <span class="arch-metric-label" id="arch-m1-label">多模态结构化提取率</span>
+                  <span class="arch-metric-val" id="arch-m1-val">92.3%</span>
+                </div>
+                <div class="arch-metric-box">
+                  <span class="arch-metric-label" id="arch-m2-label">现场平均排障耗时</span>
+                  <span class="arch-metric-val" id="arch-m2-val">-64%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fin-divider" aria-hidden="true"></div>
+
+          <span class="tag-copy fin-idx-1" data-reveal="unit" data-mode="always" data-delay="120">[ 01 · 复合技术背景 ]</span>
+          <p class="body-copy fin-body-1" data-reveal="word" data-mode="always" data-delay="160">计算机科班出身，深耕 LLM、CV 与游戏决策 AI（RL/行为树），熟悉私有化部署、RAG 混合检索、多模态文档解析与离线预标注管线。</p>
+
+          <span class="tag-copy fin-idx-2" data-reveal="unit" data-mode="always" data-delay="180">[ 02 · 评测与治理闭环 ]</span>
+          <p class="body-copy fin-body-2" data-reveal="word" data-mode="always" data-delay="220">围绕业务 ROI 搭建黄金评测集、混合盲测准入与 Badcase 归因台账，设计双栏原文溯源与异常无感降级人工兜底，零阻断现场业务。</p>
+
+          <span class="tag-copy fin-idx-3" data-reveal="unit" data-mode="always" data-delay="240">[ 03 · 商业落地权衡 ]</span>
+          <p class="body-copy fin-body-3" data-reveal="word" data-mode="always" data-delay="280">善于在业务容错边界、集团信息安全红线、端到端交互体验与服务端并发算力成本之间做出工程化最优权衡。</p>
+        </div>
+      </section>
+
+      <!-- Card 2: Work Experience & Q&A Accordion -->
+      <section id="faq" aria-label="工作经历与代表项目">
+        <div class="white-card faq-card" data-reveal="card" data-mode="always">
+          <img id="faq-asterisk" class="asterisk-mark" src="./assets/asterisk.svg" alt="">
+          <h2 class="display-title faq-title" data-reveal="letter" data-mode="always" data-delay="60">实战履历与核心项目</h2>
+
+          <div class="accordion-list" data-reveal="unit" data-mode="always" data-delay="180">
+            <!-- Item 1: ZDT (Starts Open) -->
+            <div class="accordion-item is-open">
+              <button class="accordion-trigger" type="button" aria-expanded="true">
+                <span class="accordion-q-wrap">
+                  <span class="accordion-meta">2024.11 — 2026.10 · 臻鼎科技集团 · AI 产品经理</span>
+                  <span class="accordion-q">智慧工厂 AI 设备维修知识闭环与协同系统</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>作为产品负责人从 0 到 1 主导多厂区自动化物流设备（AGV、立库等）AI 维修协同系统。在数据不出域与外商隔离红线下，设计“内部管理 + 外商独立门户 + 内网 AI 处理”架构；推进底座由 Qwen2.5 平滑升级至 Qwen3，结合语音转写、多模态解析与混合检索，并落地双栏原文溯源审核与业务解耦无感降级机制。</p>
+                  <div class="acc-highlights">
+                    <span class="acc-pill">线上归档率 94.6% · 680+ 故障案例</span>
+                    <span class="acc-pill">字段提取率 76.4% → 92.3%</span>
+                    <span class="acc-pill">Top5 检索命中率 84.5%</span>
+                    <span class="acc-pill">维修准备耗时 -64%（45m→16m）</span>
+                    <span class="acc-pill">厂商二次到场率 -18%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 2: XPeng -->
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false">
+                <span class="accordion-q-wrap">
+                  <span class="accordion-meta">2023.07 — 2024.10 · 广东小鹏汽车科技集团 · AI 产品经理</span>
+                  <span class="accordion-q">汽车自动泊车系统 —— 智能标注平台与视觉感知评测闭环</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>围绕自动泊车感知图像交付痛点，统筹算法与数据团队统一复杂光照/遮挡下的车位、锥桶、限位器判定口径；主导重构“离线预标注 + 人工微调”管线，引入开源分割模型（SAM 类）辅助异形轮廓分割与紧致外接框生成，打通量化质检流转，并独立搭建 3,600 张复杂场景非训练固定评测集。</p>
+                  <div class="acc-highlights">
+                    <span class="acc-pill">2D 预标框可用率 84.2%</span>
+                    <span class="acc-pill">单帧耗时 -56%（105s→46s）</span>
+                    <span class="acc-pill">支撑 15w+ 泊车图像按期交付</span>
+                    <span class="acc-pill">抽检一次合格率 86.5% → 97.4%</span>
+                    <span class="acc-pill">返修打回率 -58%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 3: NetEase Games -->
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false">
+                <span class="accordion-q-wrap">
+                  <span class="accordion-meta">2022.10 — 2023.05 · 网易游戏 · AI 产品经理助理（游戏 AI 方向）</span>
+                  <span class="accordion-q">《永劫无间》拟人化 AI 对战 Bot 策略优化与体验评测闭环</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>针对强化学习“噩梦 AI”压迫感过强与规则人机呆板造成的难度断层，抽样归纳极限帧振刀、卡地形等破绽，制定“拟人度 + 博弈爽感”标准与混合盲测准入；引入人类反应延迟窗口、视野盲区与受控失误率约束“RL + 行为树”输出，并协同推进轻量化推理与行为树剪枝控制高并发服务端 CPU 开销。</p>
+                  <div class="acc-highlights">
+                    <span class="acc-pill">盲测 AI 指认检出率 62% → 28%</span>
+                    <span class="acc-pill">匹配平均等待时长缩短 &gt;50%</span>
+                    <span class="acc-pill">低分段新玩家 7 日留存 +8.5%</span>
+                    <span class="acc-pill">多 Bot 并发 CPU 开销显著收敛</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 4: Collaboration & Role Fit -->
+            <div class="accordion-item">
+              <button class="accordion-trigger" type="button" aria-expanded="false">
+                <span class="accordion-q-wrap">
+                  <span class="accordion-meta">COLLABORATION &amp; AVAILABILITY · 职业方向与联系方式</span>
+                  <span class="accordion-q">目前关注哪些 AI 产品机会？如何快速取得联系？</span>
+                </span>
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+              <div class="accordion-panel">
+                <div class="accordion-panel-inner">
+                  <p>重点关注大模型应用与 Agent 工作流、多模态知识工程、智能硬件/智驾数据闭环及高交互决策 AI 产品岗位。欢迎通过下方表单留言，或直接致电 17829407286、发送邮件至 b2913336346@gmail.com。</p>
+                  <div class="acc-highlights">
+                    <span class="acc-pill">TEL: 178-2940-7286</span>
+                    <span class="acc-pill">MAIL: b2913336346@gmail.com</span>
+                    <span class="acc-pill">WEB: https://wenxv.com</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: AI Tool Stack (3D Cylindrical Ring over live WebGL shader) -->
+      <section id="toolstack" aria-label="AI 工具栈">
+        <div class="ts-header">
+          <h2 class="display-title ts-title" data-reveal="letter" data-mode="always" data-delay="0">AI 工具栈</h2>
+          <p class="body-copy ts-subtitle" data-reveal="word" data-mode="always" data-delay="140">按场景选模型与管线：私有化底座演进、多模态交叉核验、黄金评测治理与强化学习决策沙盒。</p>
+        </div>
+
+        <div class="ts-stage" id="ts-stage" tabindex="0" role="region" aria-label="AI 工具栈卡片轮播，支持拖拽或左右方向键切换" data-reveal="unit" data-mode="always" data-delay="220">
+          <button type="button" class="ts-arrow ts-arrow-prev" id="ts-prev" aria-label="上一张工具卡片">
+            <span class="ts-reticle" aria-hidden="true">
+              <span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span>
+            </span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 18l-6-6 6-6"/>
+            </svg>
+          </button>
+
+          <div class="ts-ring" id="ts-ring"></div>
+
+          <button type="button" class="ts-arrow ts-arrow-next" id="ts-next" aria-label="下一张工具卡片">
+            <span class="ts-reticle" aria-hidden="true">
+              <span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span>
+            </span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="ts-dots" id="ts-dots" data-reveal="unit" data-mode="always" data-delay="280"></div>
+      </section>
+
+      <!-- Footer -->
+      <footer id="contact" class="site-footer">
+        <h2 class="display-title footer-title" data-reveal="letter" data-mode="once" data-delay="0">期待与你交流</h2>
+
+        <form class="contact-pill" id="contact-form" novalidate>
+          <input type="text" name="name" placeholder="您的姓名 / 团队" aria-label="您的姓名或团队" required>
+          <input type="email" name="email" placeholder="联系邮箱" aria-label="联系邮箱" required>
+          <button type="submit" class="contact-submit">发送联络请求</button>
+        </form>
+        <div class="contact-feedback" id="contact-feedback" role="status" aria-live="polite"></div>
+
+        <div class="footer-divider" aria-hidden="true"></div>
+
+        <div class="footer-bottom">
+          <div class="footer-brand-col">
+            <a href="#top" class="brand-mark" data-nav="top">
+              <img class="brand-mark-icon" src="./assets/asterisk.svg" alt="" style="filter: invert(1);">
+              <span class="brand-mark-text">EAMES · 卜文旭</span>
+            </a>
+            <p class="tag-copy footer-tagline">围绕业务 ROI 构建“数据—评测—调优”闭环，打造可信、高效、好用的 AI 产品。</p>
+          </div>
+
+          <div class="footer-cols">
+            <div class="footer-col">
+              <h3 class="tag-copy footer-col-heading">技术领域</h3>
+              <ul class="footer-col-links">
+                <li><a href="#financial" data-nav="about">LLM 私有化与演进</a></li>
+                <li><a href="#financial" data-nav="about">RAG 与多模态解析</a></li>
+                <li><a href="#faq" data-nav="experience">CV 离线预标注管线</a></li>
+                <li><a href="#faq" data-nav="experience">RL + 行为树决策</a></li>
+                <li><a href="#track2" data-nav="metrics">黄金评测集治理</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h3 class="tag-copy footer-col-heading">工作履历</h3>
+              <ul class="footer-col-links">
+                <li><a href="#faq" data-open-acc="0">臻鼎科技集团 (24-26)</a></li>
+                <li><a href="#faq" data-open-acc="1">小鹏汽车科技 (23-24)</a></li>
+                <li><a href="#faq" data-open-acc="2">网易游戏 (22-23)</a></li>
+                <li><a href="#financial" data-nav="about">核心竞争力概览</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h3 class="tag-copy footer-col-heading">直接联系</h3>
+              <ul class="footer-col-links">
+                <li><a href="tel:17829407286">178-2940-7286</a></li>
+                <li><a href="mailto:b2913336346@gmail.com">b2913336346@gmail.com</a></li>
+                <li><a href="https://wenxv.com" target="_blank" rel="noopener noreferrer">wenxv.com</a></li>
+                <li><a href="#top" data-nav="top">返回顶部 ↑</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+    /* =========================================================================
+       FIXED CONSTANTS & ADAPTIVE TIERS
+    ========================================================================= */
+    const ASSET_BASE_URL = './assets';
+    const BRAIN_MESH_URL = `${ASSET_BASE_URL}/brain-mesh.bin`;
+
+    const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function resolveTier(w) {
+      // Resolve once on mount from window.innerWidth; the last row the width fits under wins.
+      let tier = {
+        orbCount: 23000, orbPointSize: 28, orbCameraZ: 3.8, orbMoveY: 0.8,
+        galaxySegW: 160, galaxySegH: 420, brainCount: 130000, atmoCount: 260, atmoSize: 23,
+        pointer: true, dprMin: 1, dprMax: 2, fps: 60, progressLerp: 0.07, bloom: true
+      };
+      if (w <= 1440) {
+        tier = {
+          orbCount: 17000, orbPointSize: 27, orbCameraZ: 3.8, orbMoveY: 0.8,
+          galaxySegW: 130, galaxySegH: 330, brainCount: 90000, atmoCount: 210, atmoSize: 22,
+          pointer: true, dprMin: 1, dprMax: 1.75, fps: 60, progressLerp: 0.08, bloom: true
+        };
+      }
+      if (w <= 1024) {
+        tier = {
+          orbCount: 11000, orbPointSize: 24, orbCameraZ: 4.5, orbMoveY: 0.9,
+          galaxySegW: 100, galaxySegH: 250, brainCount: 50000, atmoCount: 150, atmoSize: 20,
+          pointer: false, dprMin: 0.9, dprMax: 1.25, fps: 45, progressLerp: 0.13, bloom: true
+        };
+      }
+      if (w <= 640) {
+        tier = {
+          orbCount: 6500, orbPointSize: 21, orbCameraZ: 5.4, orbMoveY: 1.0,
+          galaxySegW: 70, galaxySegH: 170, brainCount: 26000, atmoCount: 90, atmoSize: 18,
+          pointer: false, dprMin: 0.75, dprMax: 1.1, fps: 30, progressLerp: 0.15, bloom: false
+        };
+      }
+      return tier;
+    }
+
+    const TIER = resolveTier(window.innerWidth);
+
+    const ORB = {
+      colorTop: '#52ffa5', colorBottom: '#582eff', colorEdge: '#582eff',
+      deform: 0.135, brightness: 1.24, opacity: 1, spin: 0.17, tilt: 0.39,
+      pointerRadius: 1.76, oilBulge: 0.46, oilRipple: 0.34, oilDrag: 0.95,
+      rippleFreq: 11, rippleSpeed: 4, iridescence: 0.6, radius: 1,
+      approach: 2.6, distortGain: 3.4
+    };
+
+    const GALAXY = {
+      colorEdge: '#52ffa5', colorCore: '#582eff', opacity: 0.55,
+      pointSize: 6, brightness: 1.02, armSpin: 0.4, tilt: -0.5,
+      scale: 0.18, cameraZ: 48, dive: 30, diveTilt: 0.5,
+      parallax: 4, pointerRadius: 5, pointerStrength: 2
+    };
+
+    const BRAIN = {
+      colorCool: '#582eff', colorWarm: '#52ffa5', colorEdge: '#582eff',
+      colorCenter: '#000000', colorSynapse: '#eafff8', colorDeep: '#02040e',
+      colorCursor: '#6bfdff', centerRadius: 0.37, centerFalloff: 4,
+      size: 0.067, synapseRate: 0.1, flowSpeed: 2.3, flowAmount: 0.025,
+      glow: 1.4, depthDarkness: 1, radius: 1.15, cursorTilt: 0.22,
+      scrollSpin: 2.4, baseRotationY: -1.309 - 1.5708, approach: 2.5
+    };
+
+    const ATMO_ORB = {
+      bg: '#000000', flameA: '#8b98fe', flameB: '#6bfdff', flameAmt: 0.5,
+      atmo: '#c9a8ff', atmoSpread: 2.2, atmoFadeNear: 2.0, atmoFadeFar: 3.2, atmoAlpha: 0.5
+    };
+    const ATMO_GALAXY = {
+      bg: '#000000', flameA: '#8b98fe', flameB: '#6bfdff', flameAmt: 0.195,
+      atmo: '#c9a8ff', atmoSpread: 4.0, atmoFadeNear: 5.0, atmoFadeFar: 6.5, atmoAlpha: 0.6
+    };
+
+    const CAM_CONST = {
+      fov: 50, near: 0.1, far: 400, orbDistance: TIER.orbCameraZ, INTRO_DOLLY: 10, ORB_PARALLAX: 0.35
+    };
+
+    const LOADER_CFG = {
+      MIN_DURATION_MS: 900, HOLD_AT_FULL_MS: 260, INTRO_DELAY_MS: 90,
+      EXIT_MS: 900, EXIT_INTENSITY: 2.6, STAR_COUNT: 140, ANGLE: -0.32
+    };
+
+    const INTRO_DURATION_MS = 2900;
+
+    /* =========================================================================
+       MATH & COLOUR HELPERS
+    ========================================================================= */
+    const clamp = (x, lo, hi) => Math.min(Math.max(x, lo), hi);
+    const clamp01 = x => Math.min(Math.max(x, 0), 1);
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const smoothstep = (a, b, x) => {
+      const t = clamp01((x - a) / (b - a));
+      return t * t * (3 - 2 * t);
+    };
+    const smootherstep = x => {
+      const t = clamp01(x);
+      return t * t * t * (t * (t * 6 - 15) + 10);
+    };
+    const easeOutCubic = t => 1 - Math.pow(1 - clamp01(t), 3);
+
+    const linear = hex => {
+      const c = new THREE.Color(hex);
+      return new THREE.Vector3(c.r, c.g, c.b);
+    };
+
+    /* =========================================================================
+       SCROLL CLOCK & DERIVED CURVES
+    ========================================================================= */
+    const KEYFRAMES = [
+      { orbOut: 0, galaxyIn: 0, galaxyOut: 0,   galaxyDive: 0   },
+      { orbOut: 1, galaxyIn: 1, galaxyOut: 0,   galaxyDive: 0.5 },
+      { orbOut: 1, galaxyIn: 1, galaxyOut: 0.5, galaxyDive: 1   },
+      { orbOut: 1, galaxyIn: 1, galaxyOut: 1,   galaxyDive: 1   },
+      { orbOut: 1, galaxyIn: 1, galaxyOut: 1,   galaxyDive: 1   }
+    ];
+
+    function sampleScene(g) {
+      const cg = clamp(g, 0, 4);
+      const lower = Math.min(Math.floor(cg), 3);
+      const t = cg - lower;
+      const k0 = KEYFRAMES[lower];
+      const k1 = KEYFRAMES[lower + 1];
+      return {
+        orbOut: lerp(k0.orbOut, k1.orbOut, t),
+        galaxyIn: lerp(k0.galaxyIn, k1.galaxyIn, t),
+        galaxyOut: lerp(k0.galaxyOut, k1.galaxyOut, t),
+        galaxyDive: lerp(k0.galaxyDive, k1.galaxyDive, t)
+      };
+    }
+
+    const orbDissolve    = s => smootherstep(s.orbOut);
+    const orbAlpha       = s => 1 - orbDissolve(s);
+    const orbCoreOpen    = g => smoothstep(2.9, 3.6, g);
+    const orbApproach    = g => smoothstep(3.4, 4.0, g);
+    const galaxyAppear   = s => smootherstep(smoothstep(0.55, 0.95, s.galaxyIn));
+    const galaxyAssemble = s => 1 - smootherstep(smoothstep(0.50, 1.00, s.galaxyIn));
+    const galaxyBlow     = s => smootherstep(clamp01((s.galaxyOut - 0.5) * 2));
+    const galaxyPresence = s => galaxyAppear(s) * (1 - galaxyBlow(s));
+    const brainAppear    = g => smootherstep(smoothstep(2.6, 3.4, g));
+
+    /* =========================================================================
+       SMOOTH SCROLL (LENIS)
+    ========================================================================= */
+    let lenis = null;
+    if (window.Lenis && !REDUCED_MOTION) {
+      lenis = new window.Lenis({ smoothWheel: true });
+    }
+
+    /* =========================================================================
+       TEXT REVEAL SYSTEM
+    ========================================================================= */
+    const LETTER_REVEAL = {
+      out: { opacity: 0, filter: 'blur(12px)' },
+      in:  { opacity: 1, filter: 'blur(0px)' },
+      stagger: 26, duration: 1000, easing: 'cubic-bezier(0.23,1,0.32,1)'
+    };
+    const WORD_REVEAL = {
+      out: { opacity: 0, filter: 'blur(8px)', y: 16 },
+      in:  { opacity: 1, filter: 'blur(0px)', y: 0 },
+      stagger: 42, duration: 1200, easing: 'cubic-bezier(0.23,1,0.32,1)'
+    };
+    const UNIT_REVEAL = {
+      out: { opacity: 0, filter: 'blur(10px)', y: 20 },
+      in:  { opacity: 1, filter: 'blur(0px)', y: 0 },
+      duration: 1000, easing: 'cubic-bezier(0.23,1,0.32,1)'
+    };
+    const MASK_REVEAL = {
+      out: { clipPath: 'inset(0 0 100% 0)' },
+      in:  { clipPath: 'inset(0 0 0% 0)' },
+      duration: 1200, easing: 'cubic-bezier(0.23,1,0.32,1)'
+    };
+    const CARD_REVEAL = {
+      out: { opacity: 0, transform: 'scale(0.94) rotateX(12deg)', filter: 'blur(14px)' },
+      in:  { opacity: 1, transform: 'scale(1) rotateX(0deg)',     filter: 'blur(0px)' },
+      duration: 1200, easing: 'cubic-bezier(0.23,1,0.32,1)'
+    };
+
+    // Tokenize mixed CJK + English strings cleanly into words/segments without orphan punctuation
+    function tokenizeWords(text) {
+      const raw = text.trim().split(/\s+/);
+      const tokens = [];
+      const cjkRe = /[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/;
+      const punctRe = /^[，。、；：！？）》】”’,.!?;:)]+$/;
+      for (const chunk of raw) {
+        if (!chunk) continue;
+        if (cjkRe.test(chunk) && chunk.length > 2) {
+          const chars = Array.from(chunk);
+          let i = 0;
+          while (i < chars.length) {
+            let slice = '';
+            if (/[A-Za-z0-9]/.test(chars[i])) {
+              while (i < chars.length && /[A-Za-z0-9.+/-]/.test(chars[i])) {
+                slice += chars[i];
+                i += 1;
+              }
+            } else {
+              slice = chars.slice(i, i + 2).join('');
+              i += 2;
+            }
+            while (i < chars.length && punctRe.test(chars[i])) {
+              slice += chars[i];
+              i += 1;
+            }
+            tokens.push({ text: slice, glueNext: i < chars.length });
+          }
+        } else {
+          tokens.push({ text: chunk, glueNext: false });
+        }
+      }
+      return tokens;
+    }
+
+    function splitLetters(el) {
+      const rawHtml = el.innerHTML.replace(/<br\s*\/?>/gi, '\n');
+      const tmp = document.createElement('div');
+      tmp.innerHTML = rawHtml;
+      const rawText = (tmp.textContent || '').trim();
+      el.setAttribute('aria-label', rawText.replace(/\n+/g, ' · '));
+      el.textContent = '';
+
+      const wrap = document.createElement('span');
+      const hasSpaces = /[ \t]/.test(rawText);
+      wrap.className = 'split-letters-wrap' + (hasSpaces ? '' : ' no-word-gap');
+      wrap.setAttribute('aria-hidden', 'true');
+
+      const lines = rawText.split('\n');
+      const spans = [];
+      lines.forEach((line, lineIdx) => {
+        if (lineIdx > 0) {
+          const brk = document.createElement('span');
+          brk.className = 'split-line-break';
+          wrap.appendChild(brk);
+        }
+        const words = line.trim().split(/(\s+)/);
+        for (const part of words) {
+          if (!part || /^\s+$/.test(part)) continue;
+          const cjkOnly = /[\u4e00-\u9fff]/.test(part) && part.length > 4;
+          if (cjkOnly) {
+            for (const ch of Array.from(part)) {
+              const s = document.createElement('span');
+              s.className = 'split-letter';
+              s.textContent = ch;
+              wrap.appendChild(s);
+              spans.push(s);
+            }
+          } else {
+            const wordGroup = document.createElement('span');
+            wordGroup.className = 'split-word-group';
+            for (const ch of Array.from(part)) {
+              const s = document.createElement('span');
+              s.className = 'split-letter';
+              s.textContent = ch;
+              wordGroup.appendChild(s);
+              spans.push(s);
+            }
+            wrap.appendChild(wordGroup);
+          }
+        }
+      });
+      el.appendChild(wrap);
+      return spans;
+    }
+
+    function splitWords(el) {
+      const text = el.textContent.trim();
+      el.setAttribute('aria-label', text);
+      el.textContent = '';
+      const wrap = document.createElement('span');
+      wrap.className = 'split-words-wrap';
+      wrap.setAttribute('aria-hidden', 'true');
+
+      const tokens = tokenizeWords(text);
+      const inners = [];
+      for (let i = 0; i < tokens.length; i++) {
+        const tk = tokens[i];
+        const outer = document.createElement('span');
+        outer.className = 'split-word-outer';
+        if (tk.glueNext) outer.style.marginRight = '-0.22em';
+        const inner = document.createElement('span');
+        inner.className = 'split-word-inner';
+        inner.textContent = tk.text;
+        outer.appendChild(inner);
+        wrap.appendChild(outer);
+        inners.push(inner);
+      }
+      el.appendChild(wrap);
+      return inners;
+    }
+
+    class RevealController {
+      constructor(el) {
+        this.el = el;
+        this.type = el.dataset.reveal;
+        this.mode = el.dataset.mode || 'always';
+        this.delay = Number(el.dataset.delay || 0);
+        this.isShown = false;
+        this.hasPlayed = false;
+        this.targets = [];
+
+        if (this.type === 'letter') {
+          this.targets = splitLetters(el);
+        } else if (this.type === 'word') {
+          this.targets = splitWords(el);
+        } else {
+          this.targets = [el];
+        }
+
+        if (REDUCED_MOTION) {
+          this.applyImmediate(true);
+          this.isShown = true;
+          this.hasPlayed = true;
+        } else {
+          this.applyImmediate(false);
+        }
+      }
+
+      applyImmediate(toIn) {
+        if (this.type === 'letter') {
+          for (const t of this.targets) {
+            t.style.transition = 'none';
+            t.style.opacity = toIn ? '1' : '0';
+            t.style.filter = toIn ? 'blur(0px)' : 'blur(12px)';
+          }
+        } else if (this.type === 'word') {
+          for (const t of this.targets) {
+            t.style.transition = 'none';
+            t.style.opacity = toIn ? '1' : '0';
+            t.style.filter = toIn ? 'blur(0px)' : 'blur(8px)';
+            t.style.transform = toIn ? 'translateY(0px)' : 'translateY(16px)';
+          }
+        } else if (this.type === 'unit') {
+          this.el.style.transition = 'none';
+          this.el.style.opacity = toIn ? '1' : '0';
+          this.el.style.filter = toIn ? 'blur(0px)' : 'blur(10px)';
+          this.el.style.transform = toIn ? 'translateY(0px)' : 'translateY(20px)';
+        } else if (this.type === 'mask') {
+          this.el.style.transition = 'none';
+          this.el.style.clipPath = toIn ? 'inset(0 0 0% 0)' : 'inset(0 0 100% 0)';
+        } else if (this.type === 'card') {
+          this.el.style.transition = 'none';
+          this.el.style.opacity = toIn ? '1' : '0';
+          this.el.style.filter = toIn ? 'blur(0px)' : 'blur(14px)';
+          this.el.style.transform = toIn ? 'scale(1) rotateX(0deg)' : 'scale(0.94) rotateX(12deg)';
+        }
+      }
+
+      setActive(active) {
+        if (REDUCED_MOTION) return;
+        if (this.mode === 'once' && this.hasPlayed) return;
+        if (active === this.isShown) return;
+
+        this.isShown = active;
+        if (active) this.hasPlayed = true;
+
+        if (this.type === 'letter') {
+          const p = LETTER_REVEAL;
+          this.targets.forEach((t, idx) => {
+            const d = active ? this.delay + idx * p.stagger : Math.min(idx * 10, 180);
+            const dur = active ? p.duration : 520;
+            t.style.transition = `opacity ${dur}ms ${p.easing} ${d}ms, filter ${dur}ms ${p.easing} ${d}ms`;
+            t.style.opacity = active ? '1' : '0';
+            t.style.filter = active ? 'blur(0px)' : 'blur(12px)';
+          });
+        } else if (this.type === 'word') {
+          const p = WORD_REVEAL;
+          this.targets.forEach((t, idx) => {
+            const d = active ? this.delay + idx * p.stagger : Math.min(idx * 12, 200);
+            const dur = active ? p.duration : 520;
+            t.style.transition = `opacity ${dur}ms ${p.easing} ${d}ms, filter ${dur}ms ${p.easing} ${d}ms, transform ${dur}ms ${p.easing} ${d}ms`;
+            t.style.opacity = active ? '1' : '0';
+            t.style.filter = active ? 'blur(0px)' : 'blur(8px)';
+            t.style.transform = active ? 'translateY(0px)' : 'translateY(16px)';
+          });
+        } else if (this.type === 'unit') {
+          const p = UNIT_REVEAL;
+          const d = active ? this.delay : 0;
+          const dur = active ? p.duration : 520;
+          this.el.style.transition = `opacity ${dur}ms ${p.easing} ${d}ms, filter ${dur}ms ${p.easing} ${d}ms, transform ${dur}ms ${p.easing} ${d}ms`;
+          this.el.style.opacity = active ? '1' : '0';
+          this.el.style.filter = active ? 'blur(0px)' : 'blur(10px)';
+          this.el.style.transform = active ? 'translateY(0px)' : 'translateY(20px)';
+        } else if (this.type === 'mask') {
+          const p = MASK_REVEAL;
+          const d = active ? this.delay : 0;
+          const dur = active ? p.duration : 650;
+          this.el.style.transition = `clip-path ${dur}ms ${p.easing} ${d}ms`;
+          this.el.style.clipPath = active ? 'inset(0 0 0% 0)' : 'inset(0 0 100% 0)';
+        } else if (this.type === 'card') {
+          const p = CARD_REVEAL;
+          const d = active ? this.delay : 0;
+          const dur = active ? p.duration : 680;
+          this.el.style.transition = `opacity ${dur}ms ${p.easing} ${d}ms, transform ${dur}ms ${p.easing} ${d}ms, filter ${dur}ms ${p.easing} ${d}ms`;
+          this.el.style.opacity = active ? '1' : '0';
+          this.el.style.filter = active ? 'blur(0px)' : 'blur(14px)';
+          this.el.style.transform = active ? 'scale(1) rotateX(0deg)' : 'scale(0.94) rotateX(12deg)';
+        }
+      }
+    }
+
+    // Group reveal controllers by container
+    const heroOverlayEl = document.getElementById('hero-overlay');
+    const galaxyOverlayEl = document.getElementById('galaxy-overlay');
+    const brainOverlayEl = document.getElementById('brain-overlay');
+    const financialSecEl = document.getElementById('financial');
+    const faqSecEl = document.getElementById('faq');
+    const toolstackSecEl = document.getElementById('toolstack');
+    const footerEl = document.getElementById('contact');
+
+    const collectReveals = root => Array.from(root.querySelectorAll('[data-reveal]')).map(el => new RevealController(el));
+
+    const heroReveals = collectReveals(heroOverlayEl);
+    const galaxyReveals = collectReveals(galaxyOverlayEl);
+    const brainReveals = collectReveals(brainOverlayEl);
+    const financialReveals = collectReveals(financialSecEl);
+    const faqReveals = collectReveals(faqSecEl);
+    const toolstackReveals = collectReveals(toolstackSecEl);
+    const footerReveals = collectReveals(footerEl);
+
+    // IntersectionObserver for in-flow cards, footer, and spinning asterisk
+    const faqAsteriskEl = document.getElementById('faq-asterisk');
+
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.target === financialSecEl) {
+          financialReveals.forEach(r => r.setActive(entry.isIntersecting));
+        } else if (entry.target === faqSecEl) {
+          faqReveals.forEach(r => r.setActive(entry.isIntersecting));
+          if (!REDUCED_MOTION && faqAsteriskEl) {
+            faqAsteriskEl.classList.toggle('spinning', entry.isIntersecting);
+          }
+        } else if (entry.target === toolstackSecEl) {
+          toolstackReveals.forEach(r => r.setActive(entry.isIntersecting));
+        } else if (entry.target === footerEl) {
+          if (entry.isIntersecting) {
+            footerReveals.forEach(r => r.setActive(true));
+          }
+        }
+      }
+    }, { threshold: 0.12 });
+
+    io.observe(financialSecEl);
+    io.observe(faqSecEl);
+    io.observe(toolstackSecEl);
+    io.observe(footerEl);
+
+    /* =========================================================================
+       ACCORDION & UI INTERACTIONS
+    ========================================================================= */
+    const accItems = Array.from(document.querySelectorAll('.accordion-item'));
+
+    function syncAccordionHeights() {
+      for (const item of accItems) {
+        const panel = item.querySelector('.accordion-panel');
+        const inner = item.querySelector('.accordion-panel-inner');
+        if (item.classList.contains('is-open')) {
+          panel.style.height = `${inner.scrollHeight}px`;
+        } else {
+          panel.style.height = '0px';
+        }
+      }
+    }
+
+    function toggleAccordion(targetItem, forceOpen = false) {
+      const isOpen = targetItem.classList.contains('is-open');
+      const nextState = forceOpen ? true : !isOpen;
+
+      for (const item of accItems) {
+        const btn = item.querySelector('.accordion-trigger');
+        const panel = item.querySelector('.accordion-panel');
+        const inner = item.querySelector('.accordion-panel-inner');
+        if (item === targetItem && nextState) {
+          item.classList.add('is-open');
+          btn.setAttribute('aria-expanded', 'true');
+          panel.style.height = `${inner.scrollHeight}px`;
+        } else {
+          item.classList.remove('is-open');
+          btn.setAttribute('aria-expanded', 'false');
+          panel.style.height = '0px';
+        }
+      }
+    }
+
+    // Measure before first paint so item 1 starts open cleanly without flash
+    syncAccordionHeights();
+    document.fonts?.ready?.then(syncAccordionHeights);
+
+    accItems.forEach((item) => {
+      const btn = item.querySelector('.accordion-trigger');
+      btn.addEventListener('click', () => toggleAccordion(item));
+    });
+
+    // Mobile burger menu
+    const burgerBtn = document.getElementById('burger-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    function closeMobileMenu() {
+      burgerBtn.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.remove('open');
+    }
+    burgerBtn.addEventListener('click', () => {
+      const open = burgerBtn.getAttribute('aria-expanded') === 'true';
+      burgerBtn.setAttribute('aria-expanded', String(!open));
+      mobileMenu.classList.toggle('open', !open);
+    });
+
+    // Smooth anchor navigation
+    function scrollToTarget(selector) {
+      closeMobileMenu();
+      if (selector === '#top') {
+        if (lenis) lenis.scrollTo(0);
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const el = document.querySelector(selector);
+      if (!el) return;
+      const headerOffset = window.innerWidth < 1024 ? -76 : -24;
+      if (lenis) lenis.scrollTo(el, { offset: headerOffset });
+      else {
+        const y = el.getBoundingClientRect().top + window.scrollY + headerOffset;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }
+
+    document.querySelectorAll('[data-nav]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          scrollToTarget(href);
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-open-acc]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const idx = Number(link.dataset.openAcc);
+        if (accItems[idx]) toggleAccordion(accItems[idx], true);
+        scrollToTarget('#faq');
+      });
+    });
+
+    // Contact form stub
+    const contactForm = document.getElementById('contact-form');
+    const contactFeedback = document.getElementById('contact-feedback');
+    contactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fd = new FormData(contactForm);
+      const name = (fd.get('name') || '').toString().trim() || '朋友';
+      contactFeedback.textContent = `感谢留言，${name}！已记录联络意向，您亦可直接致信 b2913336346@gmail.com。`;
+      contactForm.reset();
+    });
+
+    // Interactive AI Closed-Loop Architecture Panel (#financial)
+    const ARCH_DOMAINS = [
+      {
+        rgb: '108, 243, 163',
+        flow: '臻鼎科技 · 内网 Qwen3 升级 + 混合 RAG 维修知识闭环',
+        subs: ['多模态文档与图纸解析', '盲测准入 / Badcase', 'Qwen3 + 混合 RAG', '双栏溯源 / 零阻断'],
+        m1Label: '多模态结构化提取率',
+        m1Val: '92.3%',
+        m2Label: '现场平均排障耗时',
+        m2Val: '-64%'
+      },
+      {
+        rgb: '86, 204, 242',
+        flow: '小鹏汽车 · 15w+ 量产自动泊车 CV 离线预标注管线',
+        subs: ['弱光遮挡定向重采样', 'IoU 准入 / 抽检台账', 'SAM 视觉离线预标', '异常框人工精修兜底'],
+        m1Label: '离线预标注直接可用率',
+        m1Val: '84.2%',
+        m2Label: '交付数据集抽检合格率',
+        m2Val: '97.4%'
+      },
+      {
+        rgb: '196, 138, 255',
+        flow: '网易《永劫无间》 · 强化学习 + 行为树拟人博弈 AI',
+        subs: ['高玩对局轨迹清洗', '混合图灵盲测准入', 'RL 奖励塑形 + 行为树', '动态段位难度自适应'],
+        m1Label: '玩家盲测 AI 检出率',
+        m1Val: '62% → 28%',
+        m2Label: '新手保护期次周留存',
+        m2Val: '+8.5%'
+      }
+    ];
+
+    const archPanelEl = document.getElementById('fin-arch-panel');
+    if (archPanelEl) {
+      const archTabs = Array.from(archPanelEl.querySelectorAll('.arch-tab'));
+      const archFlowEl = document.getElementById('arch-tele-flow');
+      const archM1Label = document.getElementById('arch-m1-label');
+      const archM1Val = document.getElementById('arch-m1-val');
+      const archM2Label = document.getElementById('arch-m2-label');
+      const archM2Val = document.getElementById('arch-m2-val');
+      const archSubs = [0, 1, 2, 3].map(i => document.getElementById(`arch-sub-${i}`));
+
+      function selectArchDomain(idx) {
+        const d = ARCH_DOMAINS[idx];
+        if (!d) return;
+        archPanelEl.style.setProperty('--arch-rgb', d.rgb);
+        archTabs.forEach((btn, i) => {
+          const active = i === idx;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        archFlowEl.textContent = d.flow;
+        archM1Label.textContent = d.m1Label;
+        archM1Val.textContent = d.m1Val;
+        archM2Label.textContent = d.m2Label;
+        archM2Val.textContent = d.m2Val;
+        d.subs.forEach((txt, i) => {
+          if (archSubs[i]) archSubs[i].textContent = txt;
+        });
+      }
+
+      archTabs.forEach((btn) => {
+        const idx = Number(btn.dataset.archDomain);
+        btn.addEventListener('click', () => selectArchDomain(idx));
+      });
+    }
+
+    /* =========================================================================
+       AI TOOL STACK — 3D CYLINDRICAL CAROUSEL
+    ========================================================================= */
+    const TOOL_STACK_ITEMS = [
+      {
+        num: '01',
+        title: 'Qwen3 私有化底座',
+        desc: '推进企业内网底座由 Qwen2.5 平滑升级至 Qwen3，结合语音转写、多模态文档解析与混合 RAG 检索落地知识闭环。',
+        tags: ['Qwen3 内网部署', '混合 RAG 检索'],
+        rgb: '82, 255, 165',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#52ffa5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/><circle cx="12" cy="12" r="3.2"/></svg>`
+      },
+      {
+        num: '02',
+        title: 'Claude & GPT 评测工程',
+        desc: '用于复杂业务 PRD 架构推演、黄金评测集构造、Badcase 归因分类迭代及多厂商专业术语映射字典治理。',
+        tags: ['黄金评测集', 'Badcase 归因'],
+        rgb: '216, 76, 255',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e879f9" stroke-width="1.85" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>`
+      },
+      {
+        num: '03',
+        title: 'Gemini 多模态核验',
+        desc: '对照复杂工业设备图纸、泊车弱光遮挡实拍与双栏原文溯源界面，完成跨模态解析盲测与边界判例复核。',
+        tags: ['多模态解析', '双栏原文溯源'],
+        rgb: '255, 216, 74',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C12.5 7.5 16.5 11.5 22 12C16.5 12.5 12.5 16.5 12 22C11.5 16.5 7.5 12.5 2 12C7.5 11.5 11.5 7.5 12 2Z" stroke="#ffd84a" stroke-width="1.7" fill="rgba(255,216,74,0.16)"/></svg>`
+      },
+      {
+        num: '04',
+        title: 'SAM 视觉预标注管线',
+        desc: '引入分割大模型辅助车位、锥桶、限位器等异形轮廓分割与紧致外接框生成，制定置信度分层过滤策略。',
+        tags: ['2D 离线预标注', '置信度分层'],
+        rgb: '0, 200, 255',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.75" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/></svg>`
+      },
+      {
+        num: '05',
+        title: 'DeepSeek 检索与轨迹',
+        desc: '辅助验证数据清洗管线、检索召回约束与接口契约，结合执行轨迹核验结果并定位跨型号误召回与时间线混淆。',
+        tags: ['检索策略调优', '执行轨迹核验'],
+        rgb: '74, 144, 255',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c3-5 8-6 13-3 2 1.2 3.5 1 5-1-1 5-4 8-9 8-4.5 0-7.5-1.5-9-4z"/><circle cx="13.5" cy="12" r="1" fill="#60a5fa"/></svg>`
+      },
+      {
+        num: '06',
+        title: 'RL + 行为树决策沙盒',
+        desc: '面向高并发竞技对局，引入人类反应延迟窗口、视野盲区与受控失误率约束强化学习输出，平衡拟人爽感与算力开销。',
+        tags: ['拟人化约束', '混合盲测准入'],
+        rgb: '255, 106, 26',
+        icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M10.8 7.2L7.2 15.8M13.2 7.2l3.6 8.6M8.5 18h7"/></svg>`
+      }
+    ];
+
+    const tsStageEl = document.getElementById('ts-stage');
+    const tsRingEl = document.getElementById('ts-ring');
+    const tsDotsEl = document.getElementById('ts-dots');
+    const tsMod = (n, m) => ((n % m) + m) % m;
+
+    let tsTargetStep = 0;
+    let tsCurrentAngle = 0;
+    let tsRingVel = 0;
+    let tsDragging = false;
+    let tsDragStartX = 0;
+    let tsDragDeltaDeg = 0;
+    let tsDragMoved = false;
+
+    function updateToolStackActiveStyles() {
+      const len = TOOL_STACK_ITEMS.length;
+      const activeIdx = tsMod(tsTargetStep, len);
+      const prevIdx = tsMod(activeIdx - 1, len);
+      const nextIdx = tsMod(activeIdx + 1, len);
+
+      const cards = tsRingEl.children;
+      for (let i = 0; i < cards.length; i++) {
+        const card = cards[i];
+        const badge = card.querySelector('.ts-icon-badge');
+        const item = TOOL_STACK_ITEMS[i];
+        const isCenter = i === activeIdx;
+        const isSide = i === prevIdx || i === nextIdx;
+        const baseTf = `translateX(-50%) rotateY(${i * 60}deg) translateZ(var(--ring-radius))`;
+
+        if (isCenter) {
+          card.style.transform = `${baseTf} scale(1.04)`;
+          card.style.opacity = '1';
+          card.style.zIndex = '70';
+          card.style.pointerEvents = 'auto';
+          card.style.cursor = tsDragging ? 'grabbing' : 'grab';
+          card.style.border = `1px solid rgba(${item.rgb}, 0.4)`;
+          card.style.boxShadow = `0 16px 48px rgba(0,0,0,0.55), 0 0 32px rgba(${item.rgb}, 0.15), inset 0 1px 0 rgba(255,255,255,0.06)`;
+          badge.style.border = `1px solid rgba(${item.rgb}, 0.4)`;
+        } else if (isSide) {
+          card.style.transform = `${baseTf} scale(0.88)`;
+          card.style.opacity = '0.67';
+          card.style.zIndex = '60';
+          card.style.pointerEvents = 'auto';
+          card.style.cursor = 'pointer';
+          card.style.border = '1px solid rgba(255,255,255,0.11)';
+          card.style.boxShadow = '0 10px 32px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.03)';
+          badge.style.border = '1px solid rgba(255,255,255,0.12)';
+        } else {
+          card.style.transform = `${baseTf} scale(0.82)`;
+          card.style.opacity = '0';
+          card.style.zIndex = '10';
+          card.style.pointerEvents = 'none';
+        }
+      }
+
+      const dots = tsDotsEl.children;
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].setAttribute('aria-current', i === activeIdx ? 'true' : 'false');
+      }
+    }
+
+    (function initToolStack() {
+      const len = TOOL_STACK_ITEMS.length;
+      TOOL_STACK_ITEMS.forEach((item, i) => {
+        const card = document.createElement('article');
+        card.className = 'ts-card';
+        card.style.backgroundImage = `
+          radial-gradient(circle at 26% 24%, rgba(${item.rgb}, 0.22), transparent 58%),
+          radial-gradient(circle at 74% 68%, rgba(${item.rgb}, 0.14), transparent 55%)
+        `;
+        card.innerHTML = `
+          <div>
+            <div class="ts-card-top">
+              <span class="ts-card-num">${item.num}</span>
+              <span class="ts-icon-badge" aria-hidden="true">${item.icon}</span>
+            </div>
+            <h3 class="ts-card-title">${item.title}</h3>
+            <p class="ts-card-desc">${item.desc}</p>
+          </div>
+          <div class="ts-card-tags">
+            ${item.tags.map(t => `<span class="ts-pill">${t}</span>`).join('')}
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          if (tsDragMoved) return;
+          const activeIdx = tsMod(tsTargetStep, len);
+          if (i === activeIdx) return;
+          let diff = i - activeIdx;
+          if (diff > len / 2) diff -= len;
+          if (diff < -len / 2) diff += len;
+          tsTargetStep += diff;
+          updateToolStackActiveStyles();
+        });
+        tsRingEl.appendChild(card);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'ts-dot';
+        dot.setAttribute('aria-label', `切换到 ${item.title}`);
+        dot.addEventListener('click', () => {
+          const activeIdx = tsMod(tsTargetStep, len);
+          let diff = i - activeIdx;
+          if (diff > len / 2) diff -= len;
+          if (diff < -len / 2) diff += len;
+          tsTargetStep += diff;
+          updateToolStackActiveStyles();
+        });
+        tsDotsEl.appendChild(dot);
+      });
+
+      updateToolStackActiveStyles();
+
+      document.getElementById('ts-prev').addEventListener('click', () => {
+        tsTargetStep -= 1;
+        updateToolStackActiveStyles();
+      });
+      document.getElementById('ts-next').addEventListener('click', () => {
+        tsTargetStep += 1;
+        updateToolStackActiveStyles();
+      });
+
+      tsStageEl.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        tsDragging = true;
+        tsDragMoved = false;
+        tsDragStartX = e.clientX;
+        tsDragDeltaDeg = 0;
+        tsStageEl.setPointerCapture(e.pointerId);
+        updateToolStackActiveStyles();
+      });
+      tsStageEl.addEventListener('pointermove', (e) => {
+        if (!tsDragging) return;
+        const dx = e.clientX - tsDragStartX;
+        if (Math.abs(dx) > 6) tsDragMoved = true;
+        tsDragDeltaDeg = dx * 0.22;
+      });
+      function finishTsDrag() {
+        if (!tsDragging) return;
+        tsDragging = false;
+        if (tsDragDeltaDeg < -16) tsTargetStep += 1;
+        else if (tsDragDeltaDeg > 16) tsTargetStep -= 1;
+        tsDragDeltaDeg = 0;
+        updateToolStackActiveStyles();
+        setTimeout(() => { tsDragMoved = false; }, 35);
+      }
+      tsStageEl.addEventListener('pointerup', finishTsDrag);
+      tsStageEl.addEventListener('pointercancel', finishTsDrag);
+
+      tsStageEl.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          tsTargetStep += 1;
+          updateToolStackActiveStyles();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          tsTargetStep -= 1;
+          updateToolStackActiveStyles();
+        }
+      });
+    })();
+
+    /* =========================================================================
+       LOADER & 2D SHOOTING STAR FIELD
+    ========================================================================= */
+    const loaderEl = document.getElementById('loader');
+    const loaderCanvas = document.getElementById('loader-stars');
+    const loaderNumEl = document.getElementById('loader-num');
+    const loaderBarEl = document.getElementById('loader-bar');
+
+    let loaderRemoved = false;
+    let loaderIntensityRef = 0;
+    let introStarted = false;
+    let introStartTime = 0;
+    let introValue = REDUCED_MOTION ? 1 : 0;
+
+    function triggerHeroReveals() {
+      heroReveals.forEach(r => r.setActive(true));
+    }
+
+    (function initLoader() {
+      if (REDUCED_MOTION) {
+        loaderEl.remove();
+        loaderRemoved = true;
+        introStarted = true;
+        introValue = 1;
+        triggerHeroReveals();
+        return;
+      }
+
+      const ctx = loaderCanvas.getContext('2d');
+      let lw = window.innerWidth;
+      let lh = window.innerHeight;
+      const ldpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resizeLoaderCanvas() {
+        lw = window.innerWidth;
+        lh = window.innerHeight;
+        loaderCanvas.width = Math.floor(lw * ldpr);
+        loaderCanvas.height = Math.floor(lh * ldpr);
+        ctx.setTransform(ldpr, 0, 0, ldpr, 0, 0);
+      }
+      resizeLoaderCanvas();
+      window.addEventListener('resize', resizeLoaderCanvas);
+
+      const dx = Math.sin(LOADER_CFG.ANGLE);
+      const dy = Math.cos(LOADER_CFG.ANGLE);
+
+      // Gradient stops: #52ffa5 (mint) -> #6bfdff (cyan) -> #582eff (violet)
+      const cMint = [0x52, 0xff, 0xa5];
+      const cCyan = [0x6b, 0xfd, 0xff];
+      const cViolet = [0x58, 0x2e, 0xff];
+
+      function sampleOrbGradient(seed) {
+        let a, b, t;
+        if (seed < 0.5) {
+          a = cMint; b = cCyan; t = seed * 2;
+        } else {
+          a = cCyan; b = cViolet; t = (seed - 0.5) * 2;
+        }
+        return [
+          Math.round(lerp(a[0], b[0], t)),
+          Math.round(lerp(a[1], b[1], t)),
+          Math.round(lerp(a[2], b[2], t))
+        ];
+      }
+
+      function spawnStar(s, initial) {
+        const spanX = lw + lh * Math.abs(dx);
+        s.x = Math.random() * spanX - lh * Math.abs(dx) * 0.5;
+        s.y = initial ? Math.random() * lh : -Math.random() * lh * 0.4 - 40;
+        s.z = Math.random();
+        s.seed = Math.random();
+        const [r, g, b] = sampleOrbGradient(s.seed);
+        s.r = r; s.g = g; s.b = b;
+        return s;
+      }
+
+      const stars = Array.from({ length: LOADER_CFG.STAR_COUNT }, () => spawnStar({}, true));
+
+      const t0 = performance.now();
+      let prevNow = t0;
+      let holdStart = null;
+      let exitStart = null;
+
+      function stepLoader(now) {
+        if (loaderRemoved) return;
+        const dt = Math.min((now - prevNow) / 1000, 0.05);
+        prevNow = now;
+
+        const elapsedMs = now - t0;
+        const pct = Math.round(Math.min(1, elapsedMs / LOADER_CFG.MIN_DURATION_MS) * 100);
+        loaderNumEl.textContent = String(pct).padStart(3, '0');
+        loaderBarEl.style.width = `${pct}%`;
+
+        if (pct < 100) {
+          loaderIntensityRef = pct / 100;
+        } else if (holdStart === null) {
+          holdStart = now;
+          loaderIntensityRef = 1;
+        } else if (exitStart === null) {
+          loaderIntensityRef = 1;
+          if (now - holdStart >= LOADER_CFG.HOLD_AT_FULL_MS) {
+            exitStart = now;
+            loaderEl.style.transition = `opacity ${LOADER_CFG.EXIT_MS}ms cubic-bezier(0.6, 0.05, 0.2, 1), transform ${LOADER_CFG.EXIT_MS}ms cubic-bezier(0.6, 0.05, 0.2, 1)`;
+            loaderEl.style.opacity = '0';
+            loaderEl.style.transform = 'scale(1.06)';
+            loaderEl.style.pointerEvents = 'none';
+          }
+        }
+
+        if (exitStart !== null) {
+          const exitProg = clamp01((now - exitStart) / LOADER_CFG.EXIT_MS);
+          loaderIntensityRef = 1 + exitProg * LOADER_CFG.EXIT_INTENSITY;
+
+          if (!introStarted && now - exitStart >= LOADER_CFG.INTRO_DELAY_MS) {
+            introStarted = true;
+            introStartTime = now;
+            triggerHeroReveals();
+          }
+
+          if (now - exitStart >= LOADER_CFG.EXIT_MS + 40) {
+            window.removeEventListener('resize', resizeLoaderCanvas);
+            loaderEl.remove();
+            loaderRemoved = true;
+            return;
+          }
+        }
+
+        // Draw shooting stars
+        const boost = loaderIntensityRef;
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = `rgba(0, 0, 0, ${0.34 - Math.min(boost, 2) * 0.1})`;
+        ctx.fillRect(0, 0, lw, lh);
+        ctx.globalCompositeOperation = 'lighter';
+
+        for (const s of stars) {
+          const depth = 0.25 + s.z * 0.75;
+          const speed = (140 + depth * 620) * (0.55 + boost * 1.35);
+          const step = speed * dt;
+          const px = s.x, py = s.y;
+          s.x += dx * step;
+          s.y += dy * step;
+          const length = step * (1.1 + boost * 1.6);
+          const tailX = px - dx * length;
+          const tailY = py - dy * length;
+          const alpha = (0.10 + depth * 0.5) * Math.min(1, 0.35 + boost);
+
+          const hr = Math.round(lerp(s.r, 255, 0.3));
+          const hg = Math.round(lerp(s.g, 255, 0.3));
+          const hb = Math.round(lerp(s.b, 255, 0.3));
+
+          const grad = ctx.createLinearGradient(tailX, tailY, s.x, s.y);
+          grad.addColorStop(0, `rgba(${s.r},${s.g},${s.b},0)`);
+          grad.addColorStop(1, `rgba(${hr},${hg},${hb},${alpha})`);
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 0.5 + depth * 1.4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(tailX, tailY);
+          ctx.lineTo(s.x, s.y);
+          ctx.stroke();
+
+          if (s.y - length > lh || s.x < -lh || s.x > lw + lh) {
+            spawnStar(s, false);
+          }
+        }
+
+        requestAnimationFrame(stepLoader);
+      }
+
+      requestAnimationFrame(stepLoader);
+    })();
+
+    /* =========================================================================
+       SHARED GLSL NOISE & WARP
+    ========================================================================= */
+    const GLSL_SNOISE = /* glsl */`
+      vec3 mod289(vec3 x){return x - floor(x*(1.0/289.0))*289.0;}
+      vec4 mod289(vec4 x){return x - floor(x*(1.0/289.0))*289.0;}
+      vec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}
+      vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314*r;}
+      float snoise(vec3 v){
+        const vec2 C = vec2(1.0/6.0, 1.0/3.0);
+        const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+        vec3 i = floor(v + dot(v, C.yyy));
+        vec3 x0 = v - i + dot(i, C.xxx);
+        vec3 g = step(x0.yzx, x0.xyz);
+        vec3 l = 1.0 - g;
+        vec3 i1 = min(g.xyz, l.zxy);
+        vec3 i2 = max(g.xyz, l.zxy);
+        vec3 x1 = x0 - i1 + C.xxx;
+        vec3 x2 = x0 - i2 + C.yyy;
+        vec3 x3 = x0 - D.yyy;
+        i = mod289(i);
+        vec4 p = permute(permute(permute(
+            i.z + vec4(0.0, i1.z, i2.z, 1.0))
+            + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+            + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+        float n_ = 0.142857142857;
+        vec3 ns = n_ * D.wyz - D.xzx;
+        vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+        vec4 x_ = floor(j * ns.z);
+        vec4 y_ = floor(j - 7.0 * x_);
+        vec4 x = x_ * ns.x + ns.yyyy;
+        vec4 y = y_ * ns.x + ns.yyyy;
+        vec4 h = 1.0 - abs(x) - abs(y);
+        vec4 b0 = vec4(x.xy, y.xy);
+        vec4 b1 = vec4(x.zw, y.zw);
+        vec4 s0 = floor(b0)*2.0 + 1.0;
+        vec4 s1 = floor(b1)*2.0 + 1.0;
+        vec4 sh = -step(h, vec4(0.0));
+        vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy;
+        vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww;
+        vec3 p0 = vec3(a0.xy, h.x);
+        vec3 p1 = vec3(a0.zw, h.y);
+        vec3 p2 = vec3(a1.xy, h.z);
+        vec3 p3 = vec3(a1.zw, h.w);
+        vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3)));
+        p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+        vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
+        m = m * m;
+        return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
+      }
+    `;
+
+    /* =========================================================================
+       WEBGL SCENE SETUP
+    ========================================================================= */
+    const canvas = document.getElementById('webgl-canvas');
+    let vw = window.innerWidth;
+    let vh = window.innerHeight;
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: false,
+      powerPreference: 'high-performance'
+    });
+
+    const getClampedDpr = () => clamp(window.devicePixelRatio || 1, TIER.dprMin, TIER.dprMax);
+    renderer.setPixelRatio(getClampedDpr());
+    renderer.setSize(vw, vh, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color('#000000');
+
+    const camera = new THREE.PerspectiveCamera(CAM_CONST.fov, vw / vh, CAM_CONST.near, CAM_CONST.far);
+    camera.position.set(0, 0, CAM_CONST.orbDistance + CAM_CONST.INTRO_DOLLY);
+
+    let composer = null;
+    let bloomPass = null;
+    if (TIER.bloom) {
+      composer = new EffectComposer(renderer);
+      const renderPass = new RenderPass(scene, camera);
+      composer.addPass(renderPass);
+      bloomPass = new UnrealBloomPass(new THREE.Vector2(vw, vh), 0.6, 0.3, 0.6);
+      composer.addPass(bloomPass);
+    }
+
+    /* -------------------------------------------------------------------------
+       1. Backdrop — Full-screen Flame Wash
+    ------------------------------------------------------------------------- */
+    const colOrbBg = linear(ATMO_ORB.bg);
+    const colOrbFlameA = linear(ATMO_ORB.flameA);
+    const colOrbFlameB = linear(ATMO_ORB.flameB);
+    const colGalBg = linear(ATMO_GALAXY.bg);
+    const colGalFlameA = linear(ATMO_GALAXY.flameA);
+    const colGalFlameB = linear(ATMO_GALAXY.flameB);
+
+    const backdropUniforms = {
+      iTime:     { value: 0 },
+      uBg:       { value: colOrbBg.clone() },
+      uFlameA:   { value: colOrbFlameA.clone() },
+      uFlameB:   { value: colOrbFlameB.clone() },
+      uFlameAmt: { value: ATMO_ORB.flameAmt }
+    };
+
+    const backdropMat = new THREE.ShaderMaterial({
+      uniforms: backdropUniforms,
+      depthTest: false,
+      depthWrite: false,
+      toneMapped: false,
+      vertexShader: /* glsl */`
+        varying vec2 vUv;
+        void main(){ vUv = uv; gl_Position = vec4(position, 1.0); }
+      `,
+      fragmentShader: /* glsl */`
+        uniform float iTime;
+        uniform vec3  uBg;
+        uniform vec3  uFlameA;
+        uniform vec3  uFlameB;
+        uniform float uFlameAmt;
+        varying vec2 vUv;
+        vec3 warp3d(vec3 pos, float t){
+          float curv = 0.8, a = 1.9, b = 0.7;
+          pos *= 2.0;
+          pos.x += curv*sin(t + a*pos.y) + t*b; pos.y += curv*cos(t + a*pos.x);
+          pos.y += curv*sin(t + a*pos.z) + t*b; pos.z += curv*cos(t + a*pos.y);
+          pos.z += curv*sin(t + a*pos.x) + t*b; pos.x += curv*cos(t + a*pos.z);
+          return 0.5 + 0.5*cos(pos.xyz + vec3(1, 2, 4));
+        }
+        void main(){
+          vec2 uv = 2.0 * vUv - 1.0;
+          vec3 w = pow(warp3d(vec3(uv.x, sin(uv.y), uv.y), iTime * 1.5), vec3(1.5));
+          vec3 flame = 1.5 * uFlameA * w.x;
+          flame *= w.y;
+          flame += uFlameB * w.z;
+          flame *= smoothstep(0.25, 1.0, abs(uv.y));
+          float md = smoothstep(-0.7, 1.0, -uv.y * uv.x);
+          flame *= md * md;
+          vec3 bg = uBg * (1.0 - 0.4 * length(uv));
+          gl_FragColor = vec4(bg + flame * uFlameAmt, 1.0);
+        }
+      `
+    });
+    const backdropQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), backdropMat);
+    backdropQuad.frustumCulled = false;
+    backdropQuad.renderOrder = -1;
+    scene.add(backdropQuad);
+
+    /* -------------------------------------------------------------------------
+       2. Hero Line — Rule behind the Orb
+    ------------------------------------------------------------------------- */
+    const heroLineUniforms = {
+      uY:          { value: 0.33 },
+      uThickness:  { value: 0.6 / vh },
+      uMaskRadius: { value: 0.36 * vh / vw },
+      uAlpha:      { value: 0 }
+    };
+    const heroLineMat = new THREE.ShaderMaterial({
+      uniforms: heroLineUniforms,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+      toneMapped: false,
+      vertexShader: /* glsl */`
+        varying vec2 vUv;
+        void main(){ vUv = uv; gl_Position = vec4(position, 1.0); }
+      `,
+      fragmentShader: /* glsl */`
+        uniform float uY, uThickness, uMaskRadius, uAlpha;
+        varying vec2 vUv;
+        void main(){
+          float d = abs(vUv.y - uY);
+          float line = 1.0 - smoothstep(0.0, uThickness, d);
+          float side = smoothstep(uMaskRadius * 0.6, uMaskRadius, abs(vUv.x - 0.5));
+          gl_FragColor = vec4(vec3(1.0), line * side * 0.2 * uAlpha);
+        }
+      `
+    });
+    const heroLineQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), heroLineMat);
+    heroLineQuad.frustumCulled = false;
+    heroLineQuad.renderOrder = -0.5;
+    scene.add(heroLineQuad);
+
+    /* -------------------------------------------------------------------------
+       3. The Orb — Hero Form + Oil Pointer
+    ------------------------------------------------------------------------- */
+    function createOilPointer(radius) {
+      const smooth = new THREE.Vector3(0, 0, radius), prev = smooth.clone();
+      const velocity = new THREE.Vector3(), rawVel = new THREE.Vector3();
+      const pointer = new THREE.Vector2();
+      let energy = 0, idle = 0;
+      return {
+        cursor: smooth, velocity, get energy() { return energy; },
+        step(cam, pointerNdc, centre, enabled, delta) {
+          const ease = base => 1 - Math.pow(1 - base, delta * 60);
+          pointer.lerp(pointerNdc, ease(0.11));
+          const target = smooth.clone();
+          if (enabled) {
+            const ndc = new THREE.Vector3(pointer.x, pointer.y, 0.5).unproject(cam);
+            const dir = ndc.sub(cam.position).normalize();
+            const o2c = cam.position.clone().sub(centre);
+            const b = 2 * dir.dot(o2c);
+            const c = o2c.lengthSq() - radius * radius;
+            const disc = b * b - 4 * c;
+            if (disc >= 0) {
+              const t = (-b - Math.sqrt(disc)) / 2;
+              target.copy(o2c).addScaledVector(dir, t);
+            } else {
+              const tc = Math.max(0, -dir.dot(o2c));
+              target.copy(o2c).addScaledVector(dir, tc).normalize().multiplyScalar(radius);
+            }
+          }
+          prev.copy(smooth);
+          smooth.lerp(target, ease(0.1));
+          rawVel.subVectors(smooth, prev).multiplyScalar(2.5);
+          const radial = smooth.clone().normalize();
+          rawVel.addScaledVector(radial, -rawVel.dot(radial));
+          if (rawVel.length() > 0.6) rawVel.setLength(0.6);
+          velocity.lerp(rawVel, ease(0.16));
+          const speed = smooth.distanceTo(prev);
+          const drive = Math.min(Math.max(speed * 8, 0), 1);
+          if (drive > energy) energy += (drive - energy) * ease(0.08);
+          else energy *= Math.pow(0.97, delta * 60);
+          idle = speed < 0.0005 ? idle + delta : 0;
+          if (!enabled || idle > 2.5) energy *= Math.pow(0.9, delta * 60);
+        }
+      };
+    }
+
+    const oilPointer = createOilPointer(ORB.radius);
+
+    const orbGeo = new THREE.BufferGeometry();
+    {
+      const count = TIER.orbCount;
+      const pos = new Float32Array(count * 3);
+      const rnd = new Float32Array(count * 3);
+      const golden = Math.PI * (3 - Math.sqrt(5));
+      for (let i = 0; i < count; i++) {
+        const y = 1 - (i / (count - 1)) * 2;
+        const r = Math.sqrt(Math.max(0, 1 - y * y));
+        const th = golden * i;
+        pos[i * 3]     = Math.cos(th) * r * ORB.radius;
+        pos[i * 3 + 1] = y * ORB.radius;
+        pos[i * 3 + 2] = Math.sin(th) * r * ORB.radius;
+
+        rnd[i * 3]     = Math.random() - 0.5;
+        rnd[i * 3 + 1] = Math.random() - 0.5;
+        rnd[i * 3 + 2] = Math.random() - 0.5;
+      }
+      orbGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      orbGeo.setAttribute('aRandom', new THREE.BufferAttribute(rnd, 3));
+    }
+
+    const orbUniforms = {
+      uTime:          { value: 0 },
+      uSize:          { value: TIER.orbPointSize },
+      uPR:            { value: renderer.getPixelRatio() },
+      uDeform:        { value: ORB.deform },
+      uOut:           { value: 0 },
+      uAssemble:      { value: REDUCED_MOTION ? 1 : 0 },
+      uCore:          { value: 0 },
+      uCentre:        { value: new THREE.Vector3(0, 0, 0) },
+      uCamLocal:      { value: new THREE.Vector3(0, 0, CAM_CONST.orbDistance) },
+      uCursor:        { value: new THREE.Vector3(0, 0, 1) },
+      uCursorVel:     { value: new THREE.Vector3(0, 0, 0) },
+      uEnergy:        { value: 0 },
+      uPointerRadius: { value: ORB.pointerRadius },
+      uOilBulge:      { value: ORB.oilBulge },
+      uOilRipple:     { value: ORB.oilRipple },
+      uOilDrag:       { value: ORB.oilDrag },
+      uRippleFreq:    { value: ORB.rippleFreq },
+      uRippleSpeed:   { value: ORB.rippleSpeed },
+      uColTop:        { value: linear(ORB.colorTop) },
+      uColBottom:     { value: linear(ORB.colorBottom) },
+      uColEdge:       { value: linear(ORB.colorEdge) },
+      uBrightness:    { value: ORB.brightness },
+      uOpacity:       { value: ORB.opacity },
+      uAppear:        { value: 1 },
+      uIri:           { value: ORB.iridescence }
+    };
+
+    const orbMat = new THREE.ShaderMaterial({
+      uniforms: orbUniforms,
+      transparent: true,
+      depthWrite: false,
+      depthTest: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: /* glsl */`
+        uniform float uTime, uSize, uPR, uDeform, uOut, uAssemble, uCore;
+        uniform vec3  uCentre, uCamLocal, uCursor, uCursorVel;
+        uniform float uEnergy, uPointerRadius, uOilBulge, uOilRipple, uOilDrag, uRippleFreq, uRippleSpeed;
+        attribute vec3 aRandom;
+        varying float vAlpha, vLit, vVert, vSide, vOil;
+        ${GLSL_SNOISE}
+        void main(){
+          vec3 p = position;
+
+          // Soft radial deformation — two noise octaves, drifting over time.
+          float n1 = snoise(p * 1.6 + vec3(0.0, uTime * 0.18, 0.0));
+          float n2 = snoise(p * 3.3 - vec3(uTime * 0.12));
+          float disp = n1 * 0.72 + n2 * 0.28;
+          vec3 pos = p * (1.0 + uDeform * disp);
+
+          float lit = smoothstep(-0.25, 0.5, disp);
+          vLit = lit;
+
+          // CORE: a bore straight through the blob, along the view axis, in OBJECT space
+          vec3 axis = normalize(uCamLocal);
+          float axial = dot(pos, axis);
+          float radial = length(pos - axis * axial);
+          float bore = mix(0.36, 0.56, uCore) * (1.0 + disp * 0.55);
+          float hole = smoothstep(bore, bore + 0.10, radial);
+
+          // REVEAL: stream in from the camera, each point on its own delay.
+          float delay = (aRandom.z + 0.5) * 0.55;
+          float t = clamp((uAssemble - delay) / (1.0 - delay), 0.0, 1.0);
+          float ease = 1.0 - pow(1.0 - t, 3.0);
+          vec3 spawn = uCamLocal * 0.92 + vec3(aRandom.x * 1.9, -1.7 + aRandom.y * 1.3, 0.0);
+          pos = mix(spawn, pos, ease);
+          float assembleFade = ease;
+
+          // DISSOLVE: liquid sheets riding outward.
+          float out2 = uOut * uOut;
+          vec3 flow = normalize(p + aRandom * 0.4);
+          float sheet = snoise(p * 1.9 + vec3(uTime * 0.25));
+          float ripple = sin(length(p) * 6.0 - uTime * 1.6 + sheet * 3.0);
+          float travel = out2 * (9.0 + sheet * 5.0 + ripple * 1.6);
+          pos += flow * travel;
+          pos += vec3(sheet, ripple, sheet * ripple) * uOut * 0.55;
+
+          // OIL: viscous cursor disturbance, fixed in WORLD space
+          vec4 wpos = modelMatrix * vec4(pos, 1.0);
+          vec3 wN = normalize(wpos.xyz - uCentre);
+          float ang = acos(clamp(dot(wN, normalize(uCursor)), -1.0, 1.0));
+          float fall = smoothstep(uPointerRadius, 0.0, ang);
+          float bulge = fall * fall;
+          float oilRipple = sin(ang * uRippleFreq - uTime * uRippleSpeed) * fall;
+          float oil = (bulge * uOilBulge + oilRipple * uOilRipple) * uEnergy;
+          wpos.xyz += wN * oil;
+          wpos.xyz += uCursorVel * fall * uOilDrag * uEnergy;
+          vOil = (bulge + max(oilRipple, 0.0) * 0.5) * uEnergy;
+
+          vec4 mv = viewMatrix * wpos;
+          gl_Position = projectionMatrix * mv;
+          gl_PointSize = uSize * uPR * (1.0 / max(0.1, -mv.z));
+
+          vVert = mv.y;
+          vSide = abs(mv.x);
+
+          float depth = pos.z * 0.5 + 0.5;
+          float outFade = 1.0 - smoothstep(0.0, 0.92, uOut);
+          vAlpha = hole * (0.28 + 0.32 * depth) * (0.38 + 0.72 * lit) * outFade * assembleFade;
+        }
+      `,
+      fragmentShader: /* glsl */`
+        precision highp float;
+        uniform vec3  uColTop, uColBottom, uColEdge;
+        uniform float uBrightness, uOpacity, uAppear, uIri;
+        varying float vAlpha, vLit, vVert, vSide, vOil;
+        void main(){
+          vec2 uv = gl_PointCoord - 0.5;
+          float d = length(uv);
+          if (d > 0.5) discard;
+          float soft = smoothstep(0.5, 0.0, d);
+          soft = soft * soft * 1.2;
+          float core = smoothstep(0.13, 0.0, d);
+
+          float vt = clamp(vVert * 0.5 + 0.5, 0.0, 1.0);
+          vec3 col = mix(uColBottom, uColTop, vt);
+          col = mix(col, uColEdge, smoothstep(0.72, 1.15, vSide));
+          col *= (0.78 + 0.42 * vLit);
+          col += smoothstep(0.6, 1.0, vLit) * core * vec3(0.45);
+
+          float cap = smoothstep(0.55, 1.05, abs(vVert));
+          col += col * cap * 1.1;
+          float capA = 1.0 + 0.6 * cap;
+
+          float oilMask = clamp(vOil, 0.0, 1.0);
+          vec3 iri = 0.5 + 0.5 * cos(6.2831853 * (vOil * 2.4 + abs(vVert) * 0.3 + vec3(0.0, 0.33, 0.67)));
+          col = mix(col, iri, oilMask * uIri);
+          col += oilMask * 0.3;
+
+          col *= uBrightness;
+          gl_FragColor = vec4(col, soft * vAlpha * capA * uOpacity * uAppear * (1.0 + oilMask * 0.5));
+        }
+      `
+    });
+
+    const orbGroup = new THREE.Group();
+    const orbPoints = new THREE.Points(orbGeo, orbMat);
+    orbPoints.frustumCulled = false;
+    orbGroup.add(orbPoints);
+    scene.add(orbGroup);
+
+    /* -------------------------------------------------------------------------
+       4. The Galaxy — Second Form
+    ------------------------------------------------------------------------- */
+    const galaxySphere = new THREE.SphereGeometry(4.2, TIER.galaxySegW, TIER.galaxySegH);
+    const galaxyVertCount = galaxySphere.attributes.position.count;
+    const galaxyDuplicates = galaxySphere.index ? galaxySphere.index.count / galaxyVertCount : 1;
+    galaxySphere.setIndex(null);
+
+    const galaxyUniforms = {
+      uTime:          { value: 0 },
+      uSize:          { value: GALAXY.pointSize },
+      uArmSpin:       { value: GALAXY.armSpin },
+      uScale:         { value: GALAXY.scale },
+      uBlow:          { value: 0 },
+      uAssemble:      { value: 1 },
+      uColEdge:       { value: linear(GALAXY.colorEdge) },
+      uColCore:       { value: linear(GALAXY.colorCore) },
+      uCursor:        { value: new THREE.Vector3(0, 0, 0) },
+      uRepelRadius:   { value: GALAXY.pointerRadius },
+      uRepelStrength: { value: GALAXY.pointerStrength },
+      uActivity:      { value: 0 },
+      uOpacity:       { value: GALAXY.opacity * galaxyDuplicates },
+      uBrightness:    { value: GALAXY.brightness },
+      uAppear:        { value: 0 },
+      uFade:          { value: 1 }
+    };
+
+    const galaxyMat = new THREE.ShaderMaterial({
+      uniforms: galaxyUniforms,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: /* glsl */`
+        uniform float uTime, uSize, uArmSpin, uScale, uBlow, uAssemble;
+        uniform vec3  uColEdge, uColCore, uCursor;
+        uniform float uRepelRadius, uRepelStrength, uActivity;
+        varying float vFade;
+        varying vec3  vColor;
+        void main() {
+          float gRnd1 = fract(sin(dot(position.xyz, vec3(12.989, 78.233, 45.164))) * 43758.545);
+          float gRnd2 = fract(sin(dot(position.xyz, vec3(93.989, 67.345, 54.256))) * 24634.634);
+          float gRnd3 = fract(sin(dot(position.xyz, vec3(43.332, 11.235, 89.234))) * 56475.234);
+          float gRnd4 = fract(sin(dot(position.xyz, vec3(75.321, 32.123, 23.456))) * 35432.123);
+
+          float galaxyR = pow(gRnd1, 2.0) * 60.0 + pow(gRnd2, 3.0) * 30.0;
+          float swirl = pow(galaxyR, 1.1) * 0.08;
+          float armIndex = floor(gRnd2 * 2.0);
+          float baseAngle = armIndex * 3.14159265;
+          float uniformTheta = gRnd3 * 2.0 - 1.0;
+          float dTheta = pow(uniformTheta, 5.0) * 3.14159;
+          float theta = baseAngle + swirl + dTheta + uTime * uArmSpin;
+
+          float gx = galaxyR * cos(theta);
+          float gz = galaxyR * sin(theta);
+          float gyDisc = pow(gRnd4 * 2.0 - 1.0, 3.0) * 1.5;
+          vec3 basePos = vec3(gx, gyDisc, gz);
+
+          float bulgeStrength = smoothstep(25.0, 0.0, galaxyR);
+          float gRnd5 = fract(sin(gRnd1 * 44.44 + gRnd2) * 555.55);
+          float gRnd6 = fract(sin(gRnd3 * 66.66 + gRnd4) * 777.77);
+          float gRnd7 = fract(sin(gRnd5 * 88.88 + gRnd6) * 999.99);
+          float phi = acos(gRnd5 * 2.0 - 1.0);
+          float thetaS = gRnd6 * 6.2831853 + uTime * (uArmSpin * 2.0);
+          float rS = pow(gRnd7, 2.0) * 18.0;
+          vec3 bulge = vec3(rS * sin(phi) * cos(thetaS), rS * cos(phi), rS * sin(phi) * sin(thetaS));
+
+          vec3 galaxyPos = mix(basePos, bulge, bulgeStrength);
+          vec3 blowDir = normalize(vec3(gRnd1, gRnd2, gRnd3) - 0.5 + 0.0001);
+
+          // Assembly
+          float delay = gRnd4 * 0.45;
+          float at = clamp((1.0 - uAssemble - delay) / (1.0 - delay), 0.0, 1.0);
+          float aEase = 1.0 - pow(1.0 - at, 3.0);
+          vec3 spawn = galaxyPos + blowDir * 70.0 + vec3(0.0, (gRnd3 - 0.5) * 26.0, 0.0);
+          galaxyPos = mix(spawn, galaxyPos, aEase);
+
+          // Dispersal
+          galaxyPos += blowDir * uBlow * 90.0;
+
+          vec3 finalPos = galaxyPos * uScale;
+          vec4 modelPosition = modelMatrix * vec4(finalPos, 1.0);
+
+          vec3 toP = modelPosition.xyz - uCursor;
+          float cd = length(toP);
+          float fall = smoothstep(uRepelRadius, 0.0, cd);
+          modelPosition.xyz += normalize(toP + vec3(0.0001)) * fall * uRepelStrength * uActivity;
+          vec4 mvPosition = viewMatrix * modelPosition;
+
+          float coreMix = smoothstep(80.0, 0.0, galaxyR);
+          vColor = mix(uColEdge, uColCore, clamp(coreMix, 0.0, 1.0));
+
+          float isOrb = step(0.98, fract(gRnd1 * 77.77));
+          float starSize = mix(1.0, 3.0, isOrb);
+          vFade = mix(0.7, 1.0, isOrb);
+
+          gl_PointSize = uSize * starSize * (10.0 / -mvPosition.z);
+          gl_PointSize = max(gl_PointSize, 1.5);
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `,
+      fragmentShader: /* glsl */`
+        uniform float uOpacity, uBrightness, uAppear, uFade;
+        varying float vFade;
+        varying vec3  vColor;
+        void main() {
+          vec2 xy = gl_PointCoord - 0.5;
+          float ll = length(xy);
+          if (ll > 0.5) discard;
+          float a = smoothstep(0.5, 0.1, ll);
+          gl_FragColor = vec4(vColor * uBrightness, vFade * a * uOpacity * uAppear * uFade);
+        }
+      `
+    });
+
+    const galaxyGroup = new THREE.Group();
+    const galaxyPoints = new THREE.Points(galaxySphere, galaxyMat);
+    galaxyPoints.frustumCulled = false;
+    galaxyGroup.add(galaxyPoints);
+    galaxyGroup.visible = false;
+    scene.add(galaxyGroup);
+
+    /* -------------------------------------------------------------------------
+       5. The Brain — Third Form (Async fetch VBRN binary mesh)
+    ------------------------------------------------------------------------- */
+    const brainUniforms = {
+      iTime:              { value: 0 },
+      iResolutionY:       { value: vh * renderer.getPixelRatio() },
+      uSize:              { value: BRAIN.size },
+      uSynapseRate:       { value: BRAIN.synapseRate },
+      uCenterRadius:      { value: BRAIN.centerRadius },
+      uFlowSpeed:         { value: BRAIN.flowSpeed },
+      uFlowAmount:        { value: BRAIN.flowAmount },
+      uHighlightPos:      { value: new THREE.Vector3(0, 0, 0) },
+      uHighlightRadius:   { value: 0.6 },
+      uHighlightStrength: { value: 0 },
+      uExplode:           { value: 1 },
+      uExplodeDist:       { value: 5 },
+      uMouse:             { value: new THREE.Vector2(0, 0) },
+      uCursor:            { value: 0 },
+      uAspect:            { value: vw / vh },
+      uCursorRadius:      { value: 0.1 },
+      uCool:              { value: linear(BRAIN.colorCool) },
+      uWarm:              { value: linear(BRAIN.colorWarm) },
+      uEdgeColor:         { value: linear(BRAIN.colorEdge) },
+      uCenterColor:       { value: linear(BRAIN.colorCenter) },
+      uCenterFalloff:     { value: BRAIN.centerFalloff },
+      uSynapse:           { value: linear(BRAIN.colorSynapse) },
+      iAlpha:             { value: 0 },
+      uGlow:              { value: BRAIN.glow },
+      uDepthDarkness:     { value: BRAIN.depthDarkness },
+      uDeepColor:         { value: linear(BRAIN.colorDeep) },
+      uOcclusionStrength: { value: 0 },
+      uHighlightColor:    { value: linear('#2563eb') },
+      uFocusFadeStrength: { value: 0.55 },
+      uIsolateStrength:   { value: 0.88 },
+      uCursorColor:       { value: linear(BRAIN.colorCursor) }
+    };
+
+    const brainMat = new THREE.ShaderMaterial({
+      uniforms: brainUniforms,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: /* glsl */`
+        attribute float aSeed; attribute float aOcclusion; attribute vec3 aNormal;
+        uniform float iTime; uniform float iResolutionY; uniform float uSize; uniform float uSynapseRate;
+        uniform float uCenterRadius; uniform float uFlowSpeed; uniform float uFlowAmount;
+        uniform vec3 uHighlightPos; uniform float uHighlightRadius; uniform float uHighlightStrength;
+        uniform float uExplode; uniform float uExplodeDist;
+        uniform vec2 uMouse; uniform float uCursor; uniform float uAspect; uniform float uCursorRadius;
+        varying float vSeed; varying float vSynapse; varying float vHemi; varying float vDepth;
+        varying float vFrontness; varying float vCenterness; varying float vOcclusion; varying float vHighlight;
+        varying float vFar; varying float vCursor; varying vec3 vWorldPos;
+        void main() {
+          vSeed = aSeed; vOcclusion = aOcclusion;
+          vec3 p = position; vWorldPos = p; vHemi = step(0.0, p.x);
+          vHighlight = (1.0 - smoothstep(0.0, uHighlightRadius, distance(position, uHighlightPos))) * uHighlightStrength;
+          vec3 focalDir = normalize(uHighlightPos + vec3(1e-5));
+          float align = dot(normalize(position + vec3(1e-5)), focalDir);
+          vFar = smoothstep(0.55, -0.35, align);
+          vec3 rad = normalize(p + vec3(1e-5));
+          float breathe = sin(iTime * 1.6 + aSeed * 6.0) * 0.012;
+          p += rad * breathe;
+          vec3 nrm = normalize(aNormal + vec3(1e-5));
+          vec3 ref = abs(nrm.y) < 0.95 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+          vec3 tA = normalize(cross(nrm, ref));
+          vec3 tB = cross(nrm, tA);
+          float ph = iTime * uFlowSpeed + aSeed * 6.2831;
+          vec3 loopDir = tA * cos(ph) + tB * sin(ph);
+          p += loopDir * uFlowAmount;
+          vec3 exDir = normalize(rad + vec3(sin(aSeed * 41.0), cos(aSeed * 57.0), sin(aSeed * 73.0)) * 0.45);
+          p += exDir * uExplode * uExplodeDist;
+          float period = mix(3.0, 9.0, aSeed);
+          float firePhase = aSeed * period;
+          float ft = mod(iTime + firePhase, period);
+          float fire = pow(clamp(1.0 - ft / 0.4, 0.0, 1.0), 2.5);
+          if (aSeed > uSynapseRate) fire = 0.0;
+          vSynapse = fire;
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          vec4 centerMv = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+          float rel = centerMv.z - mv.z;
+          vFrontness = clamp(rel * 0.6 + 0.5, 0.0, 1.0);
+          gl_Position = projectionMatrix * mv;
+          vec4 centerClip = projectionMatrix * centerMv;
+          vec2 centerNDC = centerClip.xy / max(0.0001, centerClip.w);
+          vec2 pNDC = gl_Position.xy / max(0.0001, gl_Position.w);
+          float screenDist = length(pNDC - centerNDC);
+          vCenterness = 1.0 - clamp(screenDist / max(0.05, uCenterRadius), 0.0, 1.0);
+          vec2 dMouse = pNDC - uMouse; dMouse.x *= uAspect;
+          vCursor = (1.0 - smoothstep(0.0, uCursorRadius, length(dMouse))) * uCursor;
+          float baseSize = uSize * (iResolutionY / 720.0) * (200.0 / -mv.z);
+          gl_PointSize = baseSize * (1.0 + fire * 0.8 + vHighlight * 1.8 + vCursor * 1.3);
+          vDepth = -mv.z;
+        }
+      `,
+      fragmentShader: /* glsl */`
+        uniform vec3 uCool; uniform vec3 uWarm; uniform vec3 uEdgeColor; uniform vec3 uCenterColor;
+        uniform float uCenterFalloff; uniform vec3 uSynapse; uniform float iAlpha; uniform float uGlow;
+        uniform float uDepthDarkness; uniform vec3 uDeepColor; uniform float uOcclusionStrength;
+        uniform vec3 uHighlightColor; uniform float uHighlightStrength; uniform float uFocusFadeStrength;
+        uniform float uIsolateStrength; uniform float uExplode; uniform vec3 uCursorColor;
+        varying float vSeed; varying float vSynapse; varying float vHemi; varying float vDepth;
+        varying float vFrontness; varying float vCenterness; varying float vOcclusion; varying float vHighlight;
+        varying float vFar; varying float vCursor; varying vec3 vWorldPos;
+        void main() {
+          vec2 p = gl_PointCoord - 0.5;
+          float r = length(p);
+          if (r > 0.5) discard;
+          float core = pow(smoothstep(0.5, 0.0, r), 2.2);
+          float t = pow(vCenterness, max(0.05, uCenterFalloff));
+          float vt = clamp(smoothstep(-0.7, 0.9, vWorldPos.y) + vSeed * 0.12, 0.0, 1.0);
+          vec3 grad = mix(uCool, uWarm, vt);
+          vec3 base = mix(grad, uCenterColor, t);
+          base = mix(base, uEdgeColor, (1.0 - t) * 0.18);
+          base = mix(base, uDeepColor, clamp(vOcclusion * uOcclusionStrength, 0.0, 1.0));
+          vec3 col = base + uSynapse * vSynapse * 2.0;
+          col = mix(col, uHighlightColor, vHighlight * 0.5);
+          col += uHighlightColor * vHighlight * 0.7;
+          float nonFocus = (1.0 - vHighlight) * uHighlightStrength;
+          col = mix(col, uDeepColor, nonFocus * uIsolateStrength);
+          float depthMul = mix(1.0 - uDepthDarkness, 1.0, vFrontness);
+          col *= depthMul;
+          float alphaOut = core * iAlpha * mix(1.0 - uDepthDarkness * 0.7, 1.0, vFrontness);
+          alphaOut *= 1.0 + vHighlight * 0.8;
+          float focusDim = 1.0 - uHighlightStrength * uFocusFadeStrength * vFar;
+          col *= focusDim; alphaOut *= focusDim;
+          col += uCursorColor * vCursor * 0.8;
+          alphaOut += vCursor * core * 0.32;
+          alphaOut *= 1.0 - smoothstep(0.0, 1.0, uExplode) * 0.8;
+          gl_FragColor = vec4(col * uGlow, alphaOut);
+        }
+      `
+    });
+
+    const brainGroup = new THREE.Group();
+    brainGroup.visible = false;
+    scene.add(brainGroup);
+
+    const decodeBrainMesh = (buffer) => {
+      const view = new DataView(buffer);
+      if (view.getUint32(0, true) !== 0x4e524256) throw new Error('bad magic');
+      const vertexCount = view.getUint32(8, true);
+      const indexCount  = view.getUint32(12, true);
+      const q = new Int16Array(buffer, 16, vertexCount * 3);
+      const positions = new Float32Array(vertexCount * 3);
+      for (let i = 0; i < positions.length; i++) positions[i] = q[i] / 32767;
+      const indexBase = 16 + vertexCount * 3 * 2;
+      const indices = new Uint16Array(buffer.slice(indexBase, indexBase + indexCount * 2));
+      return { positions, indices };
+    };
+
+    function buildBrainPointCloud(positions, indices, sampleCount) {
+      const triCount = Math.floor(indices.length / 3);
+      const cdf = new Float64Array(triCount);
+      const normals = new Float32Array(triCount * 3);
+      let totalArea = 0;
+
+      for (let t = 0; t < triCount; t++) {
+        const i0 = indices[t * 3] * 3;
+        const i1 = indices[t * 3 + 1] * 3;
+        const i2 = indices[t * 3 + 2] * 3;
+
+        const ax = positions[i0], ay = positions[i0 + 1], az = positions[i0 + 2];
+        const bx = positions[i1], by = positions[i1 + 1], bz = positions[i1 + 2];
+        const cx = positions[i2], cy = positions[i2 + 1], cz = positions[i2 + 2];
+
+        const abx = bx - ax, aby = by - ay, abz = bz - az;
+        const acx = cx - ax, acy = cy - ay, acz = cz - az;
+
+        const nx = aby * acz - abz * acy;
+        const ny = abz * acx - abx * acz;
+        const nz = abx * acy - aby * acx;
+
+        const crossLen = Math.hypot(nx, ny, nz);
+        const area = 0.5 * crossLen;
+        totalArea += area;
+        cdf[t] = totalArea;
+
+        const inv = crossLen > 1e-9 ? 1 / crossLen : 0;
+        normals[t * 3]     = nx * inv;
+        normals[t * 3 + 1] = ny * inv;
+        normals[t * 3 + 2] = nz * inv;
+      }
+
+      const outPos = new Float32Array(sampleCount * 3);
+      const outNrm = new Float32Array(sampleCount * 3);
+      const outSeed = new Float32Array(sampleCount);
+      const outOcc = new Float32Array(sampleCount); // all zeros
+
+      const R = BRAIN.radius;
+
+      for (let s = 0; s < sampleCount; s++) {
+        const target = Math.random() * totalArea;
+        let lo = 0, hi = triCount - 1;
+        while (lo < hi) {
+          const mid = (lo + hi) >>> 1;
+          if (cdf[mid] < target) lo = mid + 1;
+          else hi = mid;
+        }
+
+        let u = Math.random();
+        let v = Math.random();
+        if (u + v > 1) {
+          u = 1 - u;
+          v = 1 - v;
+        }
+        const w = 1 - u - v;
+
+        const i0 = indices[lo * 3] * 3;
+        const i1 = indices[lo * 3 + 1] * 3;
+        const i2 = indices[lo * 3 + 2] * 3;
+
+        const px = (positions[i0] * w + positions[i1] * u + positions[i2] * v) * R;
+        const py = (positions[i0 + 1] * w + positions[i1 + 1] * u + positions[i2 + 1] * v) * R;
+        const pz = (positions[i0 + 2] * w + positions[i1 + 2] * u + positions[i2 + 2] * v) * R;
+
+        outPos[s * 3]     = px;
+        outPos[s * 3 + 1] = py;
+        outPos[s * 3 + 2] = pz;
+
+        outNrm[s * 3]     = normals[lo * 3];
+        outNrm[s * 3 + 1] = normals[lo * 3 + 1];
+        outNrm[s * 3 + 2] = normals[lo * 3 + 2];
+
+        outSeed[s] = Math.random();
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(outPos, 3));
+      geo.setAttribute('aNormal', new THREE.BufferAttribute(outNrm, 3));
+      geo.setAttribute('aSeed', new THREE.BufferAttribute(outSeed, 1));
+      geo.setAttribute('aOcclusion', new THREE.BufferAttribute(outOcc, 1));
+      return geo;
+    }
+
+    // Fetch non-blocking
+    fetch(BRAIN_MESH_URL)
+      .then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.arrayBuffer();
+      })
+      .then(buf => {
+        const { positions, indices } = decodeBrainMesh(buf);
+        const geo = buildBrainPointCloud(positions, indices, TIER.brainCount);
+        const pts = new THREE.Points(geo, brainMat);
+        pts.frustumCulled = false;
+        brainGroup.add(pts);
+      })
+      .catch(() => {
+        // Fallback procedural bi-hemisphere cortical cloud if offline
+        const fallbackGeo = new THREE.SphereGeometry(1, 72, 72);
+        const posAttr = fallbackGeo.attributes.position;
+        for (let i = 0; i < posAttr.count; i++) {
+          let x = posAttr.getX(i), y = posAttr.getY(i), z = posAttr.getZ(i);
+          const hemiOffset = x >= 0 ? 0.12 : -0.12;
+          x = x * 0.78 + hemiOffset;
+          y = y * 0.72;
+          z = z * 0.95;
+          posAttr.setXYZ(i, x, y, z);
+        }
+        const geo = buildBrainPointCloud(
+          posAttr.array,
+          fallbackGeo.index.array,
+          TIER.brainCount
+        );
+        const pts = new THREE.Points(geo, brainMat);
+        pts.frustumCulled = false;
+        brainGroup.add(pts);
+      });
+
+    /* -------------------------------------------------------------------------
+       6. Atmosphere — Camera-Attached Motes
+    ------------------------------------------------------------------------- */
+    const atmoGeo = new THREE.BufferGeometry();
+    {
+      const count = TIER.atmoCount;
+      const pos = new Float32Array(count * 3);
+      const sz = new Float32Array(count);
+      for (let i = 0; i < count; i++) {
+        pos[i * 3]     = Math.random() * 2 - 1;
+        pos[i * 3 + 1] = Math.random() * 2 - 1;
+        pos[i * 3 + 2] = Math.random() * 2 - 1;
+        sz[i] = TIER.atmoSize * (0.4 + Math.random());
+      }
+      atmoGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      atmoGeo.setAttribute('size', new THREE.BufferAttribute(sz, 1));
+    }
+
+    const colAtmoOrb = linear(ATMO_ORB.atmo);
+    const colAtmoGal = linear(ATMO_GALAXY.atmo);
+
+    const atmoUniforms = {
+      uTime:     { value: 0 },
+      uRes:      { value: new THREE.Vector2(vw, vh) },
+      uSpread:   { value: ATMO_ORB.atmoSpread },
+      uFadeNear: { value: ATMO_ORB.atmoFadeNear },
+      uFadeFar:  { value: ATMO_ORB.atmoFadeFar },
+      uColor:    { value: colAtmoOrb.clone() },
+      uAlpha:    { value: ATMO_ORB.atmoAlpha }
+    };
+
+    const atmoMat = new THREE.ShaderMaterial({
+      uniforms: atmoUniforms,
+      transparent: true,
+      depthWrite: false,
+      depthTest: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: /* glsl */`
+        attribute float size;
+        uniform float uTime; uniform vec2 uRes; uniform float uSpread, uFadeNear, uFadeFar;
+        varying float vA;
+        vec3 warp(vec3 p, float t){
+          float c = 0.9, a = 1.9, b = 0.02, s = 0.05;
+          p *= 2.0;
+          p.x += c*sin(s*t + a*p.y) + t*b; p.y += c*cos(s*t + a*p.x);
+          p.y += c*sin(s*t + a*p.z) + t*b; p.z += c*cos(s*t + a*p.y);
+          p.z += c*sin(s*t + a*p.x) + t*b; p.x += c*cos(s*t + a*p.z);
+          return cos(p + vec3(1, 2, 4));
+        }
+        void main(){
+          vec3 v = position * uSpread + warp(position, uTime) * (uSpread * 0.28);
+          vec4 mv = modelViewMatrix * vec4(v, 1.0);
+          float r = length(v);
+          float farF = 1.0 - smoothstep(uFadeNear, uFadeFar, r);
+          float nearF = smoothstep(0.0, 0.3, -mv.z);
+          vA = farF * nearF;
+          gl_PointSize = size * uRes.y / 900.0 / -mv.z;
+          gl_PointSize = max(gl_PointSize, 1.0);
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: /* glsl */`
+        uniform vec3 uColor; uniform float uAlpha;
+        varying float vA;
+        void main(){
+          vec2 p = gl_PointCoord - 0.5;
+          float l = length(p);
+          if (l > 0.5) discard;
+          float tex = smoothstep(0.5, 0.0, l);
+          gl_FragColor = vec4(uColor * tex, tex * vA * uAlpha);
+        }
+      `
+    });
+
+    const atmoPoints = new THREE.Points(atmoGeo, atmoMat);
+    atmoPoints.frustumCulled = false;
+    scene.add(atmoPoints);
+
+    /* =========================================================================
+       POINTER & RESIZE TRACKING
+    ========================================================================= */
+    const pointerNdc = new THREE.Vector2(0, 0);
+    let pointerHasMoved = false;
+
+    window.addEventListener('pointermove', (e) => {
+      pointerNdc.x = (e.clientX / vw) * 2 - 1;
+      pointerNdc.y = -(e.clientY / vh) * 2 + 1;
+      pointerHasMoved = true;
+    }, { passive: true });
+
+    let financialTopCached = 0;
+    function updateLayoutMetrics() {
+      vw = window.innerWidth;
+      vh = window.innerHeight;
+      const rect = financialSecEl.getBoundingClientRect();
+      financialTopCached = rect.top + window.scrollY;
+    }
+    updateLayoutMetrics();
+
+    window.addEventListener('resize', () => {
+      updateLayoutMetrics();
+      syncAccordionHeights();
+
+      const dpr = getClampedDpr();
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(vw, vh, false);
+      camera.aspect = vw / vh;
+      camera.updateProjectionMatrix();
+
+      if (composer) {
+        composer.setSize(vw, vh);
+      }
+      if (bloomPass) {
+        bloomPass.setSize(vw, vh);
+      }
+
+      atmoUniforms.uRes.value.set(vw, vh);
+    });
+
+    /* =========================================================================
+       MAIN RENDER & ANIMATION LOOP
+    ========================================================================= */
+    let progress = 0;
+    let galaxyActivity = 0;
+    const galaxyCursorWorld = new THREE.Vector3();
+    const galaxyCursorTarget = new THREE.Vector3();
+    const raycasterPlaneVec = new THREE.Vector3();
+    const brainParallax = { rx: 0, ry: 0 };
+
+    const minFrameIntervalMs = 1000 / TIER.fps;
+    let lastRenderedTime = 0;
+    let prevSimTime = performance.now();
+    const clockStart = performance.now();
+    let hasRenderedInitialStatic = false;
+
+    function tick(now) {
+      requestAnimationFrame(tick);
+
+      if (document.hidden) {
+        prevSimTime = now;
+        return;
+      }
+
+      // 1. Drive Lenis FIRST in the frame so every scroll-driven value reads fresh scrollY
+      if (lenis) {
+        lenis.raf(now);
+      }
+
+      // FPS throttling per adaptive tier
+      if (TIER.fps < 60 && (now - lastRenderedTime) < minFrameIntervalMs - 1) {
+        return;
+      }
+      lastRenderedTime = now;
+
+      const dt = Math.min((now - prevSimTime) / 1000, 0.05);
+      prevSimTime = now;
+
+      const elapsed = REDUCED_MOTION ? 0 : (now - clockStart) / 1000;
+
+      // Intro clock (0 -> 1 over 2900ms easeOutCubic)
+      if (!REDUCED_MOTION && introStarted && introValue < 1) {
+        introValue = easeOutCubic((now - introStartTime) / INTRO_DURATION_MS);
+      }
+
+      // Scroll clock (0 -> 4)
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const T = 2 * vh;
+      const p1 = clamp01(scrollY / T);
+      const p2 = clamp01((scrollY - T) / T);
+      const p3 = clamp01((scrollY - 2 * T) / T);
+      const p4 = clamp01((scrollY + vh - 2 * T) / T);
+      const target = p1 + p2 + p3 + p4;
+
+      if (REDUCED_MOTION) {
+        progress = target;
+      } else {
+        const d = target - progress;
+        if (Math.abs(d) < 0.00005) {
+          progress = target;
+        } else {
+          progress += d * (1 - Math.pow(1 - TIER.progressLerp, dt * 60));
+        }
+      }
+
+      const clock = progress;
+      const state = sampleScene(clock);
+      const presence = galaxyPresence(state);
+
+      // Outro clock scrubbed by Financial card's arrival
+      const finRectTop = financialSecEl.getBoundingClientRect().top;
+      const outro = clamp01((vh - finRectTop) / vh);
+
+      // Fixed Overlays Opacity & Scroll-Clock Reveal Windows
+      const heroOp = 1 - clamp01((clock - 0.08) / 0.2);
+      heroOverlayEl.style.opacity = heroOp.toFixed(4);
+      heroOverlayEl.style.visibility = heroOp > 0.002 ? 'visible' : 'hidden';
+
+      const galOp = smoothstep(0.32, 0.52, clock) * (1 - smoothstep(1.9, 2.3, clock));
+      galaxyOverlayEl.style.opacity = galOp.toFixed(4);
+      galaxyOverlayEl.style.visibility = galOp > 0.002 ? 'visible' : 'hidden';
+      const galRevealActive = clock > 0.45 && clock < 2.05;
+      galaxyReveals.forEach(r => r.setActive(galRevealActive));
+
+      const brnOp = smoothstep(2.2, 2.65, clock) * (1 - smoothstep(3.6, 4.1, clock));
+      brainOverlayEl.style.opacity = brnOp.toFixed(4);
+      brainOverlayEl.style.visibility = brnOp > 0.002 ? 'visible' : 'hidden';
+      const brnRevealActive = clock > 2.55 && clock < 3.7;
+      brainReveals.forEach(r => r.setActive(brnRevealActive));
+
+      // Reduced-motion: stop particle field drift while keeping scroll composition intact
+      if (REDUCED_MOTION && hasRenderedInitialStatic && Math.abs(target - progress) < 0.0001) {
+        // Still update scene state on scroll changes
+      }
+
+      const pointerReaction = TIER.pointer && pointerHasMoved && !REDUCED_MOTION;
+      const dpr = renderer.getPixelRatio();
+
+      // 7. Camera Rig
+      const easedIntro = 1 - Math.pow(1 - introValue, 2);
+      const galaxyZ = GALAXY.cameraZ - state.galaxyDive * GALAXY.dive;
+      const targetZ = lerp(CAM_CONST.orbDistance, galaxyZ, presence) + (1 - easedIntro) * CAM_CONST.INTRO_DOLLY;
+      if (REDUCED_MOTION) {
+        camera.position.z = targetZ;
+      } else {
+        camera.position.z += (targetZ - camera.position.z) * Math.min(1, dt * 8);
+      }
+
+      const sway = lerp(CAM_CONST.ORB_PARALLAX, GALAXY.parallax, presence);
+      const targetCamX = (pointerReaction ? pointerNdc.x : 0) * sway * easedIntro;
+      const targetCamY = (pointerReaction ? pointerNdc.y : 0) * sway * 0.55 * easedIntro;
+      const follow = REDUCED_MOTION ? 1 : Math.min(1, dt * 3);
+      camera.position.x += (targetCamX - camera.position.x) * follow;
+      camera.position.y += (targetCamY - camera.position.y) * follow;
+      camera.lookAt(0, 0, 0);
+      camera.updateMatrixWorld();
+
+      // 1. Backdrop Uniforms
+      backdropUniforms.iTime.value = elapsed;
+      backdropUniforms.uBg.value.lerpVectors(colOrbBg, colGalBg, presence);
+      backdropUniforms.uFlameA.value.lerpVectors(colOrbFlameA, colGalFlameA, presence);
+      backdropUniforms.uFlameB.value.lerpVectors(colOrbFlameB, colGalFlameB, presence);
+      backdropUniforms.uFlameAmt.value = lerp(ATMO_ORB.flameAmt, ATMO_GALAXY.flameAmt, presence);
+
+      // 2. Hero Line Uniforms
+      const fromBottomPx = 264 * vw / 1440;
+      heroLineUniforms.uY.value = clamp(fromBottomPx / vh, 0.02, 0.95);
+      heroLineUniforms.uThickness.value = 0.6 / vh;
+      heroLineUniforms.uMaskRadius.value = 0.36 * vh / vw;
+      heroLineUniforms.uAlpha.value = clamp01((introValue - 0.35) / 0.65) * (1 - clamp01((clock - 0.08) / 0.2));
+
+      // 3. Orb Update
+      const oAlpha = orbAlpha(state);
+      const orbVisible = introValue > 0.001 && (1 - outro) > 0.002 && oAlpha > 0.002;
+      orbGroup.visible = orbVisible;
+      if (orbVisible) {
+        orbUniforms.uTime.value = elapsed;
+        orbUniforms.uPR.value = dpr;
+        orbUniforms.uAppear.value = 1 - outro;
+        orbUniforms.uAssemble.value = introValue;
+        orbUniforms.uOut.value = orbDissolve(state);
+        orbUniforms.uCore.value = orbCoreOpen(clock);
+
+        orbPoints.rotation.y = elapsed * ORB.spin;
+        orbPoints.rotation.x = Math.sin(elapsed * 0.1) * ORB.tilt;
+
+        const approach = orbApproach(clock);
+        orbGroup.position.z = TIER.orbMoveY * ORB.approach * approach;
+        orbUniforms.uDeform.value = ORB.deform * (1 + approach * ORB.distortGain);
+
+        orbPoints.updateMatrixWorld();
+        orbUniforms.uCamLocal.value.copy(camera.position);
+        orbPoints.worldToLocal(orbUniforms.uCamLocal.value);
+        orbUniforms.uCentre.value.set(0, orbGroup.position.y, orbGroup.position.z);
+
+        oilPointer.step(
+          camera,
+          pointerNdc,
+          orbUniforms.uCentre.value,
+          pointerReaction && clock < 0.85,
+          dt
+        );
+        orbUniforms.uCursor.value.copy(oilPointer.cursor);
+        orbUniforms.uCursorVel.value.copy(oilPointer.velocity);
+        orbUniforms.uEnergy.value = oilPointer.energy;
+      }
+
+      // 4. Galaxy Update
+      const gAppear = galaxyAppear(state);
+      const gAssemble = galaxyAssemble(state);
+      const gBlow = galaxyBlow(state);
+      const galVisible = (gAppear > 0.001 || gAssemble < 0.999) && gBlow < 0.999;
+      galaxyGroup.visible = galVisible;
+      if (galVisible) {
+        galaxyUniforms.uTime.value = elapsed;
+        galaxyUniforms.uAppear.value = gAppear;
+        galaxyUniforms.uBlow.value = gBlow;
+        galaxyUniforms.uFade.value = 1 - gBlow;
+        galaxyUniforms.uAssemble.value = gAssemble;
+
+        galaxyGroup.rotation.x = -(Math.abs(GALAXY.tilt) + state.galaxyDive * GALAXY.diveTilt);
+        galaxyGroup.rotation.z = (pointerReaction ? pointerNdc.x : 0) * 0.12;
+
+        if (pointerReaction) {
+          raycasterPlaneVec.set(pointerNdc.x, pointerNdc.y, 0.5).unproject(camera);
+          raycasterPlaneVec.sub(camera.position).normalize();
+          if (Math.abs(raycasterPlaneVec.z) > 1e-4) {
+            const tHit = -camera.position.z / raycasterPlaneVec.z;
+            galaxyCursorTarget.copy(camera.position).addScaledVector(raycasterPlaneVec, tHit);
+          }
+        }
+        galaxyCursorWorld.lerp(galaxyCursorTarget, 0.12);
+        galaxyUniforms.uCursor.value.copy(galaxyCursorWorld);
+
+        const targetAct = pointerReaction ? 1 : 0;
+        galaxyActivity += (targetAct - galaxyActivity) * Math.min(1, dt * 4);
+        galaxyUniforms.uActivity.value = galaxyActivity;
+      }
+
+      // 5. Brain Update
+      const bAppear = brainAppear(clock);
+      const brnVisible = bAppear > 0.001 && outro < 0.998;
+      brainGroup.visible = brnVisible;
+      if (brnVisible) {
+        const bExit = smoothstep(0.12, 1, outro);
+        brainUniforms.iTime.value = elapsed;
+        brainUniforms.iAlpha.value = bAppear * (1 - smoothstep(0.55, 1, outro));
+        brainUniforms.uExplode.value = Math.max(1 - bAppear, bExit);
+        brainGroup.position.z = bExit * BRAIN.approach;
+
+        brainUniforms.iResolutionY.value = vh * dpr;
+        brainUniforms.uAspect.value = vw / vh;
+        brainUniforms.uCursorRadius.value = clamp(0.1 * 4.6 / camera.position.length(), 0.04, 0.13);
+
+        brainUniforms.uMouse.value.x += (pointerNdc.x - brainUniforms.uMouse.value.x) * 0.18;
+        brainUniforms.uMouse.value.y += (pointerNdc.y - brainUniforms.uMouse.value.y) * 0.18;
+        brainUniforms.uCursor.value += ((pointerReaction ? 1 : 0) - brainUniforms.uCursor.value) * 0.1;
+
+        const spin = clamp01((clock - 2.7) / 1.3) * BRAIN.scrollSpin;
+        const uCur = brainUniforms.uCursor.value;
+        const targetRy = clamp(pointerNdc.x, -1, 1) * BRAIN.cursorTilt * uCur;
+        const targetRx = -clamp(pointerNdc.y, -1, 1) * BRAIN.cursorTilt * 0.65 * uCur;
+        brainParallax.ry += (targetRy - brainParallax.ry) * 0.05;
+        brainParallax.rx += (targetRx - brainParallax.rx) * 0.05;
+
+        brainGroup.rotation.y = BRAIN.baseRotationY + spin + brainParallax.ry;
+        brainGroup.rotation.x = brainParallax.rx;
+      }
+
+      // 6. Atmosphere Update
+      atmoPoints.position.copy(camera.position);
+      atmoUniforms.uTime.value = elapsed * 8;
+      atmoUniforms.uColor.value.lerpVectors(colAtmoOrb, colAtmoGal, presence);
+      atmoUniforms.uAlpha.value = lerp(ATMO_ORB.atmoAlpha, ATMO_GALAXY.atmoAlpha, presence);
+      atmoUniforms.uSpread.value = lerp(ATMO_ORB.atmoSpread, ATMO_GALAXY.atmoSpread, presence);
+      atmoUniforms.uFadeNear.value = lerp(ATMO_ORB.atmoFadeNear, ATMO_GALAXY.atmoFadeNear, presence);
+      atmoUniforms.uFadeFar.value = lerp(ATMO_ORB.atmoFadeFar, ATMO_GALAXY.atmoFadeFar, presence);
+
+      // 7. AI Tool Stack 3D Ring Spring Update
+      const tsTargetAngle = -tsTargetStep * 60 + (tsDragging ? tsDragDeltaDeg : 0);
+      if (REDUCED_MOTION) {
+        tsCurrentAngle = tsTargetAngle;
+      } else {
+        const tsDiff = tsTargetAngle - tsCurrentAngle;
+        tsRingVel = tsRingVel * 0.76 + tsDiff * 0.085;
+        tsCurrentAngle += tsRingVel;
+      }
+      tsRingEl.style.transform = `rotateY(${tsCurrentAngle.toFixed(3)}deg)`;
+
+      // Render
+      if (composer) {
+        composer.render();
+      } else {
+        renderer.render(scene, camera);
+      }
+      hasRenderedInitialStatic = true;
+    }
+
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

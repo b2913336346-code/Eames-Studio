@@ -1,0 +1,82 @@
+[
+  {
+    "route": "/thoughts/",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "navVisible": "flex",
+    "heading": "思考与文章"
+  },
+  {
+    "route": "/vibe-coding/",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": false,
+    "navVisible": "flex",
+    "heading": "Vibe Coding"
+  },
+  {
+    "route": "/thoughts/",
+    "width": 1366,
+    "scrollWidth": 1366,
+    "overflow": false,
+    "navVisible": "flex",
+    "heading": "思考与文章"
+  },
+  {
+    "route": "/vibe-coding/",
+    "width": 1366,
+    "scrollWidth": 1366,
+    "overflow": false,
+    "navVisible": "flex",
+    "heading": "Vibe Coding"
+  },
+  {
+    "route": "/thoughts/",
+    "width": 768,
+    "scrollWidth": 768,
+    "overflow": false,
+    "navVisible": "none",
+    "heading": "思考与文章"
+  },
+  {
+    "route": "/vibe-coding/",
+    "width": 768,
+    "scrollWidth": 768,
+    "overflow": false,
+    "navVisible": "none",
+    "heading": "Vibe Coding"
+  },
+  {
+    "route": "/thoughts/",
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": false,
+    "navVisible": "none",
+    "heading": "思考与文章"
+  },
+  {
+    "route": "/vibe-coding/",
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": false,
+    "navVisible": "none",
+    "heading": "Vibe Coding"
+  },
+  {
+    "route": "/thoughts/",
+    "width": 375,
+    "scrollWidth": 375,
+    "overflow": false,
+    "navVisible": "none",
+    "heading": "思考与文章"
+  },
+  {
+    "route": "/vibe-coding/",
+    "width": 375,
+    "scrollWidth": 375,
+    "overflow": false,
+    "navVisible": "none",
+    "heading": "Vibe Coding"
+  }
+]

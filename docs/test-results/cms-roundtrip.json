@@ -1,0 +1,43 @@
+{
+  "result": {
+    "pages": 9,
+    "projects": 3,
+    "thoughts": 3,
+    "vibes": 2,
+    "out": "D:\\成长\\个人网站维护V2\\.test-output\\cms-dist"
+  },
+  "projectTime": [
+    "2025-01",
+    "2026-08",
+    "2026-12-06"
+  ],
+  "articleTime": [
+    "2019-02-03",
+    "2021-03-04",
+    "2026-12-06"
+  ],
+  "vibeTime": [
+    "2020-02-01",
+    "2020-12-01",
+    "2019-12-01",
+    "2021-03-05",
+    "2026-12-06"
+  ],
+  "bodyKeptHistory": true,
+  "media": "/assets/uploads/cms-verification.svg",
+  "gallery": [
+    "/assets/uploads/cms-verification.svg"
+  ],
+  "processKeys": [
+    "idea",
+    "productDesign",
+    "aiCollaboration",
+    "implementation",
+    "result"
+  ],
+  "published": [
+    false,
+    false
+  ],
+  "source": "实际 CMS 保存后从 GitHub 读取，隔离构建，不发布测试内容"
+}

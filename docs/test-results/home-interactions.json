@@ -1,0 +1,31 @@
+{
+  "arch": "84.2%",
+  "tool": [
+    {
+      "class": "ts-card",
+      "hidden": null
+    },
+    {
+      "class": "ts-card",
+      "hidden": null
+    },
+    {
+      "class": "ts-card",
+      "hidden": null
+    },
+    {
+      "class": "ts-card",
+      "hidden": null
+    },
+    {
+      "class": "ts-card",
+      "hidden": null
+    },
+    {
+      "class": "ts-card",
+      "hidden": null
+    }
+  ],
+  "contact": "感谢留言，本地回归测试！已记录联络意向，您亦可直接致信 b2913336346@gmail.com。",
+  "contactIsExistingStub": true
+}

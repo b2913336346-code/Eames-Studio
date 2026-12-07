@@ -1,0 +1,32 @@
+{
+  "filtered": "显示 1 条",
+  "empty": true,
+  "version": "版本迭代记录2021.02.03v0.1 验证首次迭代记录。\n",
+  "layouts": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "readingWidth": 820
+    },
+    {
+      "width": 1366,
+      "overflow": false,
+      "readingWidth": 820
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "readingWidth": 704
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "readingWidth": 354
+    },
+    {
+      "width": 375,
+      "overflow": false,
+      "readingWidth": 339.3333435058594
+    }
+  ]
+}

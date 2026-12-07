@@ -1,0 +1,212 @@
+[
+  {
+    "width": 1440,
+    "id": "financial",
+    "overflow": false,
+    "sectionWidth": 1152,
+    "sectionLeft": 144
+  },
+  {
+    "width": 1440,
+    "id": "faq",
+    "overflow": false,
+    "sectionWidth": 1152,
+    "sectionLeft": 144
+  },
+  {
+    "width": 1440,
+    "id": "vibe-preview",
+    "overflow": false,
+    "sectionWidth": 1152,
+    "sectionLeft": 144
+  },
+  {
+    "width": 1440,
+    "id": "thoughts-preview",
+    "overflow": false,
+    "sectionWidth": 1152,
+    "sectionLeft": 144
+  },
+  {
+    "width": 1440,
+    "id": "toolstack",
+    "overflow": false,
+    "sectionWidth": 1440,
+    "sectionLeft": 0
+  },
+  {
+    "width": 1440,
+    "id": "contact",
+    "overflow": false,
+    "sectionWidth": 1440,
+    "sectionLeft": 0
+  },
+  {
+    "width": 1366,
+    "id": "financial",
+    "overflow": false,
+    "sectionWidth": 1092.791748046875,
+    "sectionLeft": 136.6041717529297
+  },
+  {
+    "width": 1366,
+    "id": "faq",
+    "overflow": false,
+    "sectionWidth": 1092.791748046875,
+    "sectionLeft": 136.6041717529297
+  },
+  {
+    "width": 1366,
+    "id": "vibe-preview",
+    "overflow": false,
+    "sectionWidth": 1092.791748046875,
+    "sectionLeft": 136.6041717529297
+  },
+  {
+    "width": 1366,
+    "id": "thoughts-preview",
+    "overflow": false,
+    "sectionWidth": 1092.791748046875,
+    "sectionLeft": 136.6041717529297
+  },
+  {
+    "width": 1366,
+    "id": "toolstack",
+    "overflow": false,
+    "sectionWidth": 1366,
+    "sectionLeft": 0
+  },
+  {
+    "width": 1366,
+    "id": "contact",
+    "overflow": false,
+    "sectionWidth": 1366,
+    "sectionLeft": 0
+  },
+  {
+    "width": 768,
+    "id": "financial",
+    "overflow": false,
+    "sectionWidth": 720,
+    "sectionLeft": 24
+  },
+  {
+    "width": 768,
+    "id": "faq",
+    "overflow": false,
+    "sectionWidth": 720,
+    "sectionLeft": 24
+  },
+  {
+    "width": 768,
+    "id": "vibe-preview",
+    "overflow": false,
+    "sectionWidth": 720,
+    "sectionLeft": 24
+  },
+  {
+    "width": 768,
+    "id": "thoughts-preview",
+    "overflow": false,
+    "sectionWidth": 720,
+    "sectionLeft": 24
+  },
+  {
+    "width": 768,
+    "id": "toolstack",
+    "overflow": false,
+    "sectionWidth": 768,
+    "sectionLeft": 0
+  },
+  {
+    "width": 768,
+    "id": "contact",
+    "overflow": false,
+    "sectionWidth": 768,
+    "sectionLeft": 0
+  },
+  {
+    "width": 390,
+    "id": "financial",
+    "overflow": false,
+    "sectionWidth": 342,
+    "sectionLeft": 24
+  },
+  {
+    "width": 390,
+    "id": "faq",
+    "overflow": false,
+    "sectionWidth": 342,
+    "sectionLeft": 24
+  },
+  {
+    "width": 390,
+    "id": "vibe-preview",
+    "overflow": false,
+    "sectionWidth": 358,
+    "sectionLeft": 16
+  },
+  {
+    "width": 390,
+    "id": "thoughts-preview",
+    "overflow": false,
+    "sectionWidth": 358,
+    "sectionLeft": 16
+  },
+  {
+    "width": 390,
+    "id": "toolstack",
+    "overflow": false,
+    "sectionWidth": 390,
+    "sectionLeft": 0
+  },
+  {
+    "width": 390,
+    "id": "contact",
+    "overflow": false,
+    "sectionWidth": 390,
+    "sectionLeft": 0
+  },
+  {
+    "width": 375,
+    "id": "financial",
+    "overflow": false,
+    "sectionWidth": 327.3333435058594,
+    "sectionLeft": 24
+  },
+  {
+    "width": 375,
+    "id": "faq",
+    "overflow": false,
+    "sectionWidth": 327.3333435058594,
+    "sectionLeft": 24
+  },
+  {
+    "width": 375,
+    "id": "vibe-preview",
+    "overflow": false,
+    "sectionWidth": 343.3333435058594,
+    "sectionLeft": 16
+  },
+  {
+    "width": 375,
+    "id": "thoughts-preview",
+    "overflow": false,
+    "sectionWidth": 343.3333435058594,
+    "sectionLeft": 16
+  },
+  {
+    "width": 375,
+    "id": "toolstack",
+    "overflow": false,
+    "sectionWidth": 375.3333435058594,
+    "sectionLeft": 0
+  },
+  {
+    "width": 375,
+    "id": "contact",
+    "overflow": false,
+    "sectionWidth": 375.3333435058594,
+    "sectionLeft": 0
+  }
+]

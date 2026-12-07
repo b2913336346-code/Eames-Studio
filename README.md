@@ -26,3 +26,11 @@ npm run preview
 文章和作品当前无真实内容，使用空状态；测试内容只在被 Git 忽略的 .test-output 内。
 
 仅 main 推送自动部署。开发分支可在 CMS 中安全保存，保存后仍需构建才能预览，不等于线上已更新。不要手动从开发分支运行生产发布。
+
+## 增强与验收
+
+提供全文/标签/专题与作品多维筛选，详情目录、阅读进度、图片预览、关联翻页与版本记录。作品详情按用户要求不展示 Demo / GitHub 跳转按钮，保留技术栈。
+
+RSS：/feed.xml；按年归档：/archive/。运行 npm run verify 检查 SEO、内部链接和前台只读；npm run quality 检查发布内容与媒体；npm run check-links 检查真实已发布作品外链（当前 0 个）。开发分支只构建并上传预览制品，不部署生产。
+
+交付与证据见 docs/FINAL_ACCEPTANCE_REPORT.md；CMS 操作见 docs/PAGES_CMS_SETUP_GUIDE.md。

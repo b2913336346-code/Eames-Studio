@@ -194,6 +194,11 @@
           "type": "string"
         },
         {
+          "name": "series",
+          "label": "专题合集（可选）",
+          "type": "string"
+        },
+        {
           "name": "cover",
           "label": "封面",
           "type": "image"
@@ -498,6 +503,34 @@
           "name": "body",
           "label": "作品详情",
           "type": "rich-text"
+        },
+        {
+          "name": "versions",
+          "label": "版本迭代记录（可选）",
+          "type": "object",
+          "list": true,
+          "fields": [
+            {
+              "name": "title",
+              "label": "版本名称",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "date",
+              "label": "迭代日期",
+              "type": "date",
+              "default": "",
+              "options": {
+                "format": "yyyy-MM-dd"
+              }
+            },
+            {
+              "name": "body",
+              "label": "迭代说明",
+              "type": "rich-text"
+            }
+          ]
         }
       ]
     }

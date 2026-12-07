@@ -1813,6 +1813,7 @@
       }
     }
   </style>
+<link rel="stylesheet" href="./assets/content.css">
 </head>
 <body>
 
@@ -1850,7 +1851,9 @@
       <a href="#track2" data-nav="metrics">商业战绩</a>
       <a href="#financial" data-nav="about">核心优势</a>
       <a href="#faq" data-nav="experience">项目履历</a>
-      <a href="#toolstack" data-nav="toolstack">工具栈</a>
+      <a href="/vibe-coding/">Vibe Coding</a>
+<a href="/thoughts/">思考与文章</a>
+<a href="#toolstack" data-nav="toolstack">工具栈</a>
     </nav>
     <a href="#contact" class="header-cta" data-nav="contact">
       <span>联系我</span>
@@ -1868,7 +1871,9 @@
     <a href="#track2" data-nav="metrics">商业战绩</a>
     <a href="#financial" data-nav="about">核心优势</a>
     <a href="#faq" data-nav="experience">项目履历</a>
-    <a href="#toolstack" data-nav="toolstack">工具栈</a>
+    <a href="/vibe-coding/">Vibe Coding</a>
+<a href="/thoughts/">思考与文章</a>
+<a href="#toolstack" data-nav="toolstack">工具栈</a>
     <a href="#contact" data-nav="contact">联系我</a>
   </div>
 
@@ -2086,74 +2091,9 @@
           <h2 class="display-title faq-title" data-reveal="letter" data-mode="always" data-delay="60">实战履历与核心项目</h2>
 
           <div class="accordion-list" data-reveal="unit" data-mode="always" data-delay="180">
-            <!-- Item 1: ZDT (Starts Open) -->
-            <div class="accordion-item is-open">
-              <button class="accordion-trigger" type="button" aria-expanded="true">
-                <span class="accordion-q-wrap">
-                  <span class="accordion-meta">2024.11 — 2026.10 · 臻鼎科技集团 · AI 产品经理</span>
-                  <span class="accordion-q">智慧工厂 AI 设备维修知识闭环与协同系统</span>
-                </span>
-                <span class="accordion-icon" aria-hidden="true"></span>
-              </button>
-              <div class="accordion-panel">
-                <div class="accordion-panel-inner">
-                  <p>作为产品负责人从 0 到 1 主导多厂区自动化物流设备（AGV、立库等）AI 维修协同系统。在数据不出域与外商隔离红线下，设计“内部管理 + 外商独立门户 + 内网 AI 处理”架构；推进底座由 Qwen2.5 平滑升级至 Qwen3，结合语音转写、多模态解析与混合检索，并落地双栏原文溯源审核与业务解耦无感降级机制。</p>
-                  <div class="acc-highlights">
-                    <span class="acc-pill">线上归档率 94.6% · 680+ 故障案例</span>
-                    <span class="acc-pill">字段提取率 76.4% → 92.3%</span>
-                    <span class="acc-pill">Top5 检索命中率 84.5%</span>
-                    <span class="acc-pill">维修准备耗时 -64%（45m→16m）</span>
-                    <span class="acc-pill">厂商二次到场率 -18%</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Item 2: XPeng -->
-            <div class="accordion-item">
-              <button class="accordion-trigger" type="button" aria-expanded="false">
-                <span class="accordion-q-wrap">
-                  <span class="accordion-meta">2023.07 — 2024.10 · 广东小鹏汽车科技集团 · AI 产品经理</span>
-                  <span class="accordion-q">汽车自动泊车系统 —— 智能标注平台与视觉感知评测闭环</span>
-                </span>
-                <span class="accordion-icon" aria-hidden="true"></span>
-              </button>
-              <div class="accordion-panel">
-                <div class="accordion-panel-inner">
-                  <p>围绕自动泊车感知图像交付痛点，统筹算法与数据团队统一复杂光照/遮挡下的车位、锥桶、限位器判定口径；主导重构“离线预标注 + 人工微调”管线，引入开源分割模型（SAM 类）辅助异形轮廓分割与紧致外接框生成，打通量化质检流转，并独立搭建 3,600 张复杂场景非训练固定评测集。</p>
-                  <div class="acc-highlights">
-                    <span class="acc-pill">2D 预标框可用率 84.2%</span>
-                    <span class="acc-pill">单帧耗时 -56%（105s→46s）</span>
-                    <span class="acc-pill">支撑 15w+ 泊车图像按期交付</span>
-                    <span class="acc-pill">抽检一次合格率 86.5% → 97.4%</span>
-                    <span class="acc-pill">返修打回率 -58%</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Item 3: NetEase Games -->
-            <div class="accordion-item">
-              <button class="accordion-trigger" type="button" aria-expanded="false">
-                <span class="accordion-q-wrap">
-                  <span class="accordion-meta">2022.10 — 2023.05 · 网易游戏 · AI 产品经理助理（游戏 AI 方向）</span>
-                  <span class="accordion-q">《永劫无间》拟人化 AI 对战 Bot 策略优化与体验评测闭环</span>
-                </span>
-                <span class="accordion-icon" aria-hidden="true"></span>
-              </button>
-              <div class="accordion-panel">
-                <div class="accordion-panel-inner">
-                  <p>针对强化学习“噩梦 AI”压迫感过强与规则人机呆板造成的难度断层，抽样归纳极限帧振刀、卡地形等破绽，制定“拟人度 + 博弈爽感”标准与混合盲测准入；引入人类反应延迟窗口、视野盲区与受控失误率约束“RL + 行为树”输出，并协同推进轻量化推理与行为树剪枝控制高并发服务端 CPU 开销。</p>
-                  <div class="acc-highlights">
-                    <span class="acc-pill">盲测 AI 指认检出率 62% → 28%</span>
-                    <span class="acc-pill">匹配平均等待时长缩短 &gt;50%</span>
-                    <span class="acc-pill">低分段新玩家 7 日留存 +8.5%</span>
-                    <span class="acc-pill">多 Bot 并发 CPU 开销显著收敛</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
+<div class="accordion-item is-open"><button class="accordion-trigger" type="button" aria-expanded="true"><span class="accordion-q-wrap"><span class="accordion-meta">2024.11 — 2026.10 · 臻鼎科技集团 · AI 产品经理</span><span class="accordion-q">智慧工厂 AI 设备维修知识闭环与协同系统</span></span><span class="accordion-icon" aria-hidden="true"></span></button><div class="accordion-panel"><div class="accordion-panel-inner"><p>作为产品负责人从 0 到 1 主导多厂区自动化物流设备（AGV、立库等）AI 维修协同系统。在数据不出域与外商隔离红线下，设计“内部管理 + 外商独立门户 + 内网 AI 处理”架构；推进底座由 Qwen2.5 平滑升级至 Qwen3，结合语音转写、多模态解析与混合检索，并落地双栏原文溯源审核与业务解耦无感降级机制。</p><div class="acc-highlights"><span class="acc-pill">线上归档率 94.6% · 680+ 故障案例</span><span class="acc-pill">字段提取率 76.4% → 92.3%</span><span class="acc-pill">Top5 检索命中率 84.5%</span><span class="acc-pill">维修准备耗时 -64%（45m→16m）</span><span class="acc-pill">厂商二次到场率 -18%</span></div></div></div></div>
+<div class="accordion-item"><button class="accordion-trigger" type="button" aria-expanded="false"><span class="accordion-q-wrap"><span class="accordion-meta">2023.07 — 2024.10 · 广东小鹏汽车科技集团 · AI 产品经理</span><span class="accordion-q">汽车自动泊车系统 —— 智能标注平台与视觉感知评测闭环</span></span><span class="accordion-icon" aria-hidden="true"></span></button><div class="accordion-panel"><div class="accordion-panel-inner"><p>围绕自动泊车感知图像交付痛点，统筹算法与数据团队统一复杂光照/遮挡下的车位、锥桶、限位器判定口径；主导重构“离线预标注 + 人工微调”管线，引入开源分割模型（SAM 类）辅助异形轮廓分割与紧致外接框生成，打通量化质检流转，并独立搭建 3,600 张复杂场景非训练固定评测集。</p><div class="acc-highlights"><span class="acc-pill">2D 预标框可用率 84.2%</span><span class="acc-pill">单帧耗时 -56%（105s→46s）</span><span class="acc-pill">支撑 15w+ 泊车图像按期交付</span><span class="acc-pill">抽检一次合格率 86.5% → 97.4%</span><span class="acc-pill">返修打回率 -58%</span></div></div></div></div>
+<div class="accordion-item"><button class="accordion-trigger" type="button" aria-expanded="false"><span class="accordion-q-wrap"><span class="accordion-meta">2022.10 — 2023.05 · 网易游戏 · AI 产品经理助理（游戏 AI 方向）</span><span class="accordion-q">《永劫无间》拟人化 AI 对战 Bot 策略优化与体验评测闭环</span></span><span class="accordion-icon" aria-hidden="true"></span></button><div class="accordion-panel"><div class="accordion-panel-inner"><p>针对强化学习“噩梦 AI”压迫感过强与规则人机呆板造成的难度断层，抽样归纳极限帧振刀、卡地形等破绽，制定“拟人度 + 博弈爽感”标准与混合盲测准入；引入人类反应延迟窗口、视野盲区与受控失误率约束“RL + 行为树”输出，并协同推进轻量化推理与行为树剪枝控制高并发服务端 CPU 开销。</p><div class="acc-highlights"><span class="acc-pill">盲测 AI 指认检出率 62% → 28%</span><span class="acc-pill">匹配平均等待时长缩短 &gt;50%</span><span class="acc-pill">低分段新玩家 7 日留存 +8.5%</span><span class="acc-pill">多 Bot 并发 CPU 开销显著收敛</span></div></div></div></div>
             <!-- Item 4: Collaboration & Role Fit -->
             <div class="accordion-item">
               <button class="accordion-trigger" type="button" aria-expanded="false">
@@ -2178,6 +2118,7 @@
         </div>
       </section>
 
+<section class="content-section" id="vibe-preview" aria-label="Vibe Coding 精选作品"><div class="content-section-heading"><div><p class="content-eyebrow">VIBE CODING / CREATIVE LAB</p><h2>从想法，到产品。</h2><p class="content-description">利用 AI 编程工具，将创意、想法和需求转化为真实可用的产品。</p></div><a class="content-text-link" href="/vibe-coding/">查看全部 <span aria-hidden="true">↗</span></a></div><div class="content-empty"><span class="content-empty-mark" aria-hidden="true">✳</span><h3>想法正在生长</h3><p>这里将展示从想法到产品的 AI 创作与实践。</p><span class="content-eyebrow">IDEAS IN THE MAKING</span></div></section><section class="content-section" id="thoughts-preview" aria-label="思考与文章精选"><div class="content-section-heading"><div><p class="content-eyebrow">THOUGHTS & WRITING</p><h2>思考与文章</h2><p class="content-description">记录思考，沉淀观点，探索 AI 产品的更多可能。</p></div><a class="content-text-link" href="/thoughts/">查看全部 <span aria-hidden="true">↗</span></a></div><div class="content-empty"><span class="content-empty-mark" aria-hidden="true">✳</span><h3>思考正在沉淀</h3><p>这里将记录我对 AI、产品与个人成长的思考。</p><span class="content-eyebrow">THOUGHTS IN PROGRESS</span></div></section>
       <!-- Section 3: AI Tool Stack (3D Cylindrical Ring over live WebGL shader) -->
       <section id="toolstack" aria-label="AI 工具栈">
         <div class="ts-header">

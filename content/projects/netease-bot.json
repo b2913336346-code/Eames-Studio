@@ -1,0 +1,31 @@
+{
+  "title": "《永劫无间》拟人化 AI 对战 Bot 策略优化与体验评测闭环",
+  "slug": "netease-bot",
+  "company": "网易游戏",
+  "role": "AI 产品经理助理（游戏 AI 方向）",
+  "category": "游戏 AI",
+  "description": "针对强化学习“噩梦 AI”压迫感过强与规则人机呆板造成的难度断层，抽样归纳极限帧振刀、卡地形等破绽，制定“拟人度 + 博弈爽感”标准与混合盲测准入；引入人类反应延迟窗口、视野盲区与受控失误率约束“RL + 行为树”输出，并协同推进轻量化推理与行为树剪枝控制高并发服务端 CPU 开销。",
+  "background": "",
+  "responsibilities": "",
+  "achievements": [
+    "盲测 AI 指认检出率 62% → 28%",
+    "匹配平均等待时长缩短 >50%",
+    "低分段新玩家 7 日留存 +8.5%",
+    "多 Bot 并发 CPU 开销显著收敛"
+  ],
+  "cover": "",
+  "gallery": [],
+  "tags": [
+    "RL",
+    "行为树"
+  ],
+  "startDate": "2022-10",
+  "endDate": "2023-05",
+  "isOngoing": false,
+  "displayDate": "2022.10 — 2023.05",
+  "updatedDate": "",
+  "featured": true,
+  "sortOrder": 3,
+  "draft": false,
+  "body": ""
+}

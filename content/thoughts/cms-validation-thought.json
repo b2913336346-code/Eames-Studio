@@ -1,0 +1,14 @@
+{
+  "title": "CMS 联通验证（测试后移除）",
+  "slug": "cms-validation-thought",
+  "description": "隔离开发分支的 CMS 测试内容，不是正式文章。",
+  "category": "测试验证",
+  "featured": true,
+  "sortOrder": 0,
+  "draft": true,
+  "type": "thought",
+  "createdDate": "2020-01-02",
+  "publishDate": "2021-03-04",
+  "updatedDate": "2026-12-07",
+  "body": "# CMS 联通测试\n\n这是开发分支上的临时验证内容。\n\n![上传验证](/assets/uploads/cms-verification.svg)"
+}

@@ -4,6 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>卜文旭 · Eames — AI 产品经理</title>
+  <meta name="description" content="卜文旭（Eames）个人网站 — 3年+全职AI产品经理，深耕LLM私有化与RAG检索（臻鼎科技）、CV视觉预标注（小鹏汽车）与强化学习游戏AI（网易《永劫无间》），围绕业务ROI构建数据—评测—调优闭环。">
+  <meta name="author" content="卜文旭 (Eames Bu)">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://wenxv.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="卜文旭 · Eames — AI 产品经理">
+  <meta property="og:title" content="卜文旭 · Eames — AI 产品经理">
+  <meta property="og:description" content="计算机科班 · 3年+全职AI产品经验 — 覆盖LLM私有化与RAG、CV视觉感知及强化学习决策AI，在智慧工厂、自动泊车与《永劫无间》落地高可靠AI产品。">
+  <meta property="og:url" content="https://wenxv.com/">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="卜文旭 · Eames — AI 产品经理">
+  <meta name="twitter:description" content="围绕业务ROI构建“数据—评测—调优”闭环，覆盖LLM & RAG、CV视觉感知与强化学习决策AI。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "卜文旭",
+    "alternateName": "Eames Bu",
+    "jobTitle": "AI 产品经理",
+    "url": "https://wenxv.com/",
+    "email": "mailto:b2913336346@gmail.com",
+    "telephone": "+86-178-2940-7286",
+    "description": "计算机科班出身，3年+全职AI产品经理经验，覆盖LLM私有化与混合RAG检索（臻鼎科技）、CV自动泊车视觉预标注（小鹏汽车）与强化学习游戏AI（网易《永劫无间》）。",
+    "knowsAbout": ["LLM 私有化部署", "混合 RAG 检索", "多模态文档解析", "CV 离线预标注", "强化学习与行为树", "AI 黄金评测集与 Badcase 治理"]
+  }
+  </script>
 
   <!-- Fonts: General Sans + Mulish + Noto Sans SC for crisp CJK light/regular rendering -->
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
@@ -669,48 +696,186 @@
       width: 63.4vw;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
-    #financial .fin-photo-wrap {
+    #financial .fin-arch-panel {
       position: absolute;
       top: 2.222vw;
       right: 2.222vw;
       height: 39.722vw;
       width: 27.361vw;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       overflow: hidden;
-      will-change: clip-path;
-      background: #090714;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      background:
+        radial-gradient(circle at 50% 38%, rgba(var(--arch-rgb, 108, 243, 163), 0.13) 0%, rgba(16, 18, 34, 0) 64%),
+        linear-gradient(180deg, rgba(11, 13, 26, 0.94) 0%, rgba(8, 9, 19, 0.98) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 18px 44px rgba(0, 0, 0, 0.48);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.15vw 1.25vw 1.18vw;
+      --arch-rgb: 108, 243, 163;
     }
-    #financial .fin-photo {
+    #financial .fin-arch-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 1.8vw 1.8vw;
+      mask-image: radial-gradient(circle at 50% 40%, #000 25%, transparent 82%);
+      -webkit-mask-image: radial-gradient(circle at 50% 40%, #000 25%, transparent 82%);
+      pointer-events: none;
+    }
+    .arch-top-bar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.72vw;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-tag);
+      font-size: 0.74vw;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(235, 240, 252, 0.68);
+    }
+    .arch-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42vw;
+      color: rgb(var(--arch-rgb));
+      font-weight: 400;
+      transition: color 260ms ease;
+    }
+    .arch-live-dot {
+      width: 0.44vw;
+      height: 0.44vw;
+      min-width: 6px;
+      min-height: 6px;
+      border-radius: 50%;
+      background: rgb(var(--arch-rgb));
+      box-shadow: 0 0 10px rgba(var(--arch-rgb), 0.85);
+      animation: archPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes archPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.38; }
+    }
+    .arch-svg-stage {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.35vw 0;
+    }
+    .arch-svg-stage svg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center 22%;
+      max-height: 20.4vw;
+      overflow: visible;
       display: block;
     }
-    #financial .fin-photo-caption {
-      position: absolute;
-      left: 1.04vw;
-      right: 1.04vw;
-      bottom: 1.04vw;
-      padding: 0.76vw 1.04vw;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(8, 9, 18, 0.78);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: #fdfdfd;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-tag);
-      font-size: 0.903vw;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+    .arch-orbit-spin {
+      transform-origin: 180px 132px;
+      animation: archOrbitRotate 18s linear infinite;
     }
-    #financial .fin-photo-caption span:last-child {
-      color: var(--signal);
+    @keyframes archOrbitRotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .arch-node-pill {
+      transition: stroke 260ms ease, fill 260ms ease;
+    }
+    .arch-node-group.is-highlight .arch-node-pill {
+      stroke: rgba(var(--arch-rgb), 0.72);
+      fill: rgba(var(--arch-rgb), 0.11);
+    }
+    .arch-console {
+      position: relative;
+      z-index: 1;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(16, 19, 36, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 0.78vw 0.88vw;
+      display: flex;
+      flex-direction: column;
+      gap: 0.62vw;
+    }
+    .arch-tabs {
+      display: flex;
+      gap: 0.38vw;
+    }
+    .arch-tab {
+      flex: 1 1 auto;
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(235, 240, 252, 0.68);
+      border-radius: 6px;
+      padding: 0.38vw 0.3vw;
+      font-family: var(--font-tag);
+      font-size: 0.73vw;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease;
+    }
+    .arch-tab:hover {
+      color: #fdfdfd;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .arch-tab.is-active {
+      color: #fdfdfd;
+      border-color: rgba(var(--arch-rgb), 0.65);
+      background: rgba(var(--arch-rgb), 0.14);
+    }
+    .arch-tele-flow {
+      font-family: var(--font-display);
+      font-size: 0.78vw;
+      line-height: 1.42;
+      color: rgba(235, 240, 252, 0.84);
+      padding-bottom: 0.5vw;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .arch-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55vw;
+    }
+    .arch-metric-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.14vw;
+    }
+    .arch-metric-label {
+      font-family: var(--font-tag);
+      font-size: 0.68vw;
+      color: rgba(235, 240, 252, 0.54);
+      letter-spacing: 0.03em;
+    }
+    .arch-metric-val {
+      font-family: var(--font-display);
+      font-size: 0.96vw;
+      font-weight: 500;
+      color: rgb(var(--arch-rgb));
+      letter-spacing: 0.01em;
+      transition: color 260ms ease;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .arch-orbit-spin,
+      .arch-live-dot {
+        animation: none !important;
+      }
     }
     #financial .fin-idx-1 {
       position: absolute;
@@ -1238,24 +1403,42 @@
         font-size: 0.75rem;
       }
 
-      /* Header mobile */
+      /* Header tablet & split-screen (720px - 1023px keeps full top nav!) */
       .site-header {
-        top: 1rem;
-        height: 3.5rem;
-        width: calc(100% - 3rem);
+        top: 0.85rem;
+        height: 3.25rem;
+        width: min(46rem, calc(100% - 2rem));
         max-width: none;
-        padding: 0.5rem 0.75rem 0.5rem 1rem;
+        padding: 0.45rem 0.55rem 0.45rem 0.9rem;
       }
       .brand-mark {
-        height: 1.5rem;
-        gap: 0.5rem;
+        height: 1.35rem;
+        gap: 0.45rem;
       }
       .brand-mark-icon {
-        width: 1.5rem;
-        height: 1.5rem;
+        width: 1.35rem;
+        height: 1.35rem;
       }
       .brand-mark-text {
-        font-size: 1rem;
+        font-size: 0.95rem;
+      }
+      .header-nav {
+        gap: 1.35rem;
+        font-size: 0.875rem;
+      }
+      .header-cta {
+        font-size: 0.875rem;
+        padding-inline: 0.85rem;
+        gap: 0.4rem;
+      }
+    }
+
+    @media (max-width: 719.98px) {
+      .site-header {
+        top: 1rem;
+        height: 3.35rem;
+        width: calc(100% - 2.5rem);
+        padding: 0.5rem 0.75rem 0.5rem 1rem;
       }
       .header-nav,
       .header-cta {
@@ -1267,6 +1450,9 @@
       .mobile-menu {
         display: flex;
       }
+    }
+
+    @media (max-width: 1023.98px) {
 
       /* CTA mobile */
       .cta-send {
@@ -1405,7 +1591,7 @@
       }
       #financial .fin-title,
       #financial .fin-subtitle-badge,
-      #financial .fin-photo-wrap,
+      #financial .fin-arch-panel,
       #financial .fin-idx-1,
       #financial .fin-body-1,
       #financial .fin-idx-2,
@@ -1415,9 +1601,52 @@
         position: static;
         width: 100%;
       }
-      #financial .fin-photo-wrap {
-        height: 24rem;
+      #financial .fin-arch-panel {
+        height: auto;
         border-radius: 14px;
+        padding: 1.1rem 1rem 1.15rem;
+        gap: 0.85rem;
+      }
+      #financial .fin-arch-panel::before {
+        background-size: 22px 22px;
+      }
+      .arch-top-bar {
+        font-size: 0.6875rem;
+        padding-bottom: 0.65rem;
+      }
+      .arch-live-badge {
+        gap: 0.35rem;
+      }
+      .arch-svg-stage {
+        padding: 0.25rem 0;
+      }
+      .arch-svg-stage svg {
+        max-height: 220px;
+      }
+      .arch-console {
+        padding: 0.75rem 0.8rem;
+        gap: 0.6rem;
+      }
+      .arch-tabs {
+        gap: 0.3rem;
+      }
+      .arch-tab {
+        font-size: 0.6875rem;
+        padding: 0.38rem 0.15rem;
+        letter-spacing: 0;
+      }
+      .arch-tele-flow {
+        font-size: 0.8125rem;
+        padding-bottom: 0.45rem;
+      }
+      .arch-metrics-grid {
+        gap: 0.5rem;
+      }
+      .arch-metric-label {
+        font-size: 0.6875rem;
+      }
+      .arch-metric-val {
+        font-size: 0.9375rem;
       }
       .fin-meta-line {
         font-size: 0.8125rem;
@@ -1427,10 +1656,6 @@
       #financial .fin-body-2,
       #financial .fin-body-3 {
         font-size: 0.9375rem;
-      }
-      #financial .fin-photo-caption {
-        font-size: 0.75rem;
-        padding: 0.5rem 0.75rem;
       }
 
       /* White Card 2 (FAQ) mobile */
@@ -1746,11 +1971,98 @@
             <p class="fin-lead-text">兼具智慧工厂 ToB（臻鼎科技）、智驾自动泊车（小鹏汽车）与竞技动作游戏（网易《永劫无间》）三类高复杂度场景的从 0 到 1 商业化落地经验。</p>
           </div>
 
-          <div class="fin-photo-wrap" data-reveal="mask" data-mode="always" data-delay="100">
-            <img class="fin-photo" src="./assets/eames-portrait.jpg" alt="卜文旭 Eames 个人形象照">
-            <div class="fin-photo-caption">
-              <span>卜文旭 · EAMES</span>
-              <span>AI PM · 3+ YRS</span>
+          <div class="fin-arch-panel" id="fin-arch-panel" data-reveal="unit" data-mode="always" data-delay="120" aria-label="数据—评测—调优 AI 闭环架构">
+            <div class="arch-top-bar">
+              <span>[ CLOSED-LOOP ENGINE ]</span>
+              <span class="arch-live-badge"><span class="arch-live-dot" aria-hidden="true"></span>ROI DRIVEN</span>
+            </div>
+
+            <div class="arch-svg-stage" aria-hidden="true">
+              <svg viewBox="0 0 360 264" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="arch-orbit-grad" x1="60" y1="30" x2="300" y2="234" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#6cf3a3" stop-opacity="0.88"/>
+                    <stop offset="50%" stop-color="#6cf3a3" stop-opacity="0.08"/>
+                    <stop offset="100%" stop-color="#a882ff" stop-opacity="0.65"/>
+                  </linearGradient>
+                  <radialGradient id="arch-core-glow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#6cf3a3" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#6cf3a3" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- Subtle radar axes & reference rings -->
+                <line x1="180" y1="20" x2="180" y2="244" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+                <line x1="36" y1="132" x2="324" y2="132" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>
+                <circle cx="180" cy="132" r="102" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                <circle cx="180" cy="132" r="78" stroke="rgba(255,255,255,0.12)" stroke-width="1" stroke-dasharray="4 5"/>
+
+                <!-- Rotating closed-loop signal arc -->
+                <g class="arch-orbit-spin">
+                  <circle cx="180" cy="132" r="78" stroke="url(#arch-orbit-grad)" stroke-width="1.8" stroke-dasharray="110 380" stroke-linecap="round"/>
+                  <circle cx="180" cy="54" r="3.5" fill="#6cf3a3"/>
+                </g>
+
+                <!-- Clockwise directional chevrons -->
+                <path d="M235 74 L241 75 L239 81" stroke="rgba(108,243,163,0.62)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M238 186 L237 192 L231 190" stroke="rgba(108,243,163,0.62)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M125 190 L119 189 L121 183" stroke="rgba(108,243,163,0.62)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M122 78 L123 72 L129 74" stroke="rgba(108,243,163,0.62)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Center ROI Hub -->
+                <circle cx="180" cy="132" r="46" fill="url(#arch-core-glow)"/>
+                <circle cx="180" cy="132" r="35" fill="rgba(12,15,29,0.95)" stroke="rgba(108,243,163,0.45)" stroke-width="1.2"/>
+                <circle cx="180" cy="132" r="29" stroke="rgba(255,255,255,0.09)" stroke-width="0.8"/>
+                <text x="180" y="129" text-anchor="middle" fill="#fdfdfd" font-size="11.5" font-weight="500" letter-spacing="0.8">业务 ROI</text>
+                <text x="180" y="143" text-anchor="middle" fill="rgba(108,243,163,0.88)" font-size="7.8" letter-spacing="1.2">CLOSED LOOP</text>
+
+                <!-- Node 01: Top (Data Pipeline) -->
+                <g class="arch-node-group is-highlight" data-stage="0">
+                  <rect class="arch-node-pill" x="122" y="12" width="116" height="36" rx="9" fill="rgba(15,18,34,0.92)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                  <text x="180" y="27" text-anchor="middle" fill="#fdfdfd" font-size="10.5" font-weight="500">01 · 数据管线</text>
+                  <text id="arch-sub-0" x="180" y="40" text-anchor="middle" fill="rgba(235,240,252,0.62)" font-size="8.2">多模态文档与图纸解析</text>
+                </g>
+
+                <!-- Node 02: Right (Golden Eval) -->
+                <g class="arch-node-group is-highlight" data-stage="1">
+                  <rect class="arch-node-pill" x="246" y="114" width="108" height="36" rx="9" fill="rgba(15,18,34,0.92)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                  <text x="300" y="129" text-anchor="middle" fill="#fdfdfd" font-size="10.5" font-weight="500">02 · 黄金评测</text>
+                  <text id="arch-sub-1" x="300" y="142" text-anchor="middle" fill="rgba(235,240,252,0.62)" font-size="8.2">盲测准入 / Badcase</text>
+                </g>
+
+                <!-- Node 03: Bottom (Model Evolution) -->
+                <g class="arch-node-group is-highlight" data-stage="2">
+                  <rect class="arch-node-pill" x="122" y="216" width="116" height="36" rx="9" fill="rgba(15,18,34,0.92)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                  <text x="180" y="231" text-anchor="middle" fill="#fdfdfd" font-size="10.5" font-weight="500">03 · 模型演进</text>
+                  <text id="arch-sub-2" x="180" y="244" text-anchor="middle" fill="rgba(235,240,252,0.62)" font-size="8.2">Qwen3 + 混合 RAG</text>
+                </g>
+
+                <!-- Node 04: Left (Human-in-the-loop Fallback) -->
+                <g class="arch-node-group is-highlight" data-stage="3">
+                  <rect class="arch-node-pill" x="6" y="114" width="108" height="36" rx="9" fill="rgba(15,18,34,0.92)" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+                  <text x="60" y="129" text-anchor="middle" fill="#fdfdfd" font-size="10.5" font-weight="500">04 · 人机兜底</text>
+                  <text id="arch-sub-3" x="60" y="142" text-anchor="middle" fill="rgba(235,240,252,0.62)" font-size="8.2">双栏溯源 / 零阻断</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="arch-console">
+              <div class="arch-tabs" role="tablist" aria-label="三大落地场景切换">
+                <button type="button" class="arch-tab is-active" role="tab" aria-selected="true" data-arch-domain="0">智慧工厂 · LLM</button>
+                <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch-domain="1">智能驾驶 · CV</button>
+                <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch-domain="2">游戏决策 · RL</button>
+              </div>
+              <div class="arch-tele-flow" id="arch-tele-flow">臻鼎科技 · 内网 Qwen3 升级 + 混合 RAG 维修知识闭环</div>
+              <div class="arch-metrics-grid">
+                <div class="arch-metric-box">
+                  <span class="arch-metric-label" id="arch-m1-label">多模态结构化提取率</span>
+                  <span class="arch-metric-val" id="arch-m1-val">92.3%</span>
+                </div>
+                <div class="arch-metric-box">
+                  <span class="arch-metric-label" id="arch-m2-label">现场平均排障耗时</span>
+                  <span class="arch-metric-val" id="arch-m2-val">-64%</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -2515,6 +2827,72 @@
       contactFeedback.textContent = `感谢留言，${name}！已记录联络意向，您亦可直接致信 b2913336346@gmail.com。`;
       contactForm.reset();
     });
+
+    // Interactive AI Closed-Loop Architecture Panel (#financial)
+    const ARCH_DOMAINS = [
+      {
+        rgb: '108, 243, 163',
+        flow: '臻鼎科技 · 内网 Qwen3 升级 + 混合 RAG 维修知识闭环',
+        subs: ['多模态文档与图纸解析', '盲测准入 / Badcase', 'Qwen3 + 混合 RAG', '双栏溯源 / 零阻断'],
+        m1Label: '多模态结构化提取率',
+        m1Val: '92.3%',
+        m2Label: '现场平均排障耗时',
+        m2Val: '-64%'
+      },
+      {
+        rgb: '86, 204, 242',
+        flow: '小鹏汽车 · 15w+ 量产自动泊车 CV 离线预标注管线',
+        subs: ['弱光遮挡定向重采样', 'IoU 准入 / 抽检台账', 'SAM 视觉离线预标', '异常框人工精修兜底'],
+        m1Label: '离线预标注直接可用率',
+        m1Val: '84.2%',
+        m2Label: '交付数据集抽检合格率',
+        m2Val: '97.4%'
+      },
+      {
+        rgb: '196, 138, 255',
+        flow: '网易《永劫无间》 · 强化学习 + 行为树拟人博弈 AI',
+        subs: ['高玩对局轨迹清洗', '混合图灵盲测准入', 'RL 奖励塑形 + 行为树', '动态段位难度自适应'],
+        m1Label: '玩家盲测 AI 检出率',
+        m1Val: '62% → 28%',
+        m2Label: '新手保护期次周留存',
+        m2Val: '+8.5%'
+      }
+    ];
+
+    const archPanelEl = document.getElementById('fin-arch-panel');
+    if (archPanelEl) {
+      const archTabs = Array.from(archPanelEl.querySelectorAll('.arch-tab'));
+      const archFlowEl = document.getElementById('arch-tele-flow');
+      const archM1Label = document.getElementById('arch-m1-label');
+      const archM1Val = document.getElementById('arch-m1-val');
+      const archM2Label = document.getElementById('arch-m2-label');
+      const archM2Val = document.getElementById('arch-m2-val');
+      const archSubs = [0, 1, 2, 3].map(i => document.getElementById(`arch-sub-${i}`));
+
+      function selectArchDomain(idx) {
+        const d = ARCH_DOMAINS[idx];
+        if (!d) return;
+        archPanelEl.style.setProperty('--arch-rgb', d.rgb);
+        archTabs.forEach((btn, i) => {
+          const active = i === idx;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        archFlowEl.textContent = d.flow;
+        archM1Label.textContent = d.m1Label;
+        archM1Val.textContent = d.m1Val;
+        archM2Label.textContent = d.m2Label;
+        archM2Val.textContent = d.m2Val;
+        d.subs.forEach((txt, i) => {
+          if (archSubs[i]) archSubs[i].textContent = txt;
+        });
+      }
+
+      archTabs.forEach((btn) => {
+        const idx = Number(btn.dataset.archDomain);
+        btn.addEventListener('click', () => selectArchDomain(idx));
+      });
+    }
 
     /* =========================================================================
        AI TOOL STACK — 3D CYLINDRICAL CAROUSEL

@@ -108,6 +108,11 @@
       display: inline-flex;
       white-space: nowrap;
     }
+    .split-line-break {
+      flex-basis: 100%;
+      width: 100%;
+      height: 0;
+    }
     .split-letter {
       display: inline-block;
       will-change: opacity, filter;
@@ -1343,7 +1348,7 @@
   <main id="top">
     <!-- 1. Hero Fixed Overlay -->
     <section id="hero-overlay" class="fixed-overlay" aria-label="个人简介">
-      <h1 class="display-title hero-title" data-reveal="letter" data-mode="once" data-delay="200">卜文旭 · AI 产品经理</h1>
+      <h1 class="display-title hero-title" data-reveal="letter" data-mode="once" data-delay="200">卜文旭<br>AI 产品经理</h1>
       <div class="hero-bottom">
         <p class="tag-copy hero-tagline" data-reveal="word" data-mode="once" data-delay="500">计算机科班 · 3年+ 全职 AI 产品经验 — 覆盖 LLM、CV 与游戏决策 AI。</p>
         <p class="body-copy hero-support" data-reveal="word" data-mode="once" data-delay="560">围绕业务 ROI 构建“数据—评测—调优”闭环，在智慧工厂、自动泊车与《永劫无间》落地高可靠 AI 产品。</p>
@@ -1828,42 +1833,52 @@
     }
 
     function splitLetters(el) {
-      const text = el.textContent.trim();
-      el.setAttribute('aria-label', text);
+      const rawHtml = el.innerHTML.replace(/<br\s*\/?>/gi, '\n');
+      const tmp = document.createElement('div');
+      tmp.innerHTML = rawHtml;
+      const rawText = (tmp.textContent || '').trim();
+      el.setAttribute('aria-label', rawText.replace(/\n+/g, ' · '));
       el.textContent = '';
+
       const wrap = document.createElement('span');
-      const hasSpaces = /\s/.test(text);
+      const hasSpaces = /[ \t]/.test(rawText);
       wrap.className = 'split-letters-wrap' + (hasSpaces ? '' : ' no-word-gap');
       wrap.setAttribute('aria-hidden', 'true');
 
-      const words = text.split(/(\s+)/);
+      const lines = rawText.split('\n');
       const spans = [];
-      for (const part of words) {
-        if (!part) continue;
-        if (/^\s+$/.test(part)) continue;
-        // If part contains CJK without spaces, allow natural line breaking between characters
-        const cjkOnly = /[\u4e00-\u9fff]/.test(part) && part.length > 4;
-        if (cjkOnly) {
-          for (const ch of Array.from(part)) {
-            const s = document.createElement('span');
-            s.className = 'split-letter';
-            s.textContent = ch;
-            wrap.appendChild(s);
-            spans.push(s);
-          }
-        } else {
-          const wordGroup = document.createElement('span');
-          wordGroup.className = 'split-word-group';
-          for (const ch of Array.from(part)) {
-            const s = document.createElement('span');
-            s.className = 'split-letter';
-            s.textContent = ch;
-            wordGroup.appendChild(s);
-            spans.push(s);
-          }
-          wrap.appendChild(wordGroup);
+      lines.forEach((line, lineIdx) => {
+        if (lineIdx > 0) {
+          const brk = document.createElement('span');
+          brk.className = 'split-line-break';
+          wrap.appendChild(brk);
         }
-      }
+        const words = line.trim().split(/(\s+)/);
+        for (const part of words) {
+          if (!part || /^\s+$/.test(part)) continue;
+          const cjkOnly = /[\u4e00-\u9fff]/.test(part) && part.length > 4;
+          if (cjkOnly) {
+            for (const ch of Array.from(part)) {
+              const s = document.createElement('span');
+              s.className = 'split-letter';
+              s.textContent = ch;
+              wrap.appendChild(s);
+              spans.push(s);
+            }
+          } else {
+            const wordGroup = document.createElement('span');
+            wordGroup.className = 'split-word-group';
+            for (const ch of Array.from(part)) {
+              const s = document.createElement('span');
+              s.className = 'split-letter';
+              s.textContent = ch;
+              wordGroup.appendChild(s);
+              spans.push(s);
+            }
+            wrap.appendChild(wordGroup);
+          }
+        }
+      });
       el.appendChild(wrap);
       return spans;
     }

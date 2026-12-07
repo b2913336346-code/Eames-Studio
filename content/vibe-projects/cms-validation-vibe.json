@@ -1,0 +1,25 @@
+{
+  "title": "CMS 作品联通验证（测试后移除）",
+  "slug": "cms-validation-vibe",
+  "description": "隔离分支的测试作品，用于验证 CMS 开发过程与时间。",
+  "category": "测试验证",
+  "featured": true,
+  "sortOrder": 0,
+  "draft": true,
+  "status": "planned",
+  "demoUrl": "https://example.com",
+  "sourceUrl": "https://github.com/b2913336346-code/Eames-Studio",
+  "startDate": "2020-01-01",
+  "isOngoing": true,
+  "createdDate": "2020-01-02",
+  "publishDate": "2021-03-04",
+  "updatedDate": "2026-12-07",
+  "developmentProcess": {
+    "idea": "## 创意验证\n\n仅用于 CMS 联通测试。",
+    "productDesign": "这是本地测试作品的产品设计记录。",
+    "aiCollaboration": "仅用于验证 AI 协作内容的保存。",
+    "implementation": "仅用于验证技术实现内容的保存。",
+    "result": "这是一条临时测试记录。"
+  },
+  "body": "CMS 正文验证，不是正式作品。"
+}

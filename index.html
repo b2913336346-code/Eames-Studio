@@ -597,7 +597,7 @@
       z-index: 10;
     }
 
-    /* Section 1: White Card — "A living interface" / Core Advantage & Profile */
+    /* Section 1 & 2: Scheme A Obsidian Translucent Frosted Glass Cards */
     #financial {
       margin: 0 auto 1.667vw;
       height: 44.167vw;
@@ -608,24 +608,43 @@
       height: 100%;
       width: 100%;
       transform-origin: bottom center;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: #ffffff;
-      color: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      background: linear-gradient(165deg, rgba(16, 18, 32, 0.76) 0%, rgba(9, 10, 20, 0.84) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10),
+        0 0 42px rgba(82, 255, 165, 0.05);
+      color: #fdfdfd;
       position: relative;
+      overflow: hidden;
       will-change: opacity, transform, filter;
+    }
+    .white-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 8%;
+      right: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(108, 243, 163, 0.62), rgba(107, 253, 255, 0.48), transparent);
+      pointer-events: none;
+      z-index: 2;
     }
     #financial .fin-title {
       position: absolute;
-      top: 2.222vw;
-      left: 2.222vw;
+      top: 2.5vw;
+      left: 2.6vw;
       width: 46vw;
-      color: #000000;
+      color: #fdfdfd;
     }
     #financial .fin-subtitle-badge {
       position: absolute;
-      top: 15.2vw;
-      left: 2.222vw;
-      width: 43vw;
+      top: 14.8vw;
+      left: 2.6vw;
+      width: 44vw;
       display: flex;
       flex-direction: column;
       gap: 0.833vw;
@@ -635,13 +654,20 @@
       font-size: 0.972vw;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: rgba(0, 0, 0, 0.52);
+      color: rgba(108, 243, 163, 0.85);
     }
     .fin-lead-text {
       font-family: var(--font-display);
       font-size: 1.18vw;
-      line-height: 1.45;
-      color: rgba(0, 0, 0, 0.82);
+      line-height: 1.48;
+      color: rgba(240, 244, 255, 0.84);
+    }
+    #financial .fin-divider {
+      position: absolute;
+      top: 28.6vw;
+      left: 2.6vw;
+      width: 63.4vw;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
     #financial .fin-photo-wrap {
       position: absolute;
@@ -649,9 +675,12 @@
       right: 2.222vw;
       height: 39.722vw;
       width: 27.361vw;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
       overflow: hidden;
       will-change: clip-path;
-      background: #0b0d13;
+      background: #090714;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     }
     #financial .fin-photo {
       width: 100%;
@@ -662,11 +691,15 @@
     }
     #financial .fin-photo-caption {
       position: absolute;
-      left: 1.111vw;
-      right: 1.111vw;
-      bottom: 1.111vw;
-      padding: 0.833vw 1.04vw;
-      background: rgba(0, 0, 0, 0.72);
+      left: 1.04vw;
+      right: 1.04vw;
+      bottom: 1.04vw;
+      padding: 0.76vw 1.04vw;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(8, 9, 18, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       color: #fdfdfd;
       display: flex;
       justify-content: space-between;
@@ -676,60 +709,63 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
     }
+    #financial .fin-photo-caption span:last-child {
+      color: var(--signal);
+    }
     #financial .fin-idx-1 {
       position: absolute;
-      top: 31.2vw;
-      left: 2.222vw;
-      color: rgba(0, 0, 0, 0.55);
+      top: 30.8vw;
+      left: 2.6vw;
+      color: var(--signal);
     }
     #financial .fin-body-1 {
       position: absolute;
-      top: 33.6vw;
-      left: 2.222vw;
-      width: 20.0vw;
-      color: #111111;
+      top: 33.3vw;
+      left: 2.6vw;
+      width: 19.8vw;
+      color: rgba(235, 240, 252, 0.80);
       font-size: 0.972vw;
-      line-height: 1.45;
+      line-height: 1.5;
     }
     #financial .fin-idx-2 {
       position: absolute;
-      top: 31.2vw;
-      left: 24.4vw;
-      color: rgba(0, 0, 0, 0.55);
+      top: 30.8vw;
+      left: 24.5vw;
+      color: var(--signal);
     }
     #financial .fin-body-2 {
       position: absolute;
-      top: 33.6vw;
-      left: 24.4vw;
-      width: 20.0vw;
-      color: #111111;
+      top: 33.3vw;
+      left: 24.5vw;
+      width: 19.8vw;
+      color: rgba(235, 240, 252, 0.80);
       font-size: 0.972vw;
-      line-height: 1.45;
+      line-height: 1.5;
     }
     #financial .fin-idx-3 {
       position: absolute;
-      top: 31.2vw;
-      left: 46.6vw;
-      color: rgba(0, 0, 0, 0.55);
+      top: 30.8vw;
+      left: 46.4vw;
+      color: var(--signal);
     }
     #financial .fin-body-3 {
       position: absolute;
-      top: 33.6vw;
-      left: 46.6vw;
-      width: 19.8vw;
-      color: #111111;
+      top: 33.3vw;
+      left: 46.4vw;
+      width: 19.6vw;
+      color: rgba(235, 240, 252, 0.80);
       font-size: 0.972vw;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    /* Section 2: Second White Card — Experience & FAQ Accordion */
+    /* Section 2: Second Obsidian Glass Card — Experience & FAQ Accordion */
     #faq {
       margin: 0 auto;
       width: 96.667vw;
       perspective: 1400px;
     }
     #faq .faq-card {
-      padding: 2.222vw 0 3.056vw;
+      padding: 2.6vw 0 3.3vw;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -739,6 +775,8 @@
       width: 1.806vw;
       height: 1.806vw;
       display: block;
+      filter: invert(1);
+      opacity: 0.9;
     }
     @keyframes spinClockwise {
       from { transform: rotate(0deg); }
@@ -750,52 +788,53 @@
     #faq .faq-title {
       margin-top: 1.111vw;
       text-align: center;
-      color: #000000;
+      color: #fdfdfd;
     }
     #faq .faq-title .split-letters-wrap,
     #faq .faq-title .split-words-wrap {
       justify-content: center;
     }
     .accordion-list {
-      margin-top: 4.167vw;
-      width: 54vw;
-      border-top: 1px solid rgba(0, 0, 0, 0.15);
+      margin-top: 3.6vw;
+      width: 56vw;
+      border-top: 1px solid rgba(255, 255, 255, 0.13);
     }
     .accordion-item {
-      border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.13);
     }
     .accordion-trigger {
       width: 100%;
-      padding: 1.667vw 0.75vw;
+      padding: 1.667vw 0.85vw;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1.5vw;
       text-align: left;
       transition: background-color 200ms ease;
+      border-radius: 8px;
     }
     .accordion-trigger:hover {
-      background-color: rgba(0, 0, 0, 0.035);
+      background-color: rgba(255, 255, 255, 0.04);
     }
     .accordion-q-wrap {
       display: flex;
       flex-direction: column;
-      gap: 0.28vw;
+      gap: 0.32vw;
     }
     .accordion-meta {
       font-family: var(--font-tag);
       font-size: 0.86vw;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: rgba(0, 0, 0, 0.48);
+      color: rgba(108, 243, 163, 0.78);
     }
     .accordion-q {
       font-family: var(--font-tag);
       font-weight: 400;
       font-size: 1.111vw;
-      line-height: 1.3;
+      line-height: 1.32;
       text-transform: uppercase;
-      color: #000000;
+      color: #fdfdfd;
     }
     .accordion-icon {
       position: relative;
@@ -804,13 +843,17 @@
       min-width: 16px;
       min-height: 16px;
       flex-shrink: 0;
-      transition: transform 360ms cubic-bezier(0.23, 1, 0.32, 1);
+      transition: transform 360ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms ease;
+      opacity: 0.82;
+    }
+    .accordion-trigger:hover .accordion-icon {
+      opacity: 1;
     }
     .accordion-icon::before,
     .accordion-icon::after {
       content: '';
       position: absolute;
-      background: #000000;
+      background: #fdfdfd;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
@@ -826,21 +869,25 @@
     .accordion-item.is-open .accordion-icon {
       transform: rotate(45deg);
     }
+    .accordion-item.is-open .accordion-icon::before,
+    .accordion-item.is-open .accordion-icon::after {
+      background: var(--signal);
+    }
     .accordion-panel {
       height: 0;
       overflow: hidden;
       transition: height 420ms cubic-bezier(0.23, 1, 0.32, 1);
     }
     .accordion-panel-inner {
-      padding: 0 0.75vw 1.8vw;
-      width: 46vw;
+      padding: 0 0.85vw 1.8vw;
+      width: 48vw;
       font-family: var(--font-display);
       font-size: 0.972vw;
-      line-height: 1.55;
-      color: rgba(0, 0, 0, 0.82);
+      line-height: 1.6;
+      color: rgba(235, 240, 252, 0.80);
       display: flex;
       flex-direction: column;
-      gap: 0.65vw;
+      gap: 0.75vw;
     }
     .acc-highlights {
       display: flex;
@@ -851,9 +898,11 @@
     .acc-pill {
       font-family: var(--font-tag);
       font-size: 0.833vw;
-      padding: 0.22vw 0.62vw;
-      background: rgba(0, 0, 0, 0.055);
-      color: #000000;
+      padding: 0.26vw 0.7vw;
+      border-radius: 6px;
+      background: rgba(108, 243, 163, 0.08);
+      border: 1px solid rgba(108, 243, 163, 0.24);
+      color: #dcffec;
       letter-spacing: 0.02em;
     }
 
@@ -1335,17 +1384,24 @@
         justify-content: center;
       }
 
-      /* White Card 1 mobile */
+      /* Obsidian Glass Card 1 mobile */
       #financial {
         height: auto;
         width: calc(100% - 3rem);
         margin-bottom: 1.5rem;
       }
+      .white-card {
+        border-radius: 20px;
+      }
       #financial .white-card {
-        padding: 1.5rem;
+        padding: 1.6rem 1.5rem;
         display: flex;
         flex-direction: column;
         gap: 1.25rem;
+      }
+      #financial .fin-divider {
+        position: static;
+        width: 100%;
       }
       #financial .fin-title,
       #financial .fin-subtitle-badge,
@@ -1361,6 +1417,7 @@
       }
       #financial .fin-photo-wrap {
         height: 24rem;
+        border-radius: 14px;
       }
       .fin-meta-line {
         font-size: 0.8125rem;
@@ -1696,6 +1753,8 @@
               <span>AI PM · 3+ YRS</span>
             </div>
           </div>
+
+          <div class="fin-divider" aria-hidden="true"></div>
 
           <span class="tag-copy fin-idx-1" data-reveal="unit" data-mode="always" data-delay="120">[ 01 · 复合技术背景 ]</span>
           <p class="body-copy fin-body-1" data-reveal="word" data-mode="always" data-delay="160">计算机科班出身，深耕 LLM、CV 与游戏决策 AI（RL/行为树），熟悉私有化部署、RAG 混合检索、多模态文档解析与离线预标注管线。</p>
@@ -2094,8 +2153,16 @@
           const chars = Array.from(chunk);
           let i = 0;
           while (i < chars.length) {
-            let slice = chars.slice(i, i + 2).join('');
-            i += 2;
+            let slice = '';
+            if (/[A-Za-z0-9]/.test(chars[i])) {
+              while (i < chars.length && /[A-Za-z0-9.+/-]/.test(chars[i])) {
+                slice += chars[i];
+                i += 1;
+              }
+            } else {
+              slice = chars.slice(i, i + 2).join('');
+              i += 2;
+            }
             while (i < chars.length && punctRe.test(chars[i])) {
               slice += chars[i];
               i += 1;

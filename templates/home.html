@@ -1138,7 +1138,7 @@
       flex-direction: column;
       justify-content: space-between;
       backface-visibility: hidden;
-      transition: opacity 340ms ease, border-color 340ms ease, box-shadow 340ms ease;
+      transition: transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1), opacity 450ms ease, border-color 450ms ease, box-shadow 450ms ease;
     }
     .ts-card-top {
       display: flex;
@@ -1814,6 +1814,9 @@
       .footer-cols {
         grid-template-columns: 1fr;
       }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ts-card { transition: none; }
     }
   </style>
 </head>
@@ -2966,7 +2969,6 @@
 
     let tsTargetStep = 0;
     let tsCurrentAngle = 0;
-    let tsRingVel = 0;
     let tsDragging = false;
     let tsDragStartX = 0;
     let tsDragDeltaDeg = 0;
@@ -2988,7 +2990,7 @@
         const baseTf = `translateX(-50%) rotateY(${i * (360 / len)}deg) translateZ(var(--ring-radius))`;
 
         if (isCenter) {
-          card.style.transform = `${baseTf} scale(1.04)`;
+          card.style.transform = `${baseTf} scale(1.02)`;
           card.style.opacity = '1';
           card.style.zIndex = '70';
           card.style.pointerEvents = 'auto';
@@ -2997,7 +2999,7 @@
           card.style.boxShadow = `0 16px 48px rgba(0,0,0,0.55), 0 0 32px rgba(${item.rgb}, 0.15), inset 0 1px 0 rgba(255,255,255,0.06)`;
           badge.style.border = `1px solid rgba(${item.rgb}, 0.4)`;
         } else if (isSide) {
-          card.style.transform = `${baseTf} scale(0.88)`;
+          card.style.transform = `${baseTf} scale(0.92)`;
           card.style.opacity = '0.67';
           card.style.zIndex = '60';
           card.style.pointerEvents = 'auto';
@@ -3006,7 +3008,7 @@
           card.style.boxShadow = '0 10px 32px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.03)';
           badge.style.border = '1px solid rgba(255,255,255,0.12)';
         } else {
-          card.style.transform = `${baseTf} scale(0.82)`;
+          card.style.transform = `${baseTf} scale(0.90)`;
           card.style.opacity = '0';
           card.style.zIndex = '10';
           card.style.pointerEvents = 'none';
@@ -4434,14 +4436,14 @@
       atmoUniforms.uFadeNear.value = lerp(ATMO_ORB.atmoFadeNear, ATMO_GALAXY.atmoFadeNear, presence);
       atmoUniforms.uFadeFar.value = lerp(ATMO_ORB.atmoFadeFar, ATMO_GALAXY.atmoFadeFar, presence);
 
-      // 7. AI Tool Stack 3D Ring Spring Update
+      // 7. AI Tool Stack — frame-rate independent easing without overshoot
       const tsTargetAngle = -tsTargetStep * (360 / TOOL_STACK_ITEMS.length) + (tsDragging ? tsDragDeltaDeg : 0);
       if (REDUCED_MOTION) {
         tsCurrentAngle = tsTargetAngle;
       } else {
         const tsDiff = tsTargetAngle - tsCurrentAngle;
-        tsRingVel = tsRingVel * 0.76 + tsDiff * 0.085;
-        tsCurrentAngle += tsRingVel;
+        const tsEase = 1 - Math.exp(-(tsDragging ? 14 : 6) * dt);
+        tsCurrentAngle = Math.abs(tsDiff) < 0.002 ? tsTargetAngle : tsCurrentAngle + tsDiff * tsEase;
       }
       tsRingEl.style.transform = `rotateY(${tsCurrentAngle.toFixed(3)}deg)`;
 

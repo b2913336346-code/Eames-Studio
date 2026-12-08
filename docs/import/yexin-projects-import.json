@@ -1,0 +1,22 @@
+{
+  "source": "https://yexinai.com/projects/",
+  "importDate": "2026-12-08",
+  "changes": [
+    {
+      "slug": "pally-hr",
+      "action": "新增 AI 人事工作台",
+      "source": "https://yexinai.com/projects/pally/",
+      "status": "使用虚构数据的静态交互原型，未接后端或真实模型"
+    },
+    {
+      "slug": "video-workflow",
+      "action": "原位置和 URL 替换为拾帧 · AI 剪辑工作台",
+      "source": "https://yexinai.com/projects/baida-clip/",
+      "namePolicy": "原站品牌替换为拾帧；保留上游开源署名与协议说明",
+      "status": "基于开源模板的工作流展示，未验证真实剪辑和发布"
+    }
+  ],
+  "dates": "保留原有空发布时间；不将来源版本日期或示例界面日期冒充作品发布日期",
+  "cms": "content/vibe-projects；沿用现有 Pages CMS 配置",
+  "untouched": "其他作品、前一批文章、原有设计和生产分支均不改变"
+}

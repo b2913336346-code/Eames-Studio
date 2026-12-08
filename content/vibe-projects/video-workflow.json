@@ -1,42 +1,54 @@
 {
-  "title": "AI 视频剪辑工作流",
+  "title": "拾帧 · AI 剪辑工作台",
   "slug": "video-workflow",
-  "description": "基于开源 SOP 模板探索长视频到短视频的人机协作流程，串联选片、剪辑、看片、发布审核与数据复盘。",
-  "category": "开发实验",
+  "description": "以长录像到短视频交付为主线，串联转写、候选片段、剪辑、文案、封面与定时发布，并在选片、看片、选封面和发布授权处保留人工判断。",
+  "category": "AI 工作流",
   "status": "in_progress",
-  "cover": "/assets/uploads/vibe/video-workflow.svg",
+  "cover": "/assets/uploads/vibe/shizhen-workbench.svg",
   "gallery": [],
   "features": [
-    "AI 推荐片段",
-    "人工挑选",
-    "AI 剪辑配字幕",
-    "人工看片"
+    "长录像转写与候选片段整理",
+    "竖屏剪辑、字幕与标题栏",
+    "选片、看片、封面与发布四个确认关卡",
+    "按平台组织标题、简介和封面",
+    "定时发布前核对与人工授权",
+    "任务暂停、重试与卡住提醒",
+    "记录采纳、否定意见与发布后复盘"
   ],
-  "aiTools": [],
+  "aiTools": [
+    "Claude Code",
+    "Codex",
+    "Cursor CLI",
+    "Pi"
+  ],
   "techStack": [
     "Python",
     "SQLite",
-    "FFmpeg"
+    "FFmpeg",
+    "ChatCut"
   ],
   "demoUrl": "",
   "sourceUrl": "",
   "startDate": "",
   "endDate": "",
-  "isOngoing": false,
+  "isOngoing": true,
   "createdDate": "",
   "publishDate": "",
-  "updatedDate": "2026-12-07",
+  "updatedDate": "2026-12-08",
   "featured": true,
   "sortOrder": 3.5,
   "developmentProcess": {
-    "idea": "将长录像整理为可交付片段，并让内容处理、人工审核与后续复盘有明确的衔接方式。",
-    "productDesign": "围绕素材归档、候选片段、剪辑、看片、文案与封面、发布审核及复盘组织流程，关键判断由使用者确认。",
-    "aiCollaboration": "在现有 SOP 结构中安排转写、选片建议与内容整理任务，通过人工挑选和看片反馈调整后续步骤。",
-    "implementation": "本地资料包含开源工作流模板、Python 工具、SQLite 状态记录与工作台说明。剪辑与转写等外部工具按实际环境配置，资料中的模板能力不等于当前设备已完成全链路运行。",
-    "result": "整理为基于模板的工作流实践，保留人工审核与发布授权环节。当前网站展示流程结构，不执行视频发布或修改平台账号。"
+    "idea": "面对课程、直播和访谈等长录像，把从选片到发布后的重复整理工作连接起来，创作者集中判断哪些内容值得剪、成片是否合格以及何时发布。",
+    "productDesign": "按流程、标准、工具三层组织：流程说明每一步的输入输出和确认关卡，标准描述选题、剪辑、文案与封面如何验收，工具层承接转写、剪辑和浏览器操作。任务中保留暂停、重试和待处理入口。",
+    "aiCollaboration": "以 AI Agent 驱动转写整理、候选片段建议、剪辑任务、分平台文案和封面准备。默认在挑片段、看成片、选封面、确认定时发布四处等待人工判断；来源演示中的 AI 代审属于可选模式，不能代替实际账号授权与结果核验。",
+    "implementation": "基于开源工作流模板整理的本地运行方案，结合 Python、SQLite、FFmpeg 与 ChatCut，并由受支持的 AI Agent 驱动。来源资料以 Apple 芯片 Mac 环境为前提，部分发布平台仍处于实验阶段；个站仅展示方案和流程，未在当前环境验证真实剪辑、账号操作或端到端自动发布。",
+    "result": "用“拾帧”重新组织作品展示，覆盖素材、候选片段、成片、文案封面、发布授权和数据复盘。原站的交互动画与播放数据为模拟案例，不能据此宣称已为真实账号完成剪辑或发布。"
   },
-  "body": "## 实践基础\n\n本项基于开源 SOP 模板进行本地使用与流程探索。参考项目：[video-clip-sop](https://github.com/CrazyGoudanli/video-clip-sop)。",
-  "tags": [],
+  "body": "## 从录像到交付\n\n素材整理与转写之后，先形成带起止时间和推荐理由的候选片段；使用者选定内容后再进入剪辑与看片。文案按平台分别准备，封面保留候选与选择记录，定时发布前再次核对平台和时间。\n\n## 人工确认与异常处理\n\n挑片段、看成片、选封面和发布授权是默认的四个判断关卡。保留通过、否定和修改意见；任务卡住时可进入待处理并重试，暂停后的状态也需要被记录。\n\n## 运行与授权边界\n\n- 来源方案以 Apple 芯片 Mac 和已配置的剪辑工具、AI Agent 为前提。\n- 登录、扫码、验证码由账号本人完成。\n- 涉及付费或积分消耗时需先确认。\n- 发布以定时任务为目标，设置后仍需核对平台是否实际排上。\n- 来源页中的运行过程、统计和数据回流为示例展示，个站不执行视频处理或平台发布。\n\n## 开源参考\n\n本作品基于开源视频工作流进行本地使用与展示整理，保留原作者署名与 MIT 协议说明，不将上游模板表述为独立原创的软件。上游作者：呆胶布（CrazyGoudanli）。参考：[video-clip-sop](https://github.com/CrazyGoudanli/video-clip-sop)。",
+  "tags": [
+    "人机协作",
+    "内容生产"
+  ],
   "draft": false,
   "legacyImport": {
     "filename": "video-workflow.json",
@@ -49,5 +61,14 @@
     "detailTitle": "看片不通过怎么办？",
     "detailNote": "看片人标出时间点并写下修改意见。片段回到待剪列表，下一版按这条意见重新剪辑。",
     "sourceSHA256": "9b0e613dbfce95d999d9ff29d0a0e9d9618cdd389e5e1476e4848872172cb5f0"
+  },
+  "sourceImport": {
+    "url": "https://yexinai.com/projects/baida-clip/",
+    "importedDate": "2026-12-08",
+    "displayName": "拾帧 · AI 剪辑工作台",
+    "replaces": "video-workflow",
+    "upstreamAuthor": "呆胶布（CrazyGoudanli）",
+    "license": "MIT",
+    "sourceRepository": "https://github.com/736028996-prog/baida-clip"
   }
 }

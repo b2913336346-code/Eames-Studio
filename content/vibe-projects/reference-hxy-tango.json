@@ -1,0 +1,40 @@
+{
+  "title": "参考｜Tango · 跨境电商 AI 工作台",
+  "slug": "reference-hxy-tango",
+  "description": "外部作品 · 作者黄锡源 / HXY。将竞品研究、商品文案和视觉交付放进协作式会话，是观察多角色交接和产物管理的一个参考。",
+  "category": "外部项目参考",
+  "status": "planned",
+  "cover": "/assets/uploads/hxy-reference/tango.svg",
+  "gallery": [],
+  "features": [
+    "专家分工",
+    "任务交接",
+    "产物复用"
+  ],
+  "aiTools": [],
+  "techStack": [],
+  "demoUrl": "",
+  "sourceUrl": "",
+  "startDate": "",
+  "endDate": "",
+  "isOngoing": false,
+  "createdDate": "",
+  "publishDate": "",
+  "updatedDate": "",
+  "featured": false,
+  "sortOrder": 20,
+  "developmentProcess": {},
+  "body": "## 第三方项目参考\n\n原作者：**黄锡源 / HXY（EVAN）**。本条为 EAMES 整理的外部项目参考，不代表本人开发、部署或交付。\n\n将竞品研究、商品文案和视觉交付放进协作式会话，是观察多角色交接和产物管理的一个参考。\n\n## 可参考的设计问题\n\n- 专家分工\n- 任务交接\n- 产物复用\n\n## 资源与验证范围\n\n未找到公开源码或项目级复用许可；仅整理原创简述与出处。 本次没有安装模型、配置 API 密钥、连接社媒账号或执行真实业务操作。\n\n[查看原作者项目](https://www.huangxiyuan.net/projects/tango)",
+  "tags": [
+    "外部参考",
+    "工作台设计"
+  ],
+  "draft": true,
+  "sourceImport": {
+    "url": "https://www.huangxiyuan.net/projects/tango",
+    "author": "黄锡源 / HXY",
+    "reviewedDate": "2026-12-09",
+    "resourceBoundary": "未找到公开源码或项目级复用许可；仅整理原创简述与出处。",
+    "reviewOnly": true
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "参考｜PostPilot · AI 内容策划与排期",
+  "slug": "reference-hxy-postpilot",
+  "description": "外部作品 · 作者黄锡源 / HXY。将内容策划、排版预览、视觉制作及发布日历连接起来，适合研究创作任务怎样从建议转为可交付材料。",
+  "category": "外部项目参考",
+  "status": "planned",
+  "cover": "/assets/uploads/hxy-reference/postpilot/layout-workshop.webp",
+  "gallery": [
+    "/assets/uploads/hxy-reference/postpilot/planner.webp",
+    "/assets/uploads/hxy-reference/postpilot/canvas.webp",
+    "/assets/uploads/hxy-reference/postpilot/publish-queue.webp",
+    "/assets/uploads/hxy-reference/postpilot/models-hub.webp"
+  ],
+  "features": [
+    "内容策划",
+    "排版预览",
+    "发布排期"
+  ],
+  "aiTools": [],
+  "techStack": [],
+  "demoUrl": "",
+  "sourceUrl": "",
+  "startDate": "",
+  "endDate": "",
+  "isOngoing": false,
+  "createdDate": "",
+  "publishDate": "",
+  "updatedDate": "",
+  "featured": false,
+  "sortOrder": 21,
+  "developmentProcess": {},
+  "body": "## 第三方项目参考\n\n原作者：**黄锡源 / HXY（EVAN）**。本条为 EAMES 整理的外部项目参考，不代表本人开发、部署或交付。\n\n将内容策划、排版预览、视觉制作及发布日历连接起来，适合研究创作任务怎样从建议转为可交付材料。\n\n## 可参考的设计问题\n\n- 内容策划\n- 排版预览\n- 发布排期\n\n## 资源与验证范围\n\n公开仓库采用 MIT 许可；已下载 10 张仓库内的展示截图，保留版权与许可。 本次没有安装模型、配置 API 密钥、连接社媒账号或执行真实业务操作。\n\n[查看原作者项目](https://www.huangxiyuan.net/projects/postpilot)\n\n[公开源码与 MIT 许可](https://github.com/hxy940219220-collab/postpilot)\n\n版权声明：Copyright (c) 2025 AiToEarn。PostPilot 由 HXY 在 AiToEarn 基础上整理改造，本预览保留仓库署名和 MIT 许可。\n\n[打开本地展示页](/reference/postpilot/)",
+  "tags": [
+    "外部参考",
+    "工作台设计"
+  ],
+  "draft": true,
+  "sourceImport": {
+    "url": "https://www.huangxiyuan.net/projects/postpilot",
+    "author": "黄锡源 / HXY",
+    "reviewedDate": "2026-12-09",
+    "resourceBoundary": "公开仓库采用 MIT 许可；已下载 10 张仓库内的展示截图，保留版权与许可。",
+    "reviewOnly": true
+  }
+}

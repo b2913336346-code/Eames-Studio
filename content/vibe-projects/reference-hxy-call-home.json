@@ -1,0 +1,40 @@
+{
+  "title": "参考｜Call Home · 电话硬件交互",
+  "slug": "reference-hxy-call-home",
+  "description": "外部作品 · 作者黄锡源 / HXY。将靠近、唤醒与拿起听筒分为交互状态，可作为低门槛实体联系入口的设计参考。",
+  "category": "外部项目参考",
+  "status": "planned",
+  "cover": "/assets/uploads/hxy-reference/call-home.svg",
+  "gallery": [],
+  "features": [
+    "距离感知",
+    "状态反馈",
+    "实体交互"
+  ],
+  "aiTools": [],
+  "techStack": [],
+  "demoUrl": "",
+  "sourceUrl": "",
+  "startDate": "",
+  "endDate": "",
+  "isOngoing": false,
+  "createdDate": "",
+  "publishDate": "",
+  "updatedDate": "",
+  "featured": false,
+  "sortOrder": 26,
+  "developmentProcess": {},
+  "body": "## 第三方项目参考\n\n原作者：**黄锡源 / HXY（EVAN）**。本条为 EAMES 整理的外部项目参考，不代表本人开发、部署或交付。\n\n将靠近、唤醒与拿起听筒分为交互状态，可作为低门槛实体联系入口的设计参考。\n\n## 可参考的设计问题\n\n- 距离感知\n- 状态反馈\n- 实体交互\n\n## 资源与验证范围\n\n仅见实物介绍；无可安装的网页项目，不将实物成果描述为本人制作。 本次没有安装模型、配置 API 密钥、连接社媒账号或执行真实业务操作。\n\n[查看原作者项目](https://www.huangxiyuan.net/#project-call-home)",
+  "tags": [
+    "外部参考",
+    "硬件交互"
+  ],
+  "draft": true,
+  "sourceImport": {
+    "url": "https://www.huangxiyuan.net/#project-call-home",
+    "author": "黄锡源 / HXY",
+    "reviewedDate": "2026-12-09",
+    "resourceBoundary": "仅见实物介绍；无可安装的网页项目，不将实物成果描述为本人制作。",
+    "reviewOnly": true
+  }
+}

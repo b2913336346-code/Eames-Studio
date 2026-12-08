@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PostPilot · AI 内容策划、视觉创作与多端排期工作台</title>
+  <meta name="description" content="覆盖 AI 运营策划与多格式导出、7 平台仿真手机排版工坊、商业生图/短视频/无限画布/多维改图、发布排期日历与专用排版草稿箱、14 项技能广场及本机多模型接入的一体化 AI 工作台。" />
+  <meta property="og:title" content="PostPilot · AI 内容策划、视觉创作与多端排期工作台" />
+  <meta property="og:description" content="从一句话多平台策划与 Word/PDF/HTML/Excel 导出，到仿真手机排版、商业视觉创作、排期日历与排版草稿箱闭环，以及 Antigravity / Codex / 即梦 AI / Grok / WorkBuddy 本机多模型路由。" />
+  <meta property="og:image" content="/assets/uploads/hxy-reference/postpilot/layout-workshop.webp" />
+  <meta property="og:type" content="website" />
+  
+  
+  
+  
+  <style>
+    :root {
+      --bg: #080811;
+      --surface: #11111e;
+      --surface-2: #171729;
+      --line: rgba(255, 255, 255, 0.10);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --text: #f5f7ff;
+      --body: #c9cddf;
+      --muted: #8b90a6;
+      --accent: #a78bfa;
+      --warm: #f3c489;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 520px at 50% -120px, rgba(139, 92, 246, 0.16), transparent 65%),
+        radial-gradient(700px 420px at 85% 18%, rgba(56, 189, 248, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .wrap {
+      width: min(1200px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 8, 17, 0.84);
+      backdrop-filter: blur(18px);
+    }
+    .topbar-inner {
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      font-size: 13px;
+      color: var(--body);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: color .2s, background .2s, border-color .2s;
+    }
+    .nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+    .nav-pill {
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-weight: 500;
+    }
+    .nav-pill:hover { border-color: var(--accent); color: #fff; }
+
+    /* Hero */
+    .hero {
+      padding: clamp(40px, 6vw, 76px) 0 32px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      color: var(--warm);
+      font-weight: 500;
+    }
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+    h1 {
+      margin: 12px 0 0;
+      font-family: "Noto Serif SC", "Songti SC", serif;
+      font-size: clamp(2.1rem, 4.8vw, 3.5rem);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+    .lead {
+      margin: 16px 0 0;
+      max-width: 50em;
+      font-size: clamp(1rem, 1.45vw, 1.1rem);
+      color: var(--body);
+      line-height: 1.78;
+    }
+    .hero-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: transform .18s, background .18s, border-color .18s;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(139, 92, 246, 0.32);
+    }
+    .btn-ghost {
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+    .btn-ghost:hover { border-color: var(--accent); background: rgba(167, 139, 250, 0.08); }
+
+    /* Interactive Stage */
+    .stage-card {
+      margin-top: 32px;
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.45);
+    }
+    .stage-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all .18s;
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+    .tab-btn[aria-selected="true"] {
+      background: rgba(167, 139, 250, 0.16);
+      border-color: rgba(167, 139, 250, 0.45);
+      color: #fff;
+      font-weight: 600;
+    }
+    .stage-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .stage-viewport {
+      position: relative;
+      background: #0d0d17;
+      cursor: zoom-in;
+    }
+    .stage-viewport img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      transition: opacity .22s ease;
+    }
+    .stage-meta {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 22px;
+      border-top: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+    .stage-meta h3 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .stage-meta p {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--body);
+    }
+    .zoom-chip {
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .zoom-chip:hover { border-color: var(--accent); }
+
+    /* Stats strip */
+    .stats {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(17, 17, 30, 0.72);
+      padding: 16px 18px;
+    }
+    .stat-k {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .stat-v {
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Section */
+    section.block {
+      padding: 58px 0 12px;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 30px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-family: "Noto Serif SC", "Songti SC", serif;
+      font-size: clamp(1.55rem, 3.2vw, 2.3rem);
+      font-weight: 500;
+    }
+    .section-head p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 38em;
+    }
+
+    /* Full-width Walkthrough */
+    .walkthrough {
+      display: grid;
+      gap: 44px;
+    }
+    .step-block {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .step-header {
+      padding: 24px 28px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .step-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .step-num {
+      font-family: "Noto Serif SC", serif;
+      font-size: 26px;
+      line-height: 1;
+      color: var(--warm);
+      font-weight: 600;
+    }
+    .step-header h3 {
+      margin: 0;
+      font-size: clamp(1.1rem, 2vw, 1.38rem);
+      font-weight: 600;
+      color: var(--text);
+    }
+    .step-desc {
+      margin: 10px 0 0;
+      max-width: 58em;
+      font-size: 14px;
+      color: var(--body);
+      line-height: 1.78;
+    }
+    .step-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 4px;
+    }
+    .step-tag {
+      font-size: 11.5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--body);
+      background: rgba(255, 255, 255, 0.03);
+      white-space: nowrap;
+    }
+    .step-media {
+      background: #0d0d17;
+      cursor: zoom-in;
+    }
+    .step-media img {
+      width: 100%;
+      height: auto;
+    }
+    .step-media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2px;
+      background: var(--line);
+    }
+    .step-media-grid .step-media {
+      position: relative;
+    }
+    .media-pill {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(8, 8, 17, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+    }
+
+    .footer {
+      margin-top: 64px;
+      border-top: 1px solid var(--line);
+      padding: 26px 0 42px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer a { color: var(--body); }
+    .footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 4, 10, 0.90);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner {
+      max-width: min(1400px, 96vw);
+      max-height: 94vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lightbox-inner img {
+      max-height: 85vh;
+      width: auto;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.7);
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--body);
+    }
+    .lightbox-close {
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stage-meta { grid-template-columns: 1fr; }
+      .step-header { padding: 18px 20px; }
+      .step-media-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body><div style="padding:12px;text-align:center;background:#18372b;color:white">第三方开源项目展示 · PostPilot / HXY · 上游 AiToEarn · 仅本地审核预览 · <a href="/reference/postpilot/LICENSE.txt">MIT 许可</a> · <a href="/vibe-coding/reference-hxy-postpilot/">返回参考条目</a></div>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#top" class="brand">
+        <span aria-label="PostPilot">P</span>
+        <span>PostPilot</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#interactive" class="nav-link">界面体验</a>
+        <a href="#walkthrough" class="nav-link">8 大核心模块</a>
+        <a href="https://github.com/hxy940219220-collab/postpilot" target="_blank" rel="noopener noreferrer" class="nav-link nav-pill">GitHub 源码 ↗</a>
+        <a href="https://www.huangxiyuan.net/projects/postpilot" class="nav-link nav-pill">返回作品集</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>AI 内容策划 · 视觉创作 · 多端排期发布工作台</span>
+      </div>
+      <h1>PostPilot · 从一句话策划到多平台排期分发</h1>
+      <p class="lead">
+        面向内容团队与品牌运营的一体化本地优先 AI 工作台。全新午夜靛紫轻奢浅色玻璃视觉体系，打通「AI 运营策划与多格式导出 → 7 平台仿真手机排版工坊 → 快捷生图 / 无限画布 / 多维改图 → 排期日历与专用排版草稿箱 → 14 项内置技能与本机多模型路由」全链路闭环。
+      </p>
+      <div class="hero-actions">
+        <a href="#walkthrough" class="btn btn-primary">查看 8 大核心模块 ↓</a>
+        <a href="https://github.com/hxy940219220-collab/postpilot" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">GitHub 源码 ↗</a>
+        <a href="https://www.huangxiyuan.net/projects/postpilot" class="btn btn-ghost">huangxiyuan.net ↗</a>
+      </div>
+
+      <!-- Interactive Stage -->
+      <div id="interactive" class="stage-card">
+        <div class="stage-tabs">
+          <div class="tab-group" role="tablist" aria-label="核心模块切换">
+            <button class="tab-btn" role="tab" aria-selected="true" data-key="planner">1. AI 策划台</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-key="chatExport">2. 对话导出</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-key="layout">3. 排版工坊</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-key="workspace">4. 视觉工作台</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-key="canvas">5. 无限画布</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-key="remix">6. 多维改图</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-key="publish">7. 排期与草稿箱</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-key="models">8. 模型接入</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-key="skills">9. 技能广场</button>
+          </div>
+          <span class="stage-hint">2x Retina 原图 (2880×1800) · 点击放大 · 支持左右方向键切换</span>
+        </div>
+
+        <div class="stage-viewport" id="stageViewport">
+          <img id="stageImg" src="/assets/uploads/hxy-reference/postpilot/planner.webp" width="2880" height="1800" alt="PostPilot AI 策划台实拍" />
+        </div>
+
+        <div class="stage-meta">
+          <div>
+            <h3 id="stageTitle">1. AI 运营策划台 · 一句话生成跨平台成稿与精细模型调控</h3>
+            <p id="stageDesc">顶部支持勾选小红书、抖音、B站、X、Instagram、YouTube、视频号多端适配；右下角紧凑集成上下文占用圆环与分层模型/思考强度选择器（鼠标移出自动收起），下方沉淀近期策划案例与精选实操。</p>
+          </div>
+          <button type="button" class="zoom-chip" id="stageZoomBtn">放大查看原图 ⤢</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-k">策划与多格式交付</div>
+          <div class="stat-v">7 平台一鱼多吃 · Word / PDF / HTML / Excel 导出</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">视觉创作三模式</div>
+          <div class="stat-v">快捷工作台 · 无限画布 · 6 维自定义改图</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">排期与草稿闭环</div>
+          <div class="stat-v">任意单元格点击排期 · 专用排版草稿箱一键填入</div>
+        </div>
+        <div class="stat">
+          <div class="stat-k">本机模型与技能体系</div>
+          <div class="stat-v">5 大本机引擎 + 第三方 API · 14 项内置工作流</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="walkthrough" class="block">
+      <div class="section-head">
+        <h2>8 大核心模块全链路拆解</h2>
+        <p>所有界面均为最新本地版本实跑高清截屏，点击任意大图可打开灯箱查看界面细节。</p>
+      </div>
+
+      <div class="walkthrough">
+        <!-- 01 -->
+        <article class="step-block" id="step-1">
+          <div class="step-header">
+            <div>
+              <div class="step-title-row">
+                <span class="step-num">01</span>
+                <h3>AI 运营策划台与多格式打包导出：一鱼多吃，成稿即交付</h3>
+              </div>
+              <p class="step-desc">输入卖点或上传产品参考图，勾选目标平台后一键输出各端原生语感标题、正文与流量标签。输入框右下角紧凑集成上下文 token 占比圆环与逐层零闪烁模型选择器（仅展示模型名与思考强度，移出自动收起）；对话详情支持红心点赞筛选与一键打包导出 Word（.doc）、PDF、HTML、Excel（.csv）与 Markdown。</p>
+            </div>
+            <div class="step-tags">
+              <span class="step-tag">7 平台一鱼多吃</span>
+              <span class="step-tag">上下文占比圆环</span>
+              <span class="step-tag">Word / PDF / Excel 导出</span>
+              <span class="step-tag">点赞沉淀筛选</span>
+            </div>
+          </div>
+          <div class="step-media-grid">
+            <div class="step-media" data-zoom-src="/assets/uploads/hxy-reference/postpilot/planner.webp" data-zoom-title="01-A AI 策划台首页与右下角模型/上下文布局">
+              <img src="/assets/uploads/hxy-reference/postpilot/planner.webp" width="2880" height="1800" alt="PostPilot AI 策划台首页" loading="lazy" />
+              <span class="media-pill">AI 策划台首页</span>
+            </div>
+            <div class="step-media" data-zoom-src="/assets/uploads/hxy-reference/postpilot/chat-export.webp" data-zoom-title="01-B 对话详情点赞与 Word / PDF / HTML / Excel / Markdown 五格式导出">
+              <img src="/assets/uploads/hxy-reference/postpilot/chat-export.webp" width="2880" height="1800" alt="PostPilot 对话多格式导出" loading="lazy" />
+              <span class="media-pill">五格式打包导出</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="step-block" id="step-2">
+          <div class="step-header">
+            <div>
+              <div class="step-title-row">
+                <span class="step-num">02</span>
+                <h3>仿真手机排版工坊：7 大平台所见即所得，一键直达排期发布</h3>
+              </div>
+              <p class="step-desc">入口将「图文发布」与「视频发布」彻底分流。右侧仿真手机实时呈现小红书、抖音、B站、X、Instagram、YouTube 与视频号 7 大平台的成片页与发现封面流；手机旁配备 3:4 / 1:1 / 4:3 / 原图切换、拖拽微调与自由裁剪。编辑完成后既可「存入草稿箱」，也能点击「一键排期发布」自动带入全部图文与标签直达发布弹窗。</p>
+            </div>
+            <div class="step-tags">
+              <span class="step-tag">7 平台手机仿真预览</span>
+              <span class="step-tag">图文 / 视频严格分流</span>
+              <span class="step-tag">竖排比例与裁剪</span>
+              <span class="step-tag">一键排期发布</span>
+            </div>
+          </div>
+          <div class="step-media" data-zoom-src="/assets/uploads/hxy-reference/postpilot/layout-workshop.webp" data-zoom-title="02 仿真手机排版工坊：冷萃茶瓶 3 图笔记实时预览与一键排期发布">
+            <img src="/assets/uploads/hxy-reference/postpilot/layout-workshop.webp" width="2880" height="1800" alt="PostPilot 排版工坊：冷萃茶瓶 3 图小红书实时手机预览" loading="lazy" />
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="step-block" id="step-3">
+          <div class="step-header">
+            <div>
+              <div class="step-title-row">
+                <span class="step-num">03</span>
+                <h3>视觉创作工作台：商业主图、写实人像、海报与宣传短片一站生成</h3>
+              </div>
+              <p class="step-desc">专注于高频商业视觉资产生产：输入一句话或拖入商品参考图，即可生成高质感产品精修图、写实人物照、品牌视觉海报与 5 秒商业宣传短片。支持图片 / 视频 / 草稿多维筛选，点击成品即可查看完整提示词、模型、分辨率与消耗明细，方便团队复盘复用。</p>
+            </div>
+            <div class="step-tags">
+              <span class="step-tag">商业产品主图</span>
+              <span class="step-tag">写实人像与海报</span>
+              <span class="step-tag">Seedance 宣传短片</span>
+              <span class="step-tag">透明参数复盘</span>
+            </div>
+          </div>
+          <div class="step-media" data-zoom-src="/assets/uploads/hxy-reference/postpilot/workspace.webp" data-zoom-title="03 视觉创作工作台：冷萃茶瓶、降噪耳机短片、联名运动鞋与写实人像资产流">
+            <img src="/assets/uploads/hxy-reference/postpilot/workspace.webp" width="2880" height="1800" alt="PostPilot 视觉创作工作台" loading="lazy" />
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="step-block" id="step-4">
+          <div class="step-header">
+            <div>
+              <div class="step-title-row">
+                <span class="step-num">04</span>
+                <h3>无限画布：全屏对比铺陈、连线衍生与画布 Agent 协作</h3>
+              </div>
+              <p class="step-desc">自动收起侧边栏提供沉浸式创作空间，支持一键居中铺开所有商业图与短视频素材。选中节点可就近修改提示词、切换图片/视频模型与清晰度继续出新，也能拖拽本地文件或在画布 Agent 对话框中直接 @ 引用画布素材，高效完成系列海报比稿与创意延展。</p>
+            </div>
+            <div class="step-tags">
+              <span class="step-tag">自动居中铺陈</span>
+              <span class="step-tag">画布 @ 引用参考</span>
+              <span class="step-tag">文 / 图 / 视频多模型切换</span>
+              <span class="step-tag">平滑缩放拖拽</span>
+            </div>
+          </div>
+          <div class="step-media" data-zoom-src="/assets/uploads/hxy-reference/postpilot/canvas.webp" data-zoom-title="04 无限画布：居中排布的商业视觉与画布协作工具栏">
+            <img src="/assets/uploads/hxy-reference/postpilot/canvas.webp" width="2880" height="1800" alt="PostPilot 无限画布" loading="lazy" />
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="step-block" id="step-5">
+          <div class="step-header">
+            <div>
+              <div class="step-title-row">
+                <span class="step-num">05</span>
+                <h3>多维改图：6 维细化预设 + 专业自定义输入，稳住主体一键出变体</h3>
+              </div>
+              <p class="step-desc">围绕中心参考图，按「换镜头角度、换光影氛围、换背景场景、换画风质感（细分真人 / 2D / 3D 国风与漫剧流派）、换穿搭造型、换表情动作」六个维度可视化微调；每个维度均支持「自定义输入」满足专业创作者需求，并可一键批量生图或选首尾帧转宣传短视频。</p>
+            </div>
+            <div class="step-tags">
+              <span class="step-tag">6 维细化画风与穿搭</span>
+              <span class="step-tag">全维度自定义输入</span>
+              <span class="step-tag">主体一致性保持</span>
+              <span class="step-tag">首尾帧转视频</span>
+            </div>
+          </div>
+          <div class="step-media" data-zoom-src="/assets/uploads/hxy-reference/postpilot/remix.webp" data-zoom-title="05 多维改图：中心参考主体与 6 维可控微调面板">
+            <img src="/assets/uploads/hxy-reference/postpilot/remix.webp" width="2880" height="1800" alt="PostPilot 多维改图" loading="lazy" />
+          </div>
+        </article>
+
+        <!-- 06 -->
+        <article class="step-block" id="step-6">
+          <div class="step-header">
+            <div>
+              <div class="step-title-row">
+                <span class="step-num">06</span>
+                <h3>发布排期日历 &amp; 专用「排版草稿箱」：全单元格直点排期、一键填入分发</h3>
+              </div>
+              <p class="step-desc">顶栏清晰切换「排期日历」与「排版草稿箱」。周视图明确标注周数、起止日期与公历节日，点击日历中任意空白时间格即可直接唤起发布弹框；弹框左栏重构为纯净的「排版草稿箱」，支持一键填入右侧多平台编辑器或拖拽导入，并与排版工坊双向联动（支持「精修」回跳与「一键排期发布」），覆盖 13+ 国内外社媒平台。</p>
+            </div>
+            <div class="step-tags">
+              <span class="step-tag">周数 + 公历节日日历</span>
+              <span class="step-tag">任意单元格点击排期</span>
+              <span class="step-tag">专用排版草稿箱</span>
+              <span class="step-tag">13+ 平台统一分发</span>
+            </div>
+          </div>
+          <div class="step-media-grid">
+            <div class="step-media" data-zoom-src="/assets/uploads/hxy-reference/postpilot/publish-queue.webp" data-zoom-title="06-A 发布排期周日历：第 48 周多平台排期卡片与全格直点排期">
+              <img src="/assets/uploads/hxy-reference/postpilot/publish-queue.webp" width="2880" height="1800" alt="PostPilot 发布排期日历" loading="lazy" />
+              <span class="media-pill">排期日历（周数 + 公历节日）</span>
+            </div>
+            <div class="step-media" data-zoom-src="/assets/uploads/hxy-reference/postpilot/draft-box.webp" data-zoom-title="06-B 专用排版草稿箱：按平台筛选、一键排期发布与精修回跳">
+              <img src="/assets/uploads/hxy-reference/postpilot/draft-box.webp" width="2880" height="1800" alt="PostPilot 专用排版草稿箱" loading="lazy" />
+              <span class="media-pill">专用排版草稿箱</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 07 -->
+        <article class="step-block" id="step-7">
+          <div class="step-header">
+            <div>
+              <div class="step-title-row">
+                <span class="step-num">07</span>
+                <h3>模型接入中心：真实平台直连 + 第三方 API 快捷接入 + 思考强度分场景路由</h3>
+              </div>
+              <p class="step-desc">顶部优先展示已安装的 <strong>Antigravity</strong>、<strong>Codex（GPT）</strong>、<strong>即梦 AI（实时显示剩余积分）</strong>、<strong>Grok</strong> 与 <strong>WorkBuddy</strong> 五大直连账号，紧随国内外主流第三方 API 快捷接入条（DeepSeek / 硅基流动 / 智谱 GLM / 通义千问 / OpenAI / Anthropic / Gemini / OpenRouter）。下方按「内容 Agent、文案与草稿规划、图片生成、视频生成」四大场景分别拆分「使用模型」与「思考强度 / 清晰度」，配置直观零负担。</p>
+            </div>
+            <div class="step-tags">
+              <span class="step-tag">5 大本机直连账号</span>
+              <span class="step-tag">第三方 API 快捷接入</span>
+              <span class="step-tag">模型与思考强度拆分</span>
+              <span class="step-tag">即梦实时积分监控</span>
+            </div>
+          </div>
+          <div class="step-media" data-zoom-src="/assets/uploads/hxy-reference/postpilot/models-hub.webp" data-zoom-title="07 模型接入中心：账号直连、第三方 API 快捷条与四场景模型/思考强度路由">
+            <img src="/assets/uploads/hxy-reference/postpilot/models-hub.webp" width="2880" height="1800" alt="PostPilot 模型接入中心" loading="lazy" />
+          </div>
+        </article>
+
+        <!-- 08 -->
+        <article class="step-block" id="step-8">
+          <div class="step-header">
+            <div>
+              <div class="step-title-row">
+                <span class="step-num">08</span>
+                <h3>技能管理广场：14 项内置商业创作工作流，全新清新扁平图标体系</h3>
+              </div>
+              <p class="step-desc">将多平台运营策划、图像/视频生成、短剧解说、精细视频剪辑、多轨合成、图片精修、去硬字幕、漫剧/国风风格转绘、出海配音翻译、爆款视频拆解与封面提取等 14 项高频能力封装为标准化 Skill。采用全新设计的清新现代扁平 App 图标体系，支持精选推荐、分类检索与点击查阅完整执行规范。</p>
+            </div>
+            <div class="step-tags">
+              <span class="step-tag">14 项内置商业技能</span>
+              <span class="step-tag">清新扁平图标体系</span>
+              <span class="step-tag">创作副驾自动调度</span>
+              <span class="step-tag">分类检索与规范查阅</span>
+            </div>
+          </div>
+          <div class="step-media" data-zoom-src="/assets/uploads/hxy-reference/postpilot/skills-catalog.webp" data-zoom-title="08 技能管理广场：14 项商业创作工作流与全新清新图标">
+            <img src="/assets/uploads/hxy-reference/postpilot/skills-catalog.webp" width="2880" height="1800" alt="PostPilot 技能管理广场" loading="lazy" />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>PostPilot · Next.js 14 · NestJS · MongoDB · 本地多模型引擎桥接与 13+ 平台分发</span>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="https://github.com/hxy940219220-collab/postpilot" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>
+        <a href="https://www.huangxiyuan.net/projects/postpilot">作品集详情页</a>
+        <a href="https://www.huangxiyuan.net/#work">更多项目 ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="高清原图预览">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <button type="button" class="lightbox-close" id="lightboxClose">关闭 (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCENES = {
+      planner: {
+        img: "/assets/uploads/hxy-reference/postpilot/planner.webp",
+        title: "1. AI 运营策划台 · 一句话生成跨平台成稿与精细模型调控",
+        desc: "顶部支持勾选小红书、抖音、B站、X、Instagram、YouTube、视频号多端适配；右下角紧凑集成上下文占用圆环与分层模型/思考强度选择器（鼠标移出自动收起），下方沉淀近期策划案例与精选实操。",
+      },
+      chatExport: {
+        img: "/assets/uploads/hxy-reference/postpilot/chat-export.webp",
+        title: "2. 对话详情 · 红心点赞筛选与 Word / PDF / HTML / Excel / Markdown 打包导出",
+        desc: "去掉冗余评分，聚焦真实创作交付：支持对高质量策划结果一键红心点赞沉淀，并在顶栏将完整对话与排版结果打包导出为 5 种常用文档与表格格式。",
+      },
+      layout: {
+        img: "/assets/uploads/hxy-reference/postpilot/layout-workshop.webp",
+        title: "3. 仿真手机排版工坊 · 7 平台实时预览与一键排期发布",
+        desc: "图文发布与视频发布严格分流，右侧仿真手机实时呈现小红书、抖音、B站、X、Instagram、YouTube、视频号效果；支持竖排比例与裁剪工具，以及存入草稿箱或一键排期发布。",
+      },
+      workspace: {
+        img: "/assets/uploads/hxy-reference/postpilot/workspace.webp",
+        title: "4. 视觉创作工作台 · 商业产品图、写实人像与宣传短片一站生产",
+        desc: "统一生成电商主图、写实人物、品牌海报与商业宣传短片，支持拖入参考图并查看完整提示词、模型、分辨率与消耗明细。",
+      },
+      canvas: {
+        img: "/assets/uploads/hxy-reference/postpilot/canvas.webp",
+        title: "5. 无限画布 · 全屏居中铺陈、节点衍生与画布 Agent 协作",
+        desc: "自动收起导航提供沉浸画布视野，支持素材铺陈比稿、拖拽上传、画布 @ 引用与文本/图片/视频多模型灵活切换。",
+      },
+      remix: {
+        img: "/assets/uploads/hxy-reference/postpilot/remix.webp",
+        title: "6. 多维改图 · 6 维细化画风穿搭预设 + 专业自定义输入",
+        desc: "按镜头、光影、背景、画风（细分真人/2D/3D）、穿搭、表情六个维度精准出变体，全部维度均支持自定义输入，并支持首尾帧转视频。",
+      },
+      publish: {
+        img: "/assets/uploads/hxy-reference/postpilot/publish-queue.webp",
+        title: "7. 发布排期日历与专用排版草稿箱 · 任意单元格点击排期、草稿一键填入",
+        desc: "周视图清晰显示周数与公历节日，点击任意空白格直接触发排期发布；弹窗左栏与独立草稿箱页支持将排版好的图文/视频一键填入右侧多平台发布区。",
+      },
+      models: {
+        img: "/assets/uploads/hxy-reference/postpilot/models-hub.webp",
+        title: "8. 模型接入中心 · 5 大本机引擎 + 第三方 API + 思考强度分场景路由",
+        desc: "直连本机 Antigravity、Codex、即梦 AI（实时积分）、Grok 与 WorkBuddy，顶部快捷接入国内外第三方 API，下方四场景独立拆分模型与思考强度/清晰度。",
+      },
+      skills: {
+        img: "/assets/uploads/hxy-reference/postpilot/skills-catalog.webp",
+        title: "9. 技能管理广场 · 14 项商业创作工作流与清新扁平图标体系",
+        desc: "内置多平台运营策划、图像/视频生成、短剧解说、精细剪辑、字幕移除、出海翻译等 14 项专业技能，支持分类检索与规范查阅。",
+      },
+    };
+
+    const keys = Object.keys(SCENES);
+    let currentKey = "planner";
+
+    const stageImg = document.getElementById("stageImg");
+    const stageTitle = document.getElementById("stageTitle");
+    const stageDesc = document.getElementById("stageDesc");
+    const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+
+    function selectScene(key) {
+      if (!SCENES[key]) return;
+      currentKey = key;
+      const item = SCENES[key];
+      stageImg.style.opacity = "0.45";
+      stageImg.src = item.img;
+      stageImg.alt = item.title;
+      stageImg.onload = () => { stageImg.style.opacity = "1"; };
+      stageTitle.textContent = item.title;
+      stageDesc.textContent = item.desc;
+      tabBtns.forEach(btn => {
+        btn.setAttribute("aria-selected", btn.dataset.key === key ? "true" : "false");
+      });
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => selectScene(btn.dataset.key));
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxClose = document.getElementById("lightboxClose");
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.add("open");
+    }
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+    }
+
+    document.getElementById("stageViewport").addEventListener("click", () => {
+      openLightbox(SCENES[currentKey].img, SCENES[currentKey].title);
+    });
+    document.getElementById("stageZoomBtn").addEventListener("click", () => {
+      openLightbox(SCENES[currentKey].img, SCENES[currentKey].title);
+    });
+    document.querySelectorAll(".step-media").forEach(el => {
+      el.addEventListener("click", () => {
+        openLightbox(el.dataset.zoomSrc, el.dataset.zoomTitle || "");
+      });
+    });
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (lightbox.classList.contains("open")) {
+        if (e.key === "Escape") closeLightbox();
+        return;
+      }
+      if (e.key === "ArrowRight") {
+        const next = keys[(keys.indexOf(currentKey) + 1) % keys.length];
+        selectScene(next);
+      } else if (e.key === "ArrowLeft") {
+        const prev = keys[(keys.indexOf(currentKey) - 1 + keys.length) % keys.length];
+        selectScene(prev);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "title": "参考｜QuickNote · macOS AI 便签",
+  "slug": "reference-hxy-quicknote",
+  "description": "外部作品 · 作者黄锡源 / HXY。围绕阅读中的即时提问与笔记回存组织交互，值得关注授权读取、引用回查和写入前确认。",
+  "category": "外部项目参考",
+  "status": "planned",
+  "cover": "/assets/uploads/hxy-reference/quicknote.svg",
+  "gallery": [],
+  "features": [
+    "选区提问",
+    "知识回存",
+    "授权写入"
+  ],
+  "aiTools": [],
+  "techStack": [],
+  "demoUrl": "",
+  "sourceUrl": "",
+  "startDate": "",
+  "endDate": "",
+  "isOngoing": false,
+  "createdDate": "",
+  "publishDate": "",
+  "updatedDate": "",
+  "featured": false,
+  "sortOrder": 24,
+  "developmentProcess": {},
+  "body": "## 第三方项目参考\n\n原作者：**黄锡源 / HXY（EVAN）**。本条为 EAMES 整理的外部项目参考，不代表本人开发、部署或交付。\n\n围绕阅读中的即时提问与笔记回存组织交互，值得关注授权读取、引用回查和写入前确认。\n\n## 可参考的设计问题\n\n- 选区提问\n- 知识回存\n- 授权写入\n\n## 资源与验证范围\n\n源码仓库公开，但仓库根目录未见项目级 LICENSE；README 只提到部分依赖许可证，不据此认定整个项目可再分发。 本次没有安装模型、配置 API 密钥、连接社媒账号或执行真实业务操作。\n\n[查看原作者项目](https://www.huangxiyuan.net/projects/quicknote)\n\n[查看公开仓库](https://github.com/hxy940219220-collab/QuickNote-IOS)",
+  "tags": [
+    "外部参考",
+    "效率工具"
+  ],
+  "draft": true,
+  "sourceImport": {
+    "url": "https://www.huangxiyuan.net/projects/quicknote",
+    "author": "黄锡源 / HXY",
+    "reviewedDate": "2026-12-09",
+    "resourceBoundary": "源码仓库公开，但仓库根目录未见项目级 LICENSE；README 只提到部分依赖许可证，不据此认定整个项目可再分发。",
+    "reviewOnly": true
+  }
+}

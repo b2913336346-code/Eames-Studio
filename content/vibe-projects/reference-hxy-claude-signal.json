@@ -1,0 +1,40 @@
+{
+  "title": "参考｜Claude Signal · 实体审批台",
+  "slug": "reference-hxy-claude-signal",
+  "description": "外部作品 · 作者黄锡源 / HXY。通过灯光、显示屏和按键表达软件会话状态，适合研究离屏提醒与人机确认。",
+  "category": "外部项目参考",
+  "status": "planned",
+  "cover": "/assets/uploads/hxy-reference/claude-signal.svg",
+  "gallery": [],
+  "features": [
+    "会话提醒",
+    "灯光反馈",
+    "实体确认"
+  ],
+  "aiTools": [],
+  "techStack": [],
+  "demoUrl": "",
+  "sourceUrl": "",
+  "startDate": "",
+  "endDate": "",
+  "isOngoing": false,
+  "createdDate": "",
+  "publishDate": "",
+  "updatedDate": "",
+  "featured": false,
+  "sortOrder": 27,
+  "developmentProcess": {},
+  "body": "## 第三方项目参考\n\n原作者：**黄锡源 / HXY（EVAN）**。本条为 EAMES 整理的外部项目参考，不代表本人开发、部署或交付。\n\n通过灯光、显示屏和按键表达软件会话状态，适合研究离屏提醒与人机确认。\n\n## 可参考的设计问题\n\n- 会话提醒\n- 灯光反馈\n- 实体确认\n\n## 资源与验证范围\n\n仅见硬件原型介绍；未找到公开固件或完整复用许可。 本次没有安装模型、配置 API 密钥、连接社媒账号或执行真实业务操作。\n\n[查看原作者项目](https://www.huangxiyuan.net/#project-claude-signal)",
+  "tags": [
+    "外部参考",
+    "硬件交互"
+  ],
+  "draft": true,
+  "sourceImport": {
+    "url": "https://www.huangxiyuan.net/#project-claude-signal",
+    "author": "黄锡源 / HXY",
+    "reviewedDate": "2026-12-09",
+    "resourceBoundary": "仅见硬件原型介绍；未找到公开固件或完整复用许可。",
+    "reviewOnly": true
+  }
+}

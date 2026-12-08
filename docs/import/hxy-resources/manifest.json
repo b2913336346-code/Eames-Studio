@@ -1,0 +1,62 @@
+{
+  "source": "https://www.huangxiyuan.net/",
+  "reviewedDate": "2026-12-09",
+  "publicDeploy": false,
+  "cmsDrafts": 8,
+  "licensedAssets": "PostPilot：MIT 许可仓库内的 10 张展示截图，版权 AiToEarn，项目整理 HXY",
+  "notCopied": "其余项目未复制全文、截图、源码或固件；提供原创简述、参考图解和来源",
+  "preview": "http://localhost:4176/vibe-coding/",
+  "rebuild": "npm run preview:references",
+  "projects": [
+    {
+      "id": "tango",
+      "name": "Tango · 跨境电商 AI 工作台",
+      "resourceBoundary": "未找到公开源码或项目级复用许可；仅整理原创简述与出处。"
+    },
+    {
+      "id": "postpilot",
+      "name": "PostPilot · AI 内容策划与排期",
+      "resourceBoundary": "公开仓库采用 MIT 许可；已下载 10 张仓库内的展示截图，保留版权与许可。"
+    },
+    {
+      "id": "hr-studio",
+      "name": "HR 搭档 · AI 人事工作台",
+      "resourceBoundary": "未找到公开源码或项目级复用许可；仅作外部案例参考，不替换 Pally。"
+    },
+    {
+      "id": "framepop",
+      "name": "Framepop · 创意画布",
+      "resourceBoundary": "未找到公开源码或项目级复用许可；不复制其软件或完整介绍。"
+    },
+    {
+      "id": "quicknote",
+      "name": "QuickNote · macOS AI 便签",
+      "resourceBoundary": "源码仓库公开，但仓库根目录未见项目级 LICENSE；README 只提到部分依赖许可证，不据此认定整个项目可再分发。"
+    },
+    {
+      "id": "eureka",
+      "name": "尤里卡 · IP 内容创作",
+      "resourceBoundary": "原站明确源码仓库为私有，未尝试访问未授权资源。"
+    },
+    {
+      "id": "call-home",
+      "name": "Call Home · 电话硬件交互",
+      "resourceBoundary": "仅见实物介绍；无可安装的网页项目，不将实物成果描述为本人制作。"
+    },
+    {
+      "id": "claude-signal",
+      "name": "Claude Signal · 实体审批台",
+      "resourceBoundary": "仅见硬件原型介绍；未找到公开固件或完整复用许可。"
+    }
+  ],
+  "checks": {
+    "cmsDrafts": 8,
+    "productionPublicVibes": 13,
+    "previewVibes": 21,
+    "desktopFilterMatches": 8,
+    "mobileNoOverflow": true,
+    "tocDefaultCollapsed": true,
+    "licensedImagesVerified": 10,
+    "siteRegressionChecks": 18
+  }
+}

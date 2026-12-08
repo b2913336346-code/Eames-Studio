@@ -1,0 +1,1709 @@
+{
+  "source": "https://yexinai.com/articles/",
+  "importDate": "2026-12-08",
+  "pages": 7,
+  "policy": "用户确认源网站为本人所有；保留原始日期与文章结构，仅将案例项目及雇主实名概括化；不覆盖既有文章或草稿。行业新闻中的工具与模型名称保留。",
+  "articles": [
+    {
+      "slug": "yexin-nutritionist-service-delivery",
+      "source": "https://yexinai.com/articles/nutritionist-service-delivery/",
+      "title": "设计营养师服务，不能把下单当成交付",
+      "publishDate": "2026-09-23",
+      "category": "AI 产品设计",
+      "tags": [
+        "产品设计"
+      ],
+      "sourceCharacters": 2496,
+      "markdownCharacters": 2535,
+      "caseNamesGeneralized": true,
+      "headingCount": 3,
+      "images": 0
+    },
+    {
+      "slug": "yexin-iris-and-the-search-step-my-agent-doesnt-have",
+      "source": "https://yexinai.com/articles/iris-and-the-search-step-my-agent-doesnt-have/",
+      "title": "小红书开源了搜索 Agent，我的竞品监控只看我给的那几页",
+      "publishDate": "2026-09-15",
+      "category": "AI 工作流与应用部署",
+      "tags": [
+        "Agent",
+        "竞品分析",
+        "Dify"
+      ],
+      "sourceCharacters": 1652,
+      "markdownCharacters": 1706,
+      "caseNamesGeneralized": false,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-two-weeks-of-releases-what-changed-in-my-toolchain",
+      "source": "https://yexinai.com/articles/two-weeks-of-releases-what-changed-in-my-toolchain/",
+      "title": "两周里四家发新模型，我把日常换成了 Astra",
+      "publishDate": "2026-09-14",
+      "category": "模型选型与评测",
+      "tags": [
+        "模型选型",
+        "AI 编程"
+      ],
+      "sourceCharacters": 1636,
+      "markdownCharacters": 1690,
+      "caseNamesGeneralized": false,
+      "headingCount": 8,
+      "images": 0
+    },
+    {
+      "slug": "yexin-steelman-prompt-on-my-own-question",
+      "source": "https://yexinai.com/articles/steelman-prompt-on-my-own-question/",
+      "title": "卡兹克那个双向钢人 Prompt，我拿自己的问题跑了一遍",
+      "publishDate": "2026-09-11",
+      "category": "AI 产品设计",
+      "tags": [
+        "内容生产",
+        "产品设计",
+        "Agent"
+      ],
+      "sourceCharacters": 2277,
+      "markdownCharacters": 2385,
+      "caseNamesGeneralized": true,
+      "headingCount": 4,
+      "images": 0
+    },
+    {
+      "slug": "yexin-what-practice-remains-with-ai",
+      "source": "https://yexinai.com/articles/what-practice-remains-with-ai/",
+      "title": "GPT-6 Astra 帮我省掉的，会不会也包括学习？",
+      "publishDate": "2026-09-09",
+      "category": "个人思考",
+      "tags": [
+        "学习成长"
+      ],
+      "sourceCharacters": 3281,
+      "markdownCharacters": 3373,
+      "caseNamesGeneralized": false,
+      "headingCount": 0,
+      "images": 1
+    },
+    {
+      "slug": "yexin-when-interfaces-are-generated-live",
+      "source": "https://yexinai.com/articles/when-interfaces-are-generated-live/",
+      "title": "界面能被实时生成以后，原型里最不能交出去的是异常情况",
+      "publishDate": "2026-09-07",
+      "category": "AI 产品设计",
+      "tags": [
+        "产品设计"
+      ],
+      "sourceCharacters": 1566,
+      "markdownCharacters": 1601,
+      "caseNamesGeneralized": true,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-when-ai-explains-it-too-clearly",
+      "source": "https://yexinai.com/articles/when-ai-explains-it-too-clearly/",
+      "title": "工具调用和 MCP，我听懂了，然后呢",
+      "publishDate": "2026-09-06",
+      "category": "个人思考",
+      "tags": [
+        "AI 编程",
+        "学习成长"
+      ],
+      "sourceCharacters": 2104,
+      "markdownCharacters": 2153,
+      "caseNamesGeneralized": false,
+      "headingCount": 6,
+      "images": 0
+    },
+    {
+      "slug": "yexin-astra-rollout-chaos-and-the-apology",
+      "source": "https://yexinai.com/articles/astra-rollout-chaos-and-the-apology/",
+      "title": "Astra 发布混乱，奥尔特曼道歉，我想的是三轮灰度",
+      "publishDate": "2026-09-06",
+      "category": "AI 产品设计",
+      "tags": [
+        "产品设计"
+      ],
+      "sourceCharacters": 1596,
+      "markdownCharacters": 1631,
+      "caseNamesGeneralized": true,
+      "headingCount": 6,
+      "images": 0
+    },
+    {
+      "slug": "yexin-commerce-agents-beyond-the-demo",
+      "source": "https://yexinai.com/articles/commerce-agents-beyond-the-demo/",
+      "title": "读完 Anthropic 的商业 Agent 指南，饮食规划应用 我重新搭了一遍",
+      "publishDate": "2026-09-04",
+      "category": "AI 工作流与应用部署",
+      "tags": [
+        "Agent"
+      ],
+      "sourceCharacters": 4368,
+      "markdownCharacters": 4811,
+      "caseNamesGeneralized": true,
+      "headingCount": 4,
+      "images": 5
+    },
+    {
+      "slug": "yexin-when-ai-should-stay-quiet",
+      "source": "https://yexinai.com/articles/when-ai-should-stay-quiet/",
+      "title": "AI 要开口提醒前，得先承认自己不知道你吃没吃",
+      "publishDate": "2026-09-03",
+      "category": "AI 产品设计",
+      "tags": [
+        "产品设计",
+        "隐私与权限"
+      ],
+      "sourceCharacters": 2460,
+      "markdownCharacters": 2506,
+      "caseNamesGeneralized": true,
+      "headingCount": 4,
+      "images": 0
+    },
+    {
+      "slug": "yexin-the-copyright-bill-and-our-product-images",
+      "source": "https://yexinai.com/articles/the-copyright-bill-and-our-product-images/",
+      "title": "训练数据的版权账开始算了，我们的商品图算谁的",
+      "publishDate": "2026-09-02",
+      "category": "生成式视觉实践",
+      "tags": [
+        "隐私与权限",
+        "图像与视频"
+      ],
+      "sourceCharacters": 1565,
+      "markdownCharacters": 1610,
+      "caseNamesGeneralized": true,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-claude-in-chrome-first-real-task",
+      "source": "https://yexinai.com/articles/claude-in-chrome-first-real-task/",
+      "title": "浏览器里的 Agent 替我做的第一件真事",
+      "publishDate": "2026-08-31",
+      "category": "AI 工具与效率",
+      "tags": [
+        "Agent",
+        "竞品分析"
+      ],
+      "sourceCharacters": 1544,
+      "markdownCharacters": 1599,
+      "caseNamesGeneralized": true,
+      "headingCount": 8,
+      "images": 0
+    },
+    {
+      "slug": "yexin-memory-you-can-edit-line-by-line",
+      "source": "https://yexinai.com/articles/memory-you-can-edit-line-by-line/",
+      "title": "记忆能逐条改了，我删掉的是过时的项目",
+      "publishDate": "2026-08-29",
+      "category": "AI 工具与效率",
+      "tags": [
+        "AI 记忆",
+        "知识管理"
+      ],
+      "sourceCharacters": 1583,
+      "markdownCharacters": 1638,
+      "caseNamesGeneralized": false,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-cheap-and-small-becoming-default",
+      "source": "https://yexinai.com/articles/cheap-and-small-becoming-default/",
+      "title": "便宜四十倍的模型，和四百兆的翻译模型，同一天",
+      "publishDate": "2026-08-27",
+      "category": "模型选型与评测",
+      "tags": [
+        "成本与效率",
+        "模型选型"
+      ],
+      "sourceCharacters": 1573,
+      "markdownCharacters": 1625,
+      "caseNamesGeneralized": false,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-qwen-ui-agent-clicked-the-wrong-button",
+      "source": "https://yexinai.com/articles/qwen-ui-agent-clicked-the-wrong-button/",
+      "title": "让 Qwen-UI-Agent 操作 商品图生成工具 的后台，它选错过一次商品",
+      "publishDate": "2026-08-24",
+      "category": "AI 工作流与应用部署",
+      "tags": [
+        "Agent",
+        "隐私与权限"
+      ],
+      "sourceCharacters": 1636,
+      "markdownCharacters": 1679,
+      "caseNamesGeneralized": true,
+      "headingCount": 8,
+      "images": 0
+    },
+    {
+      "slug": "yexin-family-health-profile-ownership",
+      "source": "https://yexinai.com/articles/family-health-profile-ownership/",
+      "title": "替家人建好健康档案，等本人加入时该归谁",
+      "publishDate": "2026-08-24",
+      "category": "AI 产品设计",
+      "tags": [
+        "产品设计",
+        "隐私与权限"
+      ],
+      "sourceCharacters": 2534,
+      "markdownCharacters": 2573,
+      "caseNamesGeneralized": true,
+      "headingCount": 4,
+      "images": 0
+    },
+    {
+      "slug": "yexin-scheduled-tasks-became-standard",
+      "source": "https://yexinai.com/articles/scheduled-tasks-became-standard/",
+      "title": "定时任务成了标配，我拿它盯了一两周 ChatGPT、Claude 和 Gemini",
+      "publishDate": "2026-08-20",
+      "category": "AI 工具与效率",
+      "tags": [
+        "办公自动化",
+        "竞品分析"
+      ],
+      "sourceCharacters": 1670,
+      "markdownCharacters": 1722,
+      "caseNamesGeneralized": false,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-cursor-this-summer-and-whether-i-switch",
+      "source": "https://yexinai.com/articles/cursor-this-summer-and-whether-i-switch/",
+      "title": "Cursor 这个夏天，离我很远",
+      "publishDate": "2026-08-18",
+      "category": "Vibe Coding 实践",
+      "tags": [
+        "AI 编程"
+      ],
+      "sourceCharacters": 1594,
+      "markdownCharacters": 1645,
+      "caseNamesGeneralized": false,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-membership-expiry-existing-meals",
+      "source": "https://yexinai.com/articles/membership-expiry-existing-meals/",
+      "title": "食养会员到期，不该让已确认的共餐安排作废",
+      "publishDate": "2026-08-16",
+      "category": "AI 产品设计",
+      "tags": [
+        "产品设计"
+      ],
+      "sourceCharacters": 2512,
+      "markdownCharacters": 2553,
+      "caseNamesGeneralized": false,
+      "headingCount": 4,
+      "images": 0
+    },
+    {
+      "slug": "yexin-price-war-and-what-i-still-pay-for",
+      "source": "https://yexinai.com/articles/price-war-and-what-i-still-pay-for/",
+      "title": "降价不再是新闻以后，我每个月还在 AI 上花两千多",
+      "publishDate": "2026-08-15",
+      "category": "AI 工具与效率",
+      "tags": [
+        "成本与效率"
+      ],
+      "sourceCharacters": 1604,
+      "markdownCharacters": 1661,
+      "caseNamesGeneralized": false,
+      "headingCount": 8,
+      "images": 0
+    },
+    {
+      "slug": "yexin-shopping-agents-back-on-amazon-who-sees-the-image",
+      "source": "https://yexinai.com/articles/shopping-agents-back-on-amazon-who-sees-the-image/",
+      "title": "购物 Agent 回到亚马逊，商品页要给谁看",
+      "publishDate": "2026-08-10",
+      "category": "AI 行业观察",
+      "tags": [
+        "Agent",
+        "图像与视频"
+      ],
+      "sourceCharacters": 1651,
+      "markdownCharacters": 1703,
+      "caseNamesGeneralized": true,
+      "headingCount": 8,
+      "images": 0
+    },
+    {
+      "slug": "yexin-sharing-credentials-with-agents",
+      "source": "https://yexinai.com/articles/sharing-credentials-with-agents/",
+      "title": "给 Agent 共享凭证这件事，我的几个工具用的是同一把钥匙",
+      "publishDate": "2026-08-05",
+      "category": "AI 工作流与应用部署",
+      "tags": [
+        "Agent",
+        "隐私与权限"
+      ],
+      "sourceCharacters": 1555,
+      "markdownCharacters": 1611,
+      "caseNamesGeneralized": false,
+      "headingCount": 8,
+      "images": 0
+    },
+    {
+      "slug": "yexin-record-once-become-a-skill-rules-or-actions",
+      "source": "https://yexinai.com/articles/record-once-become-a-skill-rules-or-actions/",
+      "title": "做一遍就成 Skill，我想拿审校试试它学到了什么",
+      "publishDate": "2026-08-02",
+      "category": "AI 工作流与应用部署",
+      "tags": [
+        "Agent",
+        "内容生产"
+      ],
+      "sourceCharacters": 1545,
+      "markdownCharacters": 1604,
+      "caseNamesGeneralized": false,
+      "headingCount": 8,
+      "images": 0
+    },
+    {
+      "slug": "yexin-would-i-give-it-my-medical-records",
+      "source": "https://yexinai.com/articles/would-i-give-it-my-medical-records/",
+      "title": "我会不会把体检报告交给它",
+      "publishDate": "2026-07-31",
+      "category": "个人思考",
+      "tags": [
+        "隐私与权限"
+      ],
+      "sourceCharacters": 1580,
+      "markdownCharacters": 1632,
+      "caseNamesGeneralized": false,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-qwen-image-3-is-real-but-i-cant-edit-it",
+      "source": "https://yexinai.com/articles/qwen-image-3-is-real-but-i-cant-edit-it/",
+      "title": "Qwen-Image-3.0 确实实，可我挪不动它的背景",
+      "publishDate": "2026-07-29",
+      "category": "生成式视觉实践",
+      "tags": [
+        "图像与视频",
+        "模型评测"
+      ],
+      "sourceCharacters": 1559,
+      "markdownCharacters": 1609,
+      "caseNamesGeneralized": true,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-ads-in-the-chat-box",
+      "source": "https://yexinai.com/articles/ads-in-the-chat-box/",
+      "title": "对话框里有了广告，我无所谓，前提是有标记",
+      "publishDate": "2026-07-26",
+      "category": "AI 产品设计",
+      "tags": [
+        "产品设计"
+      ],
+      "sourceCharacters": 1681,
+      "markdownCharacters": 1756,
+      "caseNamesGeneralized": true,
+      "headingCount": 9,
+      "images": 0
+    },
+    {
+      "slug": "yexin-two-trillion-open-weights-and-me",
+      "source": "https://yexinai.com/articles/two-trillion-open-weights-and-me/",
+      "title": "Kimi K3 2.8 万亿、Qwen3.8 2.4 万亿，开源对我意味着什么",
+      "publishDate": "2026-07-23",
+      "category": "模型选型与评测",
+      "tags": [
+        "模型选型"
+      ],
+      "sourceCharacters": 1808,
+      "markdownCharacters": 1859,
+      "caseNamesGeneralized": true,
+      "headingCount": 8,
+      "images": 0
+    },
+    {
+      "slug": "yexin-rationing-claude-code-after-the-quota",
+      "source": "https://yexinai.com/articles/rationing-claude-code-after-the-quota/",
+      "title": "Claude Code 改成月度额度以后，我开始算着用",
+      "publishDate": "2026-07-20",
+      "category": "Vibe Coding 实践",
+      "tags": [
+        "AI 编程",
+        "成本与效率"
+      ],
+      "sourceCharacters": 1613,
+      "markdownCharacters": 1666,
+      "caseNamesGeneralized": false,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-cross-app-work-what-i-would-hand-over-first",
+      "source": "https://yexinai.com/articles/cross-app-work-what-i-would-hand-over-first/",
+      "title": "跨应用自主工作，我第一个想交出去的是每周那份报表",
+      "publishDate": "2026-07-17",
+      "category": "AI 工具与效率",
+      "tags": [
+        "办公自动化"
+      ],
+      "sourceCharacters": 1566,
+      "markdownCharacters": 1619,
+      "caseNamesGeneralized": false,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-the-line-i-drew-after-the-miit-notice",
+      "source": "https://yexinai.com/articles/the-line-i-drew-after-the-miit-notice/",
+      "title": "工信部提示 Claude Code 后门风险，我没怎么当回事",
+      "publishDate": "2026-07-12",
+      "category": "Vibe Coding 实践",
+      "tags": [
+        "AI 编程",
+        "隐私与权限"
+      ],
+      "sourceCharacters": 1591,
+      "markdownCharacters": 1640,
+      "caseNamesGeneralized": false,
+      "headingCount": 6,
+      "images": 0
+    },
+    {
+      "slug": "yexin-interrupting-a-voice-and-the-bar-screen",
+      "source": "https://yexinai.com/articles/interrupting-a-voice-and-the-bar-screen/",
+      "title": "语音终于能打断了，我以前因为打断不了放弃过",
+      "publishDate": "2026-07-10",
+      "category": "AI 产品设计",
+      "tags": [
+        "生活与体验",
+        "产品设计"
+      ],
+      "sourceCharacters": 1554,
+      "markdownCharacters": 1618,
+      "caseNamesGeneralized": true,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-keeping-qwen-ime-polish-on",
+      "source": "https://yexinai.com/articles/keeping-qwen-ime-polish-on/",
+      "title": "千问输入法的润色，我留着了",
+      "publishDate": "2026-07-05",
+      "category": "AI 工具与效率",
+      "tags": [
+        "内容生产"
+      ],
+      "sourceCharacters": 1603,
+      "markdownCharacters": 1657,
+      "caseNamesGeneralized": false,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-nutritionist-edit-user-adoption",
+      "source": "https://yexinai.com/articles/nutritionist-edit-user-adoption/",
+      "title": "AI 起草、营养师精修，都不能替用户说“就按这个吃”",
+      "publishDate": "2026-06-29",
+      "category": "AI 产品设计",
+      "tags": [
+        "隐私与权限",
+        "产品设计"
+      ],
+      "sourceCharacters": 2299,
+      "markdownCharacters": 2332,
+      "caseNamesGeneralized": true,
+      "headingCount": 3,
+      "images": 0
+    },
+    {
+      "slug": "yexin-agents-in-photoshop-and-why-smart-photo-exists",
+      "source": "https://yexinai.com/articles/agents-in-photoshop-and-why-smart-photo-exists/",
+      "title": "设计同事的 PS 里有了 Agent，商品图生成工具 的存在理由变没变",
+      "publishDate": "2026-06-23",
+      "category": "生成式视觉实践",
+      "tags": [
+        "图像与视频",
+        "Agent"
+      ],
+      "sourceCharacters": 1641,
+      "markdownCharacters": 1639,
+      "caseNamesGeneralized": true,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-it-remembered-my-preferences-and-got-one-wrong",
+      "source": "https://yexinai.com/articles/it-remembered-my-preferences-and-got-one-wrong/",
+      "title": "它记住了我的偏好，也记错过一次",
+      "publishDate": "2026-06-20",
+      "category": "AI 产品设计",
+      "tags": [
+        "AI 记忆",
+        "产品设计"
+      ],
+      "sourceCharacters": 1617,
+      "markdownCharacters": 1678,
+      "caseNamesGeneralized": false,
+      "headingCount": 8,
+      "images": 0
+    },
+    {
+      "slug": "yexin-notebooklm-citations-now-point-to-the-paragraph",
+      "source": "https://yexinai.com/articles/notebooklm-citations-now-point-to-the-paragraph/",
+      "title": "NotebookLM 的引用能定位到段了，我反而看出了几处不对",
+      "publishDate": "2026-06-14",
+      "category": "知识管理与 RAG",
+      "tags": [
+        "知识管理"
+      ],
+      "sourceCharacters": 1649,
+      "markdownCharacters": 1706,
+      "caseNamesGeneralized": false,
+      "headingCount": 8,
+      "images": 0
+    },
+    {
+      "slug": "yexin-apple-labels-siri-beta",
+      "source": "https://yexinai.com/articles/apple-labels-siri-beta/",
+      "title": "苹果把 Siri 标成 Beta，一家大公司承认没做完",
+      "publishDate": "2026-06-11",
+      "category": "AI 产品设计",
+      "tags": [
+        "产品设计"
+      ],
+      "sourceCharacters": 1634,
+      "markdownCharacters": 1669,
+      "caseNamesGeneralized": true,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-realtime-translation-and-the-listing-pipeline",
+      "source": "https://yexinai.com/articles/realtime-translation-and-the-listing-pipeline/",
+      "title": "实时翻译再快，Listing 还是走原来的流程",
+      "publishDate": "2026-06-08",
+      "category": "AI 工作流与应用部署",
+      "tags": [
+        "内容生产"
+      ],
+      "sourceCharacters": 1649,
+      "markdownCharacters": 1698,
+      "caseNamesGeneralized": false,
+      "headingCount": 6,
+      "images": 0
+    },
+    {
+      "slug": "yexin-nano-banana-2-better-per-image-worse-per-batch",
+      "source": "https://yexinai.com/articles/nano-banana-2-better-per-image-worse-per-batch/",
+      "title": "Nano Banana 2 单张比我们好，一组就不行",
+      "publishDate": "2026-06-04",
+      "category": "生成式视觉实践",
+      "tags": [
+        "模型评测",
+        "图像与视频"
+      ],
+      "sourceCharacters": 1708,
+      "markdownCharacters": 1742,
+      "caseNamesGeneralized": true,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-what-is-left-for-a-junior-pm",
+      "source": "https://yexinai.com/articles/what-is-left-for-a-junior-pm/",
+      "title": "入门级的活被接走以后，新人产品经理少了一个听的位置",
+      "publishDate": "2026-05-31",
+      "category": "个人思考",
+      "tags": [
+        "学习成长"
+      ],
+      "sourceCharacters": 1604,
+      "markdownCharacters": 1663,
+      "caseNamesGeneralized": false,
+      "headingCount": 8,
+      "images": 0
+    },
+    {
+      "slug": "yexin-family-meal-constraints",
+      "source": "https://yexinai.com/articles/family-meal-constraints/",
+      "title": "一家人吃同一顿饭，饮食限制却各不相同",
+      "publishDate": "2026-05-31",
+      "category": "AI 产品设计",
+      "tags": [
+        "产品设计"
+      ],
+      "sourceCharacters": 2372,
+      "markdownCharacters": 2410,
+      "caseNamesGeneralized": false,
+      "headingCount": 4,
+      "images": 0
+    },
+    {
+      "slug": "yexin-one-sentence-video-edit-changes-the-whole-clip",
+      "source": "https://yexinai.com/articles/one-sentence-video-edit-changes-the-whole-clip/",
+      "title": "一句话改视频，改的是整段，不是那一秒",
+      "publishDate": "2026-05-27",
+      "category": "生成式视觉实践",
+      "tags": [
+        "图像与视频"
+      ],
+      "sourceCharacters": 1627,
+      "markdownCharacters": 1676,
+      "caseNamesGeneralized": true,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-one-sentence-to-a-design-file",
+      "source": "https://yexinai.com/articles/one-sentence-to-a-design-file/",
+      "title": "一句话到设计稿，我最担心的是它看起来太完整",
+      "publishDate": "2026-05-24",
+      "category": "AI 产品设计",
+      "tags": [
+        "产品设计"
+      ],
+      "sourceCharacters": 1554,
+      "markdownCharacters": 1609,
+      "caseNamesGeneralized": true,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-what-ecommerce-asset-agents-actually-skip",
+      "source": "https://yexinai.com/articles/what-ecommerce-asset-agents-actually-skip/",
+      "title": "电商素材全流程 Agent，省掉的是哪一段",
+      "publishDate": "2026-05-22",
+      "category": "生成式视觉实践",
+      "tags": [
+        "图像与视频",
+        "Agent"
+      ],
+      "sourceCharacters": 1590,
+      "markdownCharacters": 1621,
+      "caseNamesGeneralized": true,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-ants-climb-a-tree-classification",
+      "source": "https://yexinai.com/articles/ants-climb-a-tree-classification/",
+      "title": "蚂蚁上树有肉，排饮食计划时却要先算碳水",
+      "publishDate": "2026-05-20",
+      "category": "AI 产品设计",
+      "tags": [
+        "产品设计"
+      ],
+      "sourceCharacters": 2170,
+      "markdownCharacters": 2206,
+      "caseNamesGeneralized": false,
+      "headingCount": 4,
+      "images": 0
+    },
+    {
+      "slug": "yexin-a-small-tool-for-my-family",
+      "source": "https://yexinai.com/articles/a-small-tool-for-my-family/",
+      "title": "给伴侣做的小 App，只查天气、公交和限行",
+      "publishDate": "2026-05-17",
+      "category": "Vibe Coding 实践",
+      "tags": [
+        "产品设计",
+        "AI 编程"
+      ],
+      "sourceCharacters": 901,
+      "markdownCharacters": 937,
+      "caseNamesGeneralized": false,
+      "headingCount": 5,
+      "images": 0
+    },
+    {
+      "slug": "yexin-letting-codex-do-my-expense-report",
+      "source": "https://yexinai.com/articles/letting-codex-do-my-expense-report/",
+      "title": "让 Codex 替我报销，点对了，比我慢一倍",
+      "publishDate": "2026-05-15",
+      "category": "AI 工具与效率",
+      "tags": [
+        "Agent",
+        "办公自动化"
+      ],
+      "sourceCharacters": 1565,
+      "markdownCharacters": 1625,
+      "caseNamesGeneralized": false,
+      "headingCount": 8,
+      "images": 0
+    },
+    {
+      "slug": "yexin-ai-in-excel-but-not-on-the-company-laptop",
+      "source": "https://yexinai.com/articles/ai-in-excel-but-not-on-the-company-laptop/",
+      "title": "Excel 里能直接问 AI 了，公司电脑不让装",
+      "publishDate": "2026-05-12",
+      "category": "AI 工具与效率",
+      "tags": [
+        "办公自动化",
+        "产品设计"
+      ],
+      "sourceCharacters": 1711,
+      "markdownCharacters": 1759,
+      "caseNamesGeneralized": true,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-when-the-system-lets-users-pick-the-model",
+      "source": "https://yexinai.com/articles/when-the-system-lets-users-pick-the-model/",
+      "title": "系统让用户选模型，产品经理还要不要替用户选",
+      "publishDate": "2026-05-09",
+      "category": "AI 产品设计",
+      "tags": [
+        "模型选型",
+        "产品设计"
+      ],
+      "sourceCharacters": 1574,
+      "markdownCharacters": 1608,
+      "caseNamesGeneralized": true,
+      "headingCount": 6,
+      "images": 0
+    },
+    {
+      "slug": "yexin-one-agent-per-task-we-already-did-that",
+      "source": "https://yexinai.com/articles/one-agent-per-task-we-already-did-that/",
+      "title": "每个任务一个 Agent，我最担心的是出错难查",
+      "publishDate": "2026-05-07",
+      "category": "AI 工作流与应用部署",
+      "tags": [
+        "Agent",
+        "内容生产"
+      ],
+      "sourceCharacters": 1546,
+      "markdownCharacters": 1599,
+      "caseNamesGeneralized": false,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-deepseek-v4-and-moving-qa-back-inside",
+      "source": "https://yexinai.com/articles/deepseek-v4-and-moving-qa-back-inside/",
+      "title": "DeepSeek V4 开源以后，我想把内部知识问答搬回内网",
+      "publishDate": "2026-05-03",
+      "category": "知识管理与 RAG",
+      "tags": [
+        "隐私与权限",
+        "知识管理"
+      ],
+      "sourceCharacters": 1682,
+      "markdownCharacters": 1731,
+      "caseNamesGeneralized": true,
+      "headingCount": 8,
+      "images": 0
+    },
+    {
+      "slug": "yexin-a-chat-box-in-the-designers-toolchain",
+      "source": "https://yexinai.com/articles/a-chat-box-in-the-designers-toolchain/",
+      "title": "设计师的工具链里进了一个对话框，我们的设计同事用的是 C4D",
+      "publishDate": "2026-05-01",
+      "category": "生成式视觉实践",
+      "tags": [
+        "图像与视频"
+      ],
+      "sourceCharacters": 1611,
+      "markdownCharacters": 1656,
+      "caseNamesGeneralized": true,
+      "headingCount": 6,
+      "images": 0
+    },
+    {
+      "slug": "yexin-cost-fell-35x-what-i-need-to-recount",
+      "source": "https://yexinai.com/articles/cost-fell-35x-what-i-need-to-recount/",
+      "title": "成本降了三十五倍，文案模块的难处本来就不在钱上",
+      "publishDate": "2026-04-28",
+      "category": "AI 工作流与应用部署",
+      "tags": [
+        "成本与效率",
+        "内容生产"
+      ],
+      "sourceCharacters": 1524,
+      "markdownCharacters": 1575,
+      "caseNamesGeneralized": false,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-what-a-managed-agent-should-remember",
+      "source": "https://yexinai.com/articles/what-a-managed-agent-should-remember/",
+      "title": "托管 Agent 有了记忆，纪要助手最该记住上次的待办",
+      "publishDate": "2026-04-25",
+      "category": "AI 工作流与应用部署",
+      "tags": [
+        "AI 记忆",
+        "办公自动化"
+      ],
+      "sourceCharacters": 1552,
+      "markdownCharacters": 1610,
+      "caseNamesGeneralized": false,
+      "headingCount": 8,
+      "images": 0
+    },
+    {
+      "slug": "yexin-when-chinese-models-passed-in-usage",
+      "source": "https://yexinai.com/articles/when-chinese-models-passed-in-usage/",
+      "title": "国产模型调用量反超那周，我想起了当时选 GPT-4o mini 的理由",
+      "publishDate": "2026-03-30",
+      "category": "模型选型与评测",
+      "tags": [
+        "模型选型",
+        "内容生产"
+      ],
+      "sourceCharacters": 1574,
+      "markdownCharacters": 1621,
+      "caseNamesGeneralized": true,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-cheaper-context-still-split-the-docs",
+      "source": "https://yexinai.com/articles/cheaper-context-still-split-the-docs/",
+      "title": "上下文便宜了，知识库答错旧参数的问题还在",
+      "publishDate": "2026-03-24",
+      "category": "知识管理与 RAG",
+      "tags": [
+        "知识管理"
+      ],
+      "sourceCharacters": 1621,
+      "markdownCharacters": 1676,
+      "caseNamesGeneralized": true,
+      "headingCount": 6,
+      "images": 0
+    },
+    {
+      "slug": "yexin-firered-crop-and-stitch-works-fusion-doesnt",
+      "source": "https://yexinai.com/articles/firered-crop-and-stitch-works-fusion-doesnt/",
+      "title": "小红书那个图像编辑模型，裁剪拼接好用，融合不行",
+      "publishDate": "2026-03-18",
+      "category": "生成式视觉实践",
+      "tags": [
+        "图像与视频",
+        "模型评测"
+      ],
+      "sourceCharacters": 1658,
+      "markdownCharacters": 1700,
+      "caseNamesGeneralized": true,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-what-changed-in-the-product-update",
+      "source": "https://yexinai.com/articles/what-changed-in-the-product-update/",
+      "title": "用 Dify 盯竞品更新，我要的不是又一份摘要",
+      "publishDate": "2026-03-15",
+      "category": "AI 工作流与应用部署",
+      "tags": [
+        "Dify",
+        "竞品分析"
+      ],
+      "sourceCharacters": 2086,
+      "markdownCharacters": 2140,
+      "caseNamesGeneralized": true,
+      "headingCount": 6,
+      "images": 0
+    },
+    {
+      "slug": "yexin-four-words-of-agent-industrialization",
+      "source": "https://yexinai.com/articles/four-words-of-agent-industrialization/",
+      "title": "Agent 工业化的四个词，我觉得说早了",
+      "publishDate": "2026-03-12",
+      "category": "AI 行业观察",
+      "tags": [
+        "Agent"
+      ],
+      "sourceCharacters": 1616,
+      "markdownCharacters": 1672,
+      "caseNamesGeneralized": true,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-stop-treating-llm-as-chatbot",
+      "source": "https://yexinai.com/articles/stop-treating-llm-as-chatbot/",
+      "title": "商品图生成工具 一个对话框都没放",
+      "publishDate": "2026-01-22",
+      "category": "AI 产品设计",
+      "tags": [
+        "产品设计"
+      ],
+      "sourceCharacters": 3466,
+      "markdownCharacters": 3781,
+      "caseNamesGeneralized": true,
+      "headingCount": 7,
+      "images": 0
+    },
+    {
+      "slug": "yexin-notebooklm-deep-guide",
+      "source": "https://yexinai.com/articles/notebooklm-deep-guide/",
+      "title": "我用 NotebookLM 做的三件事，都是为了能回去看原文",
+      "publishDate": "2026-01-22",
+      "category": "知识管理与 RAG",
+      "tags": [
+        "知识管理"
+      ],
+      "sourceCharacters": 2892,
+      "markdownCharacters": 2988,
+      "caseNamesGeneralized": false,
+      "headingCount": 4,
+      "images": 0
+    },
+    {
+      "slug": "yexin-competitive-analysis-2026",
+      "source": "https://yexinai.com/articles/competitive-analysis-2026/",
+      "title": "比完几家商拍工具，那张表没告诉我们要不要自己做",
+      "publishDate": "2026-01-22",
+      "category": "AI 产品设计",
+      "tags": [
+        "竞品分析",
+        "产品设计"
+      ],
+      "sourceCharacters": 2834,
+      "markdownCharacters": 2934,
+      "caseNamesGeneralized": true,
+      "headingCount": 6,
+      "images": 0
+    },
+    {
+      "slug": "yexin-mai-ui-open-source-pm-guide",
+      "source": "https://yexinai.com/articles/mai-ui-open-source-pm-guide/",
+      "title": "MAI-UI 要是能替我报销，先得过这三关",
+      "publishDate": "2026-01-18",
+      "category": "AI 工作流与应用部署",
+      "tags": [
+        "Agent",
+        "隐私与权限"
+      ],
+      "sourceCharacters": 2658,
+      "markdownCharacters": 2732,
+      "caseNamesGeneralized": false,
+      "headingCount": 5,
+      "images": 0
+    },
+    {
+      "slug": "yexin-alibaba-ai-reshuffle-2026",
+      "source": "https://yexinai.com/articles/alibaba-ai-reshuffle-2026/",
+      "title": "用千问点了一次外卖，顺利，然后呢",
+      "publishDate": "2026-01-18",
+      "category": "AI 工作流与应用部署",
+      "tags": [
+        "Agent"
+      ],
+      "sourceCharacters": 3036,
+      "markdownCharacters": 3140,
+      "caseNamesGeneralized": false,
+      "headingCount": 5,
+      "images": 0
+    },
+    {
+      "slug": "yexin-ai-pm-evolution-model-taming",
+      "source": "https://yexinai.com/articles/ai-pm-evolution-model-taming/",
+      "title": "写下“支持智能生成”之前，我得先答三个问题",
+      "publishDate": "2026-01-10",
+      "category": "AI 产品设计",
+      "tags": [
+        "模型评测",
+        "产品设计"
+      ],
+      "sourceCharacters": 3260,
+      "markdownCharacters": 3368,
+      "caseNamesGeneralized": true,
+      "headingCount": 6,
+      "images": 0
+    },
+    {
+      "slug": "yexin-ai-scenario-simulation",
+      "source": "https://yexinai.com/articles/ai-scenario-simulation/",
+      "title": "让 Claude 扮演小红书读者之后，我更想见真人了",
+      "publishDate": "2026-01-01",
+      "category": "AI 产品设计",
+      "tags": [
+        "用户研究"
+      ],
+      "sourceCharacters": 2513,
+      "markdownCharacters": 2553,
+      "caseNamesGeneralized": false,
+      "headingCount": 4,
+      "images": 0
+    },
+    {
+      "slug": "yexin-ai-user-research-5-steps",
+      "source": "https://yexinai.com/articles/ai-user-research-5-steps/",
+      "title": "访谈录音自己整理过一遍，再让 AI 帮忙就知道该防什么",
+      "publishDate": "2025-12-28",
+      "category": "AI 产品设计",
+      "tags": [
+        "用户研究"
+      ],
+      "sourceCharacters": 3235,
+      "markdownCharacters": 3348,
+      "caseNamesGeneralized": true,
+      "headingCount": 5,
+      "images": 0
+    },
+    {
+      "slug": "yexin-should-i-still-use-sd-15",
+      "source": "https://yexinai.com/articles/should-i-still-use-sd-15/",
+      "title": "基座还是 SD 1.5，换模型这笔账我算过",
+      "publishDate": "2025-12-20",
+      "category": "模型选型与评测",
+      "tags": [
+        "模型选型",
+        "成本与效率"
+      ],
+      "sourceCharacters": 2131,
+      "markdownCharacters": 2154,
+      "caseNamesGeneralized": true,
+      "headingCount": 5,
+      "images": 0
+    },
+    {
+      "slug": "yexin-meeting-notes-before-calendar-events",
+      "source": "https://yexinai.com/articles/meeting-notes-before-calendar-events/",
+      "title": "Dify 纪要助手接上飞书日历以后，我先停了一步",
+      "publishDate": "2025-11-15",
+      "category": "AI 工作流与应用部署",
+      "tags": [
+        "Dify",
+        "办公自动化",
+        "产品设计"
+      ],
+      "sourceCharacters": 2057,
+      "markdownCharacters": 2106,
+      "caseNamesGeneralized": false,
+      "headingCount": 6,
+      "images": 0
+    },
+    {
+      "slug": "yexin-leaving-the-laptop-at-home",
+      "source": "https://yexinai.com/articles/leaving-the-laptop-at-home/",
+      "title": "这次出去一周，没带电脑",
+      "publishDate": "2025-10-07",
+      "category": "个人思考",
+      "tags": [
+        "生活与体验",
+        "学习成长"
+      ],
+      "sourceCharacters": 940,
+      "markdownCharacters": 977,
+      "caseNamesGeneralized": false,
+      "headingCount": 5,
+      "images": 0
+    },
+    {
+      "slug": "yexin-who-takes-the-blame-when-ai-gets-it-wrong",
+      "source": "https://yexinai.com/articles/who-takes-the-blame-when-ai-gets-it-wrong/",
+      "title": "说 AI 会取代产品经理的那篇文章，漏了一个问题",
+      "publishDate": "2025-07-13",
+      "category": "个人思考",
+      "tags": [
+        "学习成长",
+        "隐私与权限"
+      ],
+      "sourceCharacters": 1019,
+      "markdownCharacters": 1061,
+      "caseNamesGeneralized": false,
+      "headingCount": 6,
+      "images": 0
+    },
+    {
+      "slug": "yexin-the-document-was-there-but-the-answer-was-wrong",
+      "source": "https://yexinai.com/articles/the-document-was-there-but-the-answer-was-wrong/",
+      "title": "PRD 放进 Dify 了，答的还是不对",
+      "publishDate": "2025-05-25",
+      "category": "知识管理与 RAG",
+      "tags": [
+        "Dify",
+        "知识管理"
+      ],
+      "sourceCharacters": 2116,
+      "markdownCharacters": 2167,
+      "caseNamesGeneralized": false,
+      "headingCount": 6,
+      "images": 0
+    },
+    {
+      "slug": "yexin-logging-in-to-animal-crossing-every-day",
+      "source": "https://yexinai.com/articles/logging-in-to-animal-crossing-every-day/",
+      "title": "动物森友会，每天上线看看就走",
+      "publishDate": "2025-03-16",
+      "category": "个人思考",
+      "tags": [
+        "生活与体验"
+      ],
+      "sourceCharacters": 1007,
+      "markdownCharacters": 1058,
+      "caseNamesGeneralized": true,
+      "headingCount": 6,
+      "images": 0
+    }
+  ],
+  "images": {
+    "https://yexinai.com/articles/img/1d17e52d1c00.png": {
+      "local": "/assets/uploads/yexin/df95047d698d9813.png",
+      "bytes": 170987,
+      "sha256": "bde350cabf14e4e8419c5ebdf9f9a80db359b1f5c6b6aabc240c1df30274eef9",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/404673001891.webp": {
+      "local": "/assets/uploads/yexin/ab45a352f2410360.webp",
+      "bytes": 154084,
+      "sha256": "ba579e3a69a54c78c6f35599b68c9fc64997ace922c7ba3a70471fb36e08d67a",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/b11dabd87e89.png": {
+      "local": "/assets/uploads/yexin/763129f1ed470495.png",
+      "bytes": 159594,
+      "sha256": "54632e0746a48ae83f866b7b3dc72afbd47609457e073e64a558d09a71f376ed",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/b36d21f11d28.png": {
+      "local": "/assets/uploads/yexin/40603d134c5112d4.png",
+      "bytes": 292691,
+      "sha256": "f8b67a55b01c113fb58b08ae599da22733a9759dcada066b2cfeb3a5116b6d86",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-a-chat-box-in-the-designers-toolchain.webp": {
+      "local": "/assets/uploads/yexin/4c4c21783670ded2.webp",
+      "bytes": 157581,
+      "sha256": "58785d443ef03568f6ca8c3801fa7e97bdf71975440927be3eee115ad73fd3d5",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-a-small-tool-for-my-family.webp": {
+      "local": "/assets/uploads/yexin/e3ffb0d2a5c9dcb9.webp",
+      "bytes": 118022,
+      "sha256": "219bf51ba6178f4dc518a9d18880568b197e71745af1c4d9b7a7bab562aa1b93",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-ads-in-the-chat-box.webp": {
+      "local": "/assets/uploads/yexin/401376df2fd4aa7d.webp",
+      "bytes": 136573,
+      "sha256": "89c868e2f48b612bed95df6bf463e2a382f99787017f1569593d9ce1feba570c",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-agents-in-photoshop-and-why-smart-photo-exists.webp": {
+      "local": "/assets/uploads/yexin/6bac29ad1b0dff7d.webp",
+      "bytes": 140678,
+      "sha256": "f9e7d2ec1173833f555bb8a7b75fbdc2babdde2a630571369b962038d3d85615",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-ai-in-excel-but-not-on-the-company-laptop.webp": {
+      "local": "/assets/uploads/yexin/cd15ed4bacfb47a2.webp",
+      "bytes": 129104,
+      "sha256": "81b60303a50c23d84ff94bb7c25fb158d7e739d1bfd966baf7db02884a81a8f8",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-ai-pm-evolution-model-taming.webp": {
+      "local": "/assets/uploads/yexin/830d323b126da8fc.webp",
+      "bytes": 102427,
+      "sha256": "d35e2351484da80f13efba7c39176be4cdde81ab301f783faa91e9d85a1c188c",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-ai-scenario-simulation.webp": {
+      "local": "/assets/uploads/yexin/8e4b9871ffc04c47.webp",
+      "bytes": 145983,
+      "sha256": "7cf49a19b2facdd91ffdd81bcab34828f37b75ad77ed35658fbcbf335686d990",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-ai-user-research-5-steps.webp": {
+      "local": "/assets/uploads/yexin/998c5628dfbded57.webp",
+      "bytes": 75289,
+      "sha256": "ecd62718c9a462f5a8146184be0674be6080b6101e6b0044ff10cb1309b669bc",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-alibaba-ai-reshuffle-2026.webp": {
+      "local": "/assets/uploads/yexin/ec189051f7ec3b1b.webp",
+      "bytes": 111829,
+      "sha256": "ba7b463a269ae68b15f2b51afda75fc52354084c4988dac7825b7ce43f6e4a42",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-ants-climb-a-tree-classification.webp": {
+      "local": "/assets/uploads/yexin/d1e2f85a2061d8c6.webp",
+      "bytes": 108653,
+      "sha256": "4cd90803c30741325121fe2d8ef164ee5cedc46237e7e7b23234c4826bb80dfd",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-apple-labels-siri-beta.webp": {
+      "local": "/assets/uploads/yexin/f6db5590bc60a767.webp",
+      "bytes": 151140,
+      "sha256": "6f088610fb44f24138dc3fe7814627bf9859928861e8cd86725835754700bb8c",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-astra-rollout-chaos-and-the-apology.webp": {
+      "local": "/assets/uploads/yexin/54b55026c21201cc.webp",
+      "bytes": 129825,
+      "sha256": "a5456712fb2097947d5b9ac40e2f665679ad8439dbf1c8312b4a9c698cccb1dc",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-cheap-and-small-becoming-default.webp": {
+      "local": "/assets/uploads/yexin/9c9d8dc176ec618c.webp",
+      "bytes": 162093,
+      "sha256": "e74a86bf90db6fd835057e2cd1bf07d73878a194fed9ca3074d6c0e1864002be",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-cheaper-context-still-split-the-docs.webp": {
+      "local": "/assets/uploads/yexin/7749ad5aef2c84c3.webp",
+      "bytes": 158631,
+      "sha256": "3076eb54121c9f813087f1c2610b2dc786d61de061f0d132bc2752ddd80a674d",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-claude-in-chrome-first-real-task.webp": {
+      "local": "/assets/uploads/yexin/624d0cb43bdbc447.webp",
+      "bytes": 130790,
+      "sha256": "ed0191a39d7fd0b35667e62c274638f47593f3e225f2ec59dfe0355f925982a3",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-commerce-agents-beyond-the-demo.webp": {
+      "local": "/assets/uploads/yexin/2e7b098bbc65415d.webp",
+      "bytes": 69041,
+      "sha256": "e7e9b6be1ba879cf106e7c212ecadcf7d4970ba8097649962498bcf8c32f43da",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-competitive-analysis-2026.webp": {
+      "local": "/assets/uploads/yexin/eb5f7cbda9f1f709.webp",
+      "bytes": 107652,
+      "sha256": "aed07f8290841fe277ab6a54a04b5f1fabbd71d4aedbdee242b9053719bff592",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-cost-fell-35x-what-i-need-to-recount.webp": {
+      "local": "/assets/uploads/yexin/ebdc07e9fcfed75f.webp",
+      "bytes": 156405,
+      "sha256": "8ad65d508aa9b30dee9b64d22dec7aa428b123374cbc142a058402bcf8063d44",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-cross-app-work-what-i-would-hand-over-first.webp": {
+      "local": "/assets/uploads/yexin/2494bb35f565ebc3.webp",
+      "bytes": 139721,
+      "sha256": "ff24fb64fa3c274af4fb998b78fd7f320afed2d40d9c7b307453d1e698e80adc",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-cursor-this-summer-and-whether-i-switch.webp": {
+      "local": "/assets/uploads/yexin/cdaf2a1939726773.webp",
+      "bytes": 140960,
+      "sha256": "a58a79c8772561e46039c329cfd77da89f65997c635a9ce094f3e650512c0e3b",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-deepseek-v4-and-moving-qa-back-inside.webp": {
+      "local": "/assets/uploads/yexin/56a3ed8aa0d584ac.webp",
+      "bytes": 139414,
+      "sha256": "a69e89ac43e116fa6f7b4b5b3f286857381d9fa437f22f7618cd117c826d4bbf",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-family-health-profile-ownership.webp": {
+      "local": "/assets/uploads/yexin/0f215786141c5719.webp",
+      "bytes": 90980,
+      "sha256": "6a07da0cd1b45a6feddbfd7adcdc38986e90560abea11edebe6eee24e4c3468f",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-family-meal-constraints.webp": {
+      "local": "/assets/uploads/yexin/5fa349d24db0ed32.webp",
+      "bytes": 129632,
+      "sha256": "e36369db304320d81129d54bfc4e63341c8297e7dc23760155eed6d65509fc12",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-firered-crop-and-stitch-works-fusion-doesnt.webp": {
+      "local": "/assets/uploads/yexin/f7f47158635eab10.webp",
+      "bytes": 144982,
+      "sha256": "bf1dd1093a213bc466e7ed637e87677daebab7ca26ba4193bb59a7f9f94160c9",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-four-words-of-agent-industrialization.webp": {
+      "local": "/assets/uploads/yexin/2fb91170202bb457.webp",
+      "bytes": 152414,
+      "sha256": "d948de67fac935e013cbe57034e6d4f11ea869abffadefcb7c30a29e3adf9290",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-interrupting-a-voice-and-the-bar-screen.webp": {
+      "local": "/assets/uploads/yexin/87319d164c442083.webp",
+      "bytes": 141514,
+      "sha256": "5a4378c490b407a62e205e68f75dada035ace2a87ca84d2149840e1e181ea37d",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-iris-and-the-search-step-my-agent-doesnt-have.webp": {
+      "local": "/assets/uploads/yexin/14f672c7efd83aa7.webp",
+      "bytes": 166165,
+      "sha256": "46ba91120d7a9ecb568935308370a1b03d74282903920e247e8e448d888f126e",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-it-remembered-my-preferences-and-got-one-wrong.webp": {
+      "local": "/assets/uploads/yexin/61a7199dd0e797cd.webp",
+      "bytes": 146819,
+      "sha256": "771cd43751fa88dc43333f9e94212824de32518c2f01a02e75f5b0e2c2fd3811",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-keeping-qwen-ime-polish-on.webp": {
+      "local": "/assets/uploads/yexin/3ec1d31e045533ef.webp",
+      "bytes": 136742,
+      "sha256": "180752124738a5438c08b66fc508e17d2623e91cefc9f84a0d192962fea6ba50",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-leaving-the-laptop-at-home.webp": {
+      "local": "/assets/uploads/yexin/79adffe1f1e64824.webp",
+      "bytes": 103304,
+      "sha256": "37732a4d1fdbfa2853f6f2b2ed253657d9a046660f8c7e6119ef1937e80d8487",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-letting-codex-do-my-expense-report.webp": {
+      "local": "/assets/uploads/yexin/7977703c74b12322.webp",
+      "bytes": 142064,
+      "sha256": "2a6126aba2a8c60327964ffa0f152f7d76a4307a7d134259075a7f603ef53df7",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-logging-in-to-animal-crossing-every-day.webp": {
+      "local": "/assets/uploads/yexin/a55cc50675acd495.webp",
+      "bytes": 119475,
+      "sha256": "b582b4501c602a82746fb2fd3b74817a9bae3a6721f71017985ddc3a3e1ea9b0",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-mai-ui-open-source-pm-guide.webp": {
+      "local": "/assets/uploads/yexin/b72aef1a85f3fcbb.webp",
+      "bytes": 91486,
+      "sha256": "af6f0a9db4a9698c638414107abf770a9d27e5667538cc2a57266def6d20dcc3",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-meeting-notes-before-calendar-events.webp": {
+      "local": "/assets/uploads/yexin/02dcb9f63d5c8181.webp",
+      "bytes": 97926,
+      "sha256": "b33e6b851f97539b72e7b669c5ac5f4ccae1024ae58135aa9307e3d1a7bfc38f",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-membership-expiry-existing-meals.webp": {
+      "local": "/assets/uploads/yexin/4672b399ef1e0f30.webp",
+      "bytes": 115850,
+      "sha256": "1feb389a1b7a270e02c287621845896444a943d4938ceaacd033e6f02534694c",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-memory-you-can-edit-line-by-line.webp": {
+      "local": "/assets/uploads/yexin/ebf0068e4f4fb6a7.webp",
+      "bytes": 133240,
+      "sha256": "14648bd71f877f92fbebb3dc964a70d5ab21133090ffc0112f3a4b8c63695ca9",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-nano-banana-2-better-per-image-worse-per-batch.webp": {
+      "local": "/assets/uploads/yexin/65e84d9567aa7752.webp",
+      "bytes": 144262,
+      "sha256": "3d75a7d036c0408fe9a1e5e5e721c5d54bbaa6e687bfddae8d934b8cee73aa0b",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-notebooklm-citations-now-point-to-the-paragraph.webp": {
+      "local": "/assets/uploads/yexin/d17a8efed2397442.webp",
+      "bytes": 139305,
+      "sha256": "11087bd6f9fae324b907cb253422afc45e4ed3cc931bdfd50882008926741db9",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-notebooklm-deep-guide.webp": {
+      "local": "/assets/uploads/yexin/3a927eff6abb4f7b.webp",
+      "bytes": 114896,
+      "sha256": "dff8fe2de8f22a41bec48537df562fde9b62c5bec348fefa300f2711dd1f3eaf",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-nutritionist-edit-user-adoption.webp": {
+      "local": "/assets/uploads/yexin/81d92fe7ccd31c4d.webp",
+      "bytes": 105120,
+      "sha256": "e63d35ae37e92225fdbc194cc6dfe3df31a050a70887a97b4b042b00e708f0e5",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-nutritionist-service-delivery.webp": {
+      "local": "/assets/uploads/yexin/afcade2725c8b47b.webp",
+      "bytes": 90425,
+      "sha256": "8a8f5187877d83cbfae747a0f6efce539bfccb54465a5e56b60c899fd0371ebc",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-one-agent-per-task-we-already-did-that.webp": {
+      "local": "/assets/uploads/yexin/dce9108ff3c52a4e.webp",
+      "bytes": 160543,
+      "sha256": "9778edd5fc75ebdf07314e488dcbea8e2bfc9706cdb3cf05b1f18fe2df82ea6a",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-one-sentence-to-a-design-file.webp": {
+      "local": "/assets/uploads/yexin/14db28343febf212.webp",
+      "bytes": 136737,
+      "sha256": "1082230cdaa324ddd5cb1d8ddf7112ae996aa6106b9e8ae304c67f934915beab",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-one-sentence-video-edit-changes-the-whole-clip.webp": {
+      "local": "/assets/uploads/yexin/b76173eb7a394323.webp",
+      "bytes": 127674,
+      "sha256": "49768de683dbc28e359ed679f55efb922ef714d86fbfdf2da76af2d155b12e71",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-price-war-and-what-i-still-pay-for.webp": {
+      "local": "/assets/uploads/yexin/598b06ad24ccaddc.webp",
+      "bytes": 146111,
+      "sha256": "1ba20e4fc40a3a9098c46b54d96b03c343695a1e92ed52bd5f9d13256bbcceab",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-qwen-image-3-is-real-but-i-cant-edit-it.webp": {
+      "local": "/assets/uploads/yexin/ffa4d40682f99fc6.webp",
+      "bytes": 133679,
+      "sha256": "96f9a18fd0db9c3ba8b2443b8865e2384d4bb40fbf5012be804580e01b5b3113",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-qwen-ui-agent-clicked-the-wrong-button.webp": {
+      "local": "/assets/uploads/yexin/5c7d1c024a92bc2d.webp",
+      "bytes": 129710,
+      "sha256": "a4d271670cae019e703984dba9ad9e60aae4d7e4e679a41800f4d94b77b72b5e",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-rationing-claude-code-after-the-quota.webp": {
+      "local": "/assets/uploads/yexin/1dbd58cb1cc1563a.webp",
+      "bytes": 155419,
+      "sha256": "b2ea249c6db6756bc03a906d140f6592088ae7ffdeeba957cdda4094b023207e",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-realtime-translation-and-the-listing-pipeline.webp": {
+      "local": "/assets/uploads/yexin/08ec2fa84a38f291.webp",
+      "bytes": 151640,
+      "sha256": "ffe36c6a5b4f3cfbba1fd5ce02a1e8dae1f1a9a20d56ef700456b9e801fea893",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-record-once-become-a-skill-rules-or-actions.webp": {
+      "local": "/assets/uploads/yexin/de70d56a9f539b25.webp",
+      "bytes": 141180,
+      "sha256": "2050939e522111ea410a41a5d78e30006b89c63a9f297a105850558b849dbf33",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-scheduled-tasks-became-standard.webp": {
+      "local": "/assets/uploads/yexin/8f6f95aea21cb41e.webp",
+      "bytes": 145373,
+      "sha256": "50d1c5e81230271452bb5160846ff596c498b07e8378fea7f0a0bd09d827b900",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-sharing-credentials-with-agents.webp": {
+      "local": "/assets/uploads/yexin/d0480bd0a8465b46.webp",
+      "bytes": 164207,
+      "sha256": "d8f3f7d2ae5830b458b912f03bae8d974a04e5c6348775c05102a732a6375e35",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-shopping-agents-back-on-amazon-who-sees-the-image.webp": {
+      "local": "/assets/uploads/yexin/cf9fbb33be137168.webp",
+      "bytes": 136518,
+      "sha256": "b2093d450473c20e3708f294fdc7a936a2eb28789e35564a72864f7fee03e964",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-should-i-still-use-sd-15.webp": {
+      "local": "/assets/uploads/yexin/ebbed9f5e1898763.webp",
+      "bytes": 47028,
+      "sha256": "95d568e1db5297b566929de196cf81ea0fc89c517f3d1fd98108b85dcb6afb6d",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-steelman-prompt-on-my-own-question.webp": {
+      "local": "/assets/uploads/yexin/af3977d2f49cd27e.webp",
+      "bytes": 107982,
+      "sha256": "b8e5f401143fb113aa4a00d01462e56e1d68991f26851d780cdb5aa26dd91cbb",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-stop-treating-llm-as-chatbot.webp": {
+      "local": "/assets/uploads/yexin/0d02f02b32aa5305.webp",
+      "bytes": 70087,
+      "sha256": "5adfeeb5e4791431d9ce951f9b4c97c9a0d0af251f9e838a5d9f1291de36ac0c",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-the-copyright-bill-and-our-product-images.webp": {
+      "local": "/assets/uploads/yexin/f3e2cdb22df9ddf9.webp",
+      "bytes": 151504,
+      "sha256": "cd4cae378e554730c7cb5df43d60dc7ff9e3832d357594b8d0091c1c8f6d30e9",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-the-document-was-there-but-the-answer-was-wrong.webp": {
+      "local": "/assets/uploads/yexin/b116afa687ea7b9c.webp",
+      "bytes": 153219,
+      "sha256": "45c0f657828dc4950530d708ce64900c4220239fa24fe98ac8263d596fc870c1",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-the-line-i-drew-after-the-miit-notice.webp": {
+      "local": "/assets/uploads/yexin/2180d1a233a789b7.webp",
+      "bytes": 138525,
+      "sha256": "15d573e551b0cac0cbbd33f8b94a5de2b26c285e3987cfee786f20abb489448d",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-two-trillion-open-weights-and-me.webp": {
+      "local": "/assets/uploads/yexin/46b82ced8ccc5a9d.webp",
+      "bytes": 134903,
+      "sha256": "104ce3118f7e0c860cfcae475456cc3fd26e9cd050066f4f5dc3e9a0a736b4e1",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-two-weeks-of-releases-what-changed-in-my-toolchain.webp": {
+      "local": "/assets/uploads/yexin/5fb48ce9abd02574.webp",
+      "bytes": 139081,
+      "sha256": "c6358212cf469fa54b77386b02e0db84e9deb4a3611da46b73135ff8448dc661",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-what-a-managed-agent-should-remember.webp": {
+      "local": "/assets/uploads/yexin/f4adf1f70f4a6458.webp",
+      "bytes": 149290,
+      "sha256": "ef6e1d4d4e0398140625a30faf3725216b1a44052ffcbae8e004dc6a73f583fa",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-what-changed-in-the-product-update.webp": {
+      "local": "/assets/uploads/yexin/88a88fd8abc9e54c.webp",
+      "bytes": 100116,
+      "sha256": "719bc9d3882554a323153187e2329556e885c3510ef4f5a51fb0042917ce719d",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-what-ecommerce-asset-agents-actually-skip.webp": {
+      "local": "/assets/uploads/yexin/04e71a0895efd3be.webp",
+      "bytes": 164242,
+      "sha256": "65beaff3a2239eefbc5b9fc063aa4550b90a7ae48ff89675e225336ec3df7adb",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-what-is-left-for-a-junior-pm.webp": {
+      "local": "/assets/uploads/yexin/850e876c83329321.webp",
+      "bytes": 138402,
+      "sha256": "f13420f99dce4e1207a80aa78aad2c62c1281a5647ba902ad85d3105e70b57e5",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-what-practice-remains-with-ai.webp": {
+      "local": "/assets/uploads/yexin/341ffd72c84fc146.webp",
+      "bytes": 82407,
+      "sha256": "b2c00216388f2085c1f3b929cd4a6d1a2dfeab9b0a7bd562f1331afd2d1f5951",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-when-ai-explains-it-too-clearly.webp": {
+      "local": "/assets/uploads/yexin/ae8157e1d86a8d97.webp",
+      "bytes": 103284,
+      "sha256": "d413d63536b56581ac5cef0bba81351f6bc3010ddc04f57fe3a6ef8b2c237410",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-when-ai-should-stay-quiet.webp": {
+      "local": "/assets/uploads/yexin/33e040d5fd5f88a9.webp",
+      "bytes": 93161,
+      "sha256": "c84d0d4a661ae11d0ad13b563573e13a7dc118ea2fe89efd838dc10e53adbbf4",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-when-chinese-models-passed-in-usage.webp": {
+      "local": "/assets/uploads/yexin/de53902c0d60b21e.webp",
+      "bytes": 159269,
+      "sha256": "0163caebbe0a766cf67c5fdd06278e7d832e6c5d776446a57f909bdee7b7f290",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-when-interfaces-are-generated-live.webp": {
+      "local": "/assets/uploads/yexin/07d4de539d95c2c3.webp",
+      "bytes": 132264,
+      "sha256": "8f32e76799695c51373b08be2fd4601bc5923ab118ab1d3c0601f3506c6a6926",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-when-the-system-lets-users-pick-the-model.webp": {
+      "local": "/assets/uploads/yexin/029d073b57e5839c.webp",
+      "bytes": 151804,
+      "sha256": "49a48bc3e0f3d3a3b745d6c1235e6bd0381bbb88757ed2ca1cb9a1354f960974",
+      "included": false
+    },
+    "https://yexinai.com/articles/img/cover-who-takes-the-blame-when-ai-gets-it-wrong.webp": {
+      "local": "/assets/uploads/yexin/e0c5d6cd8e416bd0.webp",
+      "bytes": 106839,
+      "sha256": "580f6d0059704f6f53ee5a111a3f9ce6db54038239146f9233773dca91d883d0",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/cover-would-i-give-it-my-medical-records.webp": {
+      "local": "/assets/uploads/yexin/e3245b2cf610724b.webp",
+      "bytes": 133521,
+      "sha256": "62e4e80b7ee629b66f8b2d524e2aee20e3ca51e4afad6bbab98ee24ce39275fd",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/e3b2418a1005.png": {
+      "local": "/assets/uploads/yexin/8af738db8de5443b.png",
+      "bytes": 166641,
+      "sha256": "e92ee9d3dcb085395bc7bcd1a349ff85e94659166dbf392d496bd2f5f8daf0a2",
+      "included": true
+    },
+    "https://yexinai.com/articles/img/f037c8fdfd16.png": {
+      "local": "/assets/uploads/yexin/95925bbcc439d976.png",
+      "bytes": 210143,
+      "sha256": "20f0d5e428743fce72384d44d6a93ffbaf24d8bd98dff3c497c54132bdb9257b",
+      "included": true
+    }
+  },
+  "categories": {
+    "AI 产品设计": 21,
+    "AI 工作流与应用部署": 13,
+    "模型选型与评测": 5,
+    "个人思考": 7,
+    "生成式视觉实践": 8,
+    "AI 工具与效率": 8,
+    "Vibe Coding 实践": 4,
+    "AI 行业观察": 2,
+    "知识管理与 RAG": 5
+  },
+  "existingContentUntouched": true,
+  "coverPolicy": "涉及项目实名概括化的案例，封面替换为通用主题插画；不修改正文的图表和引用截图。",
+  "publishedMedia": 46,
+  "verification": {
+    "articles": 73,
+    "sourceTextMatches": true,
+    "headingsTablesAndImageCountsMatch": true,
+    "originalPublishDatesPreserved": true,
+    "caseNamesGeneralized": true
+  },
+  "futureEditorialPlan": {
+    "timezone": "Asia/Shanghai",
+    "status": "选题计划，不是已发布记录，也不触发自动发布",
+    "cadence": "每周两篇，周一实践复盘、周四行业观察或个人思考；热点不足时使用经验型选题",
+    "existingDates": "保留原站真实发布日期，不改为导入时间",
+    "proposed": [
+      {
+        "date": "2026-12-10",
+        "topic": "工具调用与 MCP：从听懂到接通一个可验证任务",
+        "type": "个人思考"
+      },
+      {
+        "date": "2026-12-14",
+        "topic": "模型评测工作台：怎样让评分规则能被复查",
+        "type": "实践复盘"
+      },
+      {
+        "date": "2026-12-17",
+        "topic": "AI 记忆该保留什么：过时项目和长期偏好的边界",
+        "type": "行业观察"
+      },
+      {
+        "date": "2026-12-21",
+        "topic": "碎片笔记原型：AI 复盘怎样回到原始记录",
+        "type": "实践复盘"
+      },
+      {
+        "date": "2026-12-24",
+        "topic": "多个 Agent 分工以后，错误应该怎样追溯",
+        "type": "行业观察"
+      },
+      {
+        "date": "2026-12-28",
+        "topic": "销售协作助手：从资料输入到人工确认的流程设计",
+        "type": "实践复盘"
+      },
+      {
+        "date": "2026-12-31",
+        "topic": "这一年哪些工作交给了 AI，哪些判断仍需要自己做",
+        "type": "个人思考"
+      }
+    ]
+  },
+  "tagPolicy": "将近义、过细标签归并为17个跨文章主题，支持组合筛选；具体模型、工具与机制仍可全文搜索。",
+  "tags": [
+    "Agent",
+    "Dify",
+    "模型选型",
+    "模型评测",
+    "AI 编程",
+    "产品设计",
+    "用户研究",
+    "知识管理",
+    "隐私与权限",
+    "AI 记忆",
+    "内容生产",
+    "图像与视频",
+    "办公自动化",
+    "竞品分析",
+    "成本与效率",
+    "学习成长",
+    "生活与体验"
+  ]
+}

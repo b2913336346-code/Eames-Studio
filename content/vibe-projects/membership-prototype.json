@@ -27,7 +27,7 @@
   "publishDate": "",
   "updatedDate": "2026-12-07",
   "featured": false,
-  "sortOrder": 9,
+  "sortOrder": 16,
   "developmentProcess": {
     "idea": "权益内容较多时，用户需要快速理解包含哪些服务、如何查看详情，因此以信息分组和清晰入口为重点进行界面练习。",
     "productDesign": "围绕分类、服务卡片、详情和账户状态组织导航，通过展开和弹层逐层呈现信息。",

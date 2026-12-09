@@ -28,7 +28,7 @@
   "publishDate": "",
   "updatedDate": "2026-12-07",
   "featured": false,
-  "sortOrder": 7,
+  "sortOrder": 11,
   "developmentProcess": {
     "idea": "现场活动需要同时关注顺序、时间和规则，单独查看多个文档容易遗漏，因此将主持信息整理为同一工作区。",
     "productDesign": "提供现场主持、辩题与名单和规则手册三个视图。当前环节显示剩余时间、操作按钮与提示，现场记录可按归属和类型整理。",

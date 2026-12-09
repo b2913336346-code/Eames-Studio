@@ -30,7 +30,7 @@
   "publishDate": "",
   "updatedDate": "2026-12-08",
   "featured": false,
-  "sortOrder": 3.4,
+  "sortOrder": 6,
   "developmentProcess": {
     "idea": "把分散在招聘、人才储备、审批和员工管理中的信息汇集到一个工作台，让人事负责人先看见需要判断和跟进的事项。",
     "productDesign": "以今日总览作为入口，通过组织地图、待办审批、人才库和招聘流程连接日常工作。AI 同事负责展示建议与依据，使用者在待办中确认或驳回；薪酬、绩效和培训作为员工管理模块展开。",

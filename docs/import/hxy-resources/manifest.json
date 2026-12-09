@@ -120,5 +120,43 @@
       ]
     }
   ],
-  "coverMediaPolicy": "按用户要求保存的公开图片，仅本地审核预览；保留内部来源记录，未认定未附许可项目可公开再分发。"
+  "coverMediaPolicy": "按用户要求保存的公开图片，仅本地审核预览；保留内部来源记录，未认定未附许可项目可公开再分发。",
+  "presentationOrder": {
+    "date": "2026-12-09",
+    "criteria": [
+      "功能与实现信息完整",
+      "界面展示清楚",
+      "有可检查的交互或源码依据",
+      "题材差异化"
+    ],
+    "order": [
+      "model-evaluation",
+      "reference-hxy-quicknote",
+      "video-workflow",
+      "reference-hxy-postpilot",
+      "reference-hxy-tango",
+      "shijian-notes",
+      "pally-hr",
+      "android-chat",
+      "ai-sales-assistant",
+      "reference-hxy-call-home",
+      "reference-hxy-framepop",
+      "debate-assistant",
+      "yingji",
+      "linkmind",
+      "design-community",
+      "eames-book",
+      "membership-prototype",
+      "calculator-playground"
+    ],
+    "featured": [
+      "model-evaluation",
+      "reference-hxy-quicknote",
+      "video-workflow",
+      "reference-hxy-postpilot",
+      "reference-hxy-tango",
+      "shijian-notes"
+    ],
+    "note": "排序只表达展示优先级，不代表所有软件已在本机安装或运行；草稿保持草稿，隐藏项不恢复。"
+  }
 }

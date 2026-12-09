@@ -28,7 +28,7 @@
   "publishDate": "",
   "updatedDate": "2026-12-07",
   "featured": false,
-  "sortOrder": 8,
+  "sortOrder": 14,
   "developmentProcess": {
     "idea": "围绕设计作品的发现、浏览与收藏，探索移动端内容社区的信息组织方式。",
     "productDesign": "从分类列表进入作品详情，再衔接作者、关注、收藏与个人空间，保持移动端导航和滚动区域清晰。",

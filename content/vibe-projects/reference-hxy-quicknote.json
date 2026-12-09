@@ -39,8 +39,8 @@
   "createdDate": "",
   "publishDate": "",
   "updatedDate": "",
-  "featured": false,
-  "sortOrder": 24,
+  "featured": true,
+  "sortOrder": 1,
   "developmentProcess": {
     "idea": "把阅读时的摘录、提问和整理放在同一个入口中，减少在资料、聊天窗口和笔记工具之间复制粘贴的次数。优先保障快速唤起、原生编辑和结果回存。",
     "productDesign": "以便签编辑为中心：划词或框选图片打开分析面板，有用的原文、截图和 AI 结果再存入指定便签。文件夹、附件、置顶窗口与搜索服务于持续补充和回顾，不让高级 AI 功能阻碍基础记录。",

@@ -27,7 +27,7 @@
   "publishDate": "",
   "updatedDate": "2026-12-07",
   "featured": false,
-  "sortOrder": 10,
+  "sortOrder": 17,
   "developmentProcess": {
     "idea": "从边界清楚的小工具开始，实践从页面布局到交互逻辑的完整开发过程。",
     "productDesign": "将结果显示区与按键区域分开，用按钮样式区分数字、运算和辅助操作。",

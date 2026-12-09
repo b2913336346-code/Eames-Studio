@@ -29,8 +29,8 @@
   "createdDate": "",
   "publishDate": "",
   "updatedDate": "",
-  "featured": true,
-  "sortOrder": 3,
+  "featured": false,
+  "sortOrder": 12,
   "developmentProcess": {
     "idea": "### 产品出发点\n\n围绕记录观影经历、整理观影习惯和寻找下一部作品的需求，个人开发 Android 应用，串联作品管理、分类标签、观看状态与影视推荐。",
     "implementation": "### 实现与技术\n\n采用 Kotlin、Jetpack Compose、MVVM、Room 与 Coroutines / Flow，接入 DeepSeek API。个性化推荐前展示本次使用的画像摘要，由用户确认后发起请求。\n\n### 推荐链路\n\n通过影视资料网关读取 TMDB 候选及详情，由模型提供推荐方向和筛选条件，应用在本地完成候选筛选与排序。针对资料获取失败或缺少有效候选的情况提供明确反馈，持续完善网络异常与数据源验证。",

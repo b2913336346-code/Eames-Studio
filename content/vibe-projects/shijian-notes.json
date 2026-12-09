@@ -30,7 +30,7 @@
   "publishDate": "",
   "updatedDate": "2026-12-07",
   "featured": true,
-  "sortOrder": 1,
+  "sortOrder": 5,
   "developmentProcess": {
     "idea": "碎片记录容易累积却难以再次利用，因此把快速输入、内容整理与主动回顾连接起来，让用户能够从已有记录中发现脉络。",
     "productDesign": "规划记录、洞察、复盘和个人空间等页面，覆盖草稿恢复、标签筛选、历史报告与回收站。区分手机导航和桌面工作台布局。",

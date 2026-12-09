@@ -31,7 +31,7 @@
   "publishDate": "",
   "updatedDate": "2026-12-07",
   "featured": false,
-  "sortOrder": 6,
+  "sortOrder": 7,
   "developmentProcess": {
     "idea": "将模型对话能力放入原生移动端界面，关注输入、回复、等待、停止和重试之间的连续体验。",
     "productDesign": "围绕会话列表、聊天内容和输入区域组织操作，支持历史检索、草稿保留与内容复制，使中断后仍能继续对话。",

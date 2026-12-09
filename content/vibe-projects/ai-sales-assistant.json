@@ -26,8 +26,8 @@
   "createdDate": "",
   "publishDate": "",
   "updatedDate": "2026-12-07",
-  "featured": true,
-  "sortOrder": 2,
+  "featured": false,
+  "sortOrder": 8,
   "developmentProcess": {
     "idea": "销售沟通中的信息往往分散在文字、录音和截图中，会后整理与跨角色交接存在重复劳动，因此探索轻量的信息整理助手。",
     "productDesign": "围绕沟通采集、需求分析、资料查询、跟进建议与报告设计连续路径。对缺失或冲突信息保留待核实状态，将生成建议与人工确认分开。",

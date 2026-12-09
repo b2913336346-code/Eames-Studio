@@ -1,8 +1,8 @@
 {
-  "title": "参考｜Framepop · 创意画布",
+  "title": "Framepop · 创意画布",
   "slug": "reference-hxy-framepop",
-  "description": "外部作品 · 作者黄锡源 / HXY。用画布组织创意、镜头和生成结果，为研究多模态素材之间的关系提供参考。",
-  "category": "外部项目参考",
+  "description": "用画布组织创意、镜头和生成结果，为研究多模态素材之间的关系提供参考。",
+  "category": "工作台设计",
   "status": "planned",
   "cover": "/assets/uploads/hxy-reference/framepop.svg",
   "gallery": [],
@@ -24,9 +24,8 @@
   "featured": false,
   "sortOrder": 23,
   "developmentProcess": {},
-  "body": "## 第三方项目参考\n\n原作者：**黄锡源 / HXY（EVAN）**。本条为 EAMES 整理的外部项目参考，不代表本人开发、部署或交付。\n\n用画布组织创意、镜头和生成结果，为研究多模态素材之间的关系提供参考。\n\n## 可参考的设计问题\n\n- 节点画布\n- 分镜组织\n- 素材管理\n\n## 资源与验证范围\n\n未找到公开源码或项目级复用许可；不复制其软件或完整介绍。 本次没有安装模型、配置 API 密钥、连接社媒账号或执行真实业务操作。\n\n[查看原作者项目](https://www.huangxiyuan.net/projects/framepop)",
+  "body": "## 项目概览\n\n本页整理项目公开资料，具体功能尚未在本地完整验证。\n\n用画布组织创意、镜头和生成结果，为研究多模态素材之间的关系提供参考。\n\n## 可参考的设计问题\n\n- 节点画布\n- 分镜组织\n- 素材管理\n\n## 资源与验证范围\n\n未找到公开源码或项目级复用许可；不复制其软件或完整介绍。 本次没有安装模型、配置 API 密钥、连接社媒账号或执行真实业务操作。\n\n[查看项目来源](https://www.huangxiyuan.net/projects/framepop)",
   "tags": [
-    "外部参考",
     "工作台设计"
   ],
   "draft": true,

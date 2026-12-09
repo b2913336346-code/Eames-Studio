@@ -1,18 +1,34 @@
 {
   "title": "QuickNote · macOS AI 便签",
   "slug": "reference-hxy-quicknote",
-  "description": "围绕阅读中的即时提问与笔记回存组织交互，值得关注授权读取、引用回查和写入前确认。",
+  "description": "面向 macOS 的原生 AI 便签，把划词翻译、截图问答、语音转写与知识回存连成一条轻量流程。支持富文本和附件、本地全文与语义检索、带引用的便签问答；通过 Codex / MCP 整理授权笔记，写入前由用户确认。",
   "category": "效率工具",
   "status": "planned",
   "cover": "/assets/uploads/hxy-reference/quicknote.svg",
   "gallery": [],
   "features": [
-    "选区提问",
-    "知识回存",
-    "授权写入"
+    "划词翻译、解释与自定义提问",
+    "截图识图，原图与分析结果分别存入便签",
+    "富文本、清单、表格、附件与文件夹管理",
+    "本地关键词检索与语义检索",
+    "问我的便签：先检索相关片段，再生成带引用回答",
+    "本机语音转写与可选 AI 文字整理",
+    "Codex 账号与自定义模型 API 接入",
+    "MCP 按文件夹授权读取，写入提议确认后应用",
+    "敏感便签过滤、版本检查点与备份恢复"
   ],
-  "aiTools": [],
-  "techStack": [],
+  "aiTools": [
+    "Codex CLI",
+    "SenseVoice"
+  ],
+  "techStack": [
+    "Swift 6",
+    "SwiftUI",
+    "AppKit",
+    "SwiftData",
+    "RTFD",
+    "MCP"
+  ],
   "demoUrl": "",
   "sourceUrl": "",
   "startDate": "",
@@ -23,10 +39,18 @@
   "updatedDate": "",
   "featured": false,
   "sortOrder": 24,
-  "developmentProcess": {},
-  "body": "## 项目概览\n\n本页整理项目公开资料，具体功能尚未在本地完整验证。\n\n围绕阅读中的即时提问与笔记回存组织交互，值得关注授权读取、引用回查和写入前确认。\n\n## 可参考的设计问题\n\n- 选区提问\n- 知识回存\n- 授权写入\n\n## 资源与验证范围\n\n源码仓库公开，但仓库根目录未见项目级 LICENSE；README 只提到部分依赖许可证，不据此认定整个项目可再分发。 本次没有安装模型、配置 API 密钥、连接社媒账号或执行真实业务操作。",
+  "developmentProcess": {
+    "idea": "把阅读时的摘录、提问和整理放在同一个入口中，减少在资料、聊天窗口和笔记工具之间复制粘贴的次数。优先保障快速唤起、原生编辑和结果回存。",
+    "productDesign": "以便签编辑为中心：划词或框选图片打开分析面板，有用的原文、截图和 AI 结果再存入指定便签。文件夹、附件、置顶窗口与搜索服务于持续补充和回顾，不让高级 AI 功能阻碍基础记录。",
+    "aiCollaboration": "文字、图片、语音整理和便签问答可使用各自的模型路由。Codex CLI 提供账号接入；MCP 将授权范围内的检索和读取能力提供给外部会话。新建和追加不是直接落库，而是先生成提议，回到便签中确认后应用。",
+    "implementation": "工程目标为 macOS 14+，使用 Swift 6、SwiftUI 与 AppKit 组合实现原生窗口、快捷键、选区和截图面板。SwiftData 管理便签元数据，富文本正文与附件使用 RTFD 包保存。检索模块包含关键词搜索、本地中文语义索引与混合排序，语音模块接入 sherpa-onnx / SenseVoice。",
+    "result": "已根据工程配置、输入控制器、存储层、检索层与 MCP 服务整理展示内容。仓库还包含笔记持久化、引用问答、MCP 协议、写入提议和流式输出等测试。当前只完成源码阅读与网站内容验证，未在 Windows 上构建或运行 macOS 应用，也未执行仓库测试。"
+  },
+  "body": "## 从捕获到整理\n\n### 阅读时直接提问\n\n选中文字后可翻译、解释或输入自己的问题；遇到图表时框选屏幕，由图片分析面板保留原图并展示结果。原文、截图与 AI 回答可按需存入已有便签或新建便签，方便以后对照材料继续补充。\n\n### 原生编辑与本地保存\n\n便签支持富文本、清单、表格、附件和文件夹。存储实现将元数据与 RTFD 正文包分开管理，正文保存使用原子写入，并在读取时进行兼容性处理，避免仅因读取旧文件就覆盖原文。仓库还实现了版本检查点和备份校验逻辑。\n\n## 找回已有知识\n\n### 搜索与问答分开处理\n\n关键词检索不必等待语义模型加载完成；语义索引使用本机语言能力生成中文向量。问答前先检索证据片段，回答中的引用再映射回便签内容。没有足够证据时给出提示，而不是把一个流畅回答当作已经查到资料。\n\n### 语音先转写，再决定是否整理\n\n语音模块包含本机识别和离线识别路径。转写文字可以继续修改；使用 AI 整理时，处理的是本次转写文本。在线模型处理与本机转写是不同环节，不能将整条流程都描述为完全离线。\n\n## Codex 与 MCP 的权限边界\n\n- 可以按文件夹或便签集限定可读取范围。\n- MCP 服务对读取资格与敏感状态进行检查，权限改变时会使不再有效的提议失效。\n- 写入默认关闭；开启后，新建或追加内容仍需进入提议确认流程。\n- 便签问答只携带本次问题需要的检索片段；使用在线模型时，相关文字或图片会发送到所选服务。\n\n## 技术与验证范围\n\n本条依据实际源码模块整理，未复制应用源码或重新打包安装程序。macOS 原生交互、系统权限、模型账号、语音模型资源与签名构建需要在符合要求的 Mac 上进一步验证。仓库中的测试文件存在，不等于本次已经执行并通过这些测试。",
   "tags": [
-    "效率工具"
+    "效率工具",
+    "知识管理",
+    "MCP"
   ],
   "draft": true,
   "sourceImport": {
@@ -34,6 +58,24 @@
     "author": "黄锡源 / HXY",
     "reviewedDate": "2026-12-09",
     "resourceBoundary": "源码仓库公开，但仓库根目录未见项目级 LICENSE；README 只提到部分依赖许可证，不据此认定整个项目可再分发。",
-    "reviewOnly": true
+    "reviewOnly": true,
+    "sourceReview": {
+      "date": "2026-12-09",
+      "repository": "hxy940219220-collab/QuickNote-IOS",
+      "files": [
+        "PRODUCT.md",
+        "project.yml",
+        "QuickNote/Input/SelectionActionController.swift",
+        "QuickNote/Input/ScreenshotActionController.swift",
+        "QuickNote/Input/DesktopPetVoice.swift",
+        "QuickNote/Storage/NoteDocumentStore.swift",
+        "QuickNote/Storage/NoteRepository.swift",
+        "QuickNote/Search/SemanticIndex.swift",
+        "QuickNote/Search/NoteAskController.swift",
+        "QuickNote/MCP/NoteMCPService.swift",
+        "QuickNote/AI/CodexLocalClient.swift"
+      ],
+      "verification": "源码阅读；未构建 macOS 应用，未运行上游测试"
+    }
   }
 }

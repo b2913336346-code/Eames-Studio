@@ -58,5 +58,18 @@
     "tocDefaultCollapsed": true,
     "licensedImagesVerified": 10,
     "siteRegressionChecks": 18
+  },
+  "quickNoteSourceReview": {
+    "date": "2026-12-09",
+    "modulesReviewed": 11,
+    "expanded": [
+      "卡片简介",
+      "9项核心功能",
+      "技术栈与模型接入",
+      "5段设计与实现说明",
+      "检索、语音和MCP权限边界",
+      "功能封面"
+    ],
+    "upstreamBuildAndTestsRun": false
   }
 }

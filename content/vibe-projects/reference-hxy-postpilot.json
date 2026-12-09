@@ -25,7 +25,7 @@
   "isOngoing": false,
   "createdDate": "",
   "publishDate": "",
-  "updatedDate": "",
+  "updatedDate": "2026-12-09",
   "featured": true,
   "sortOrder": 3,
   "developmentProcess": {},
@@ -33,12 +33,13 @@
   "tags": [
     "工作台设计"
   ],
-  "draft": true,
+  "draft": false,
   "sourceImport": {
     "url": "https://www.huangxiyuan.net/projects/postpilot",
     "author": "黄锡源 / HXY",
     "reviewedDate": "2026-12-09",
     "resourceBoundary": "公开仓库采用 MIT 许可；已下载 10 张仓库内的展示截图，保留版权与许可。",
-    "reviewOnly": true
+    "reviewOnly": false,
+    "approvedForPublication": "2026-12-09"
   }
 }

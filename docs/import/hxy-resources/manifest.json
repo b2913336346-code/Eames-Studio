@@ -158,5 +158,20 @@
       "shijian-notes"
     ],
     "note": "排序只表达展示优先级，不代表所有软件已在本机安装或运行；草稿保持草稿，隐藏项不恢复。"
+  },
+  "publication": {
+    "approvedDate": "2026-12-09",
+    "status": "prepared",
+    "publicVibes": 18,
+    "visibleImported": 5,
+    "excluded": [
+      "claude-signal",
+      "eureka",
+      "hr-studio"
+    ],
+    "standaloneRoutes": [
+      "/vibe-coding/video-workflow/",
+      "/reference/postpilot/"
+    ]
   }
 }

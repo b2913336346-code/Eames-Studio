@@ -81,14 +81,22 @@ export async function build({base=ROOT,out=path.join(base,'dist')}={}){
  const manifestPath=path.join(out,'.generated-pages.json');let previous=[];try{previous=JSON.parse(await fs.readFile(manifestPath,'utf8'));}catch{}
  const pages=new Map([['index.html',home],['thoughts/index.html',listPage('thoughts',thoughts)],['vibe-coding/index.html',listPage('vibe-projects',vibes)],['404.html',shell('页面未找到','这个页面可能已移动或尚未发布。','/404.html','<div class="content-empty"><p class="content-eyebrow">404 / NOT FOUND</p><h1>暂时没有找到这个页面</h1><p>内容可能已撤回，或链接已经变更。</p><a class="content-button" href="/">返回首页 ↗</a></div>')]]);
  for(const [kind,list] of [['thoughts',thoughts],['vibe-projects',vibes]])for(const d of list)pages.set(url(kind,d).slice(1)+'index.html',detailPage(kind,d,list));
- for(const old of previous){if(typeof old==='string'&&!pages.has(old)&&/^(thoughts|vibe-coding)\/[a-z0-9-]+\/index\.html$/.test(old))await fs.unlink(path.join(out,old)).catch(()=>{});}
+ for(const old of previous){if(typeof old==='string'&&!pages.has(old)&&/^(?:(thoughts|vibe-coding)\/[a-z0-9-]+\/index\.html|reference\/postpilot\/index\.html)$/.test(old))await fs.unlink(path.join(out,old)).catch(()=>{});}
+ // Publish licensed standalone demos only when their portfolio entry is public.
+ const licensedDemoRoutes=[];
+ for(const demo of [{slug:'video-workflow',folder:'baida-clip',route:'vibe-coding/video-workflow',presentation:'baida-demo'},{slug:'reference-hxy-postpilot',folder:'hxy/postpilot',route:'reference/postpilot'}]){
+  const entry=vibes.find(d=>d.slug===demo.slug);if(!entry||(demo.presentation&&entry.presentation!==demo.presentation))continue;
+  const source=path.join(ROOT,'previews',demo.folder);pages.set(demo.route+'/index.html',await fs.readFile(path.join(source,'index.html'),'utf8'));
+  await fs.mkdir(path.join(out,demo.route),{recursive:true});await fs.copyFile(path.join(source,'LICENSE.txt'),path.join(out,demo.route,'LICENSE.txt'));
+  if(demo.route.startsWith('reference/'))licensedDemoRoutes.push('/'+demo.route+'/');
+ }
  const archiveItems=sortThoughts([...thoughts.map(d=>({...d,kind:'thoughts'})),...vibes.map(d=>({...d,kind:'vibe-projects'}))]);const years=[...new Set(archiveItems.map(d=>d.publishDate?d.publishDate.slice(0,4):'日期未设置'))];pages.set('archive/index.html',shell('内容归档','按发布时间回顾思考、文章与 Vibe Coding 作品。','/archive/','<div class="content-page-intro"><p class="content-eyebrow">THE ARCHIVE</p><h1>内容归档</h1><p class="content-description">按发布时间，回顾每一次思考与创造。</p></div>'+(years.length?years.map(year=>'<section class="archive-year"><h2>'+year+'</h2><ul>'+archiveItems.filter(d=>year==='日期未设置'?!d.publishDate:d.publishDate?.startsWith(year)).map(d=>'<li><time>'+dateLabel(d.publishDate)+'</time><a href="'+url(d.kind,d)+'">'+esc(d.title)+'</a></li>').join('')+'</ul></section>').join(''):'<div class="content-empty"><h3>记录，始于下一次思考。</h3><p>已发布内容将自动按年份整理在这里。</p></div>')));
  const feed='<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>EAMES · 思考与创造</title><link>https://wenxv.com/</link><description>卜文旭的思考、文章与 AI 创造实践</description><language>zh-cn</language>'+archiveItems.filter(d=>validDate(d.publishDate)).map(d=>'<item><title>'+esc(d.title)+'</title><link>https://wenxv.com'+url(d.kind,d)+'</link><guid isPermaLink="true">https://wenxv.com'+url(d.kind,d)+'</guid><description>'+esc(d.description)+'</description><pubDate>'+new Date(d.publishDate+'T00:00:00+08:00').toUTCString()+'</pubDate></item>').join('')+'</channel></rss>';await fs.writeFile(path.join(out,'feed.xml'),feed);
  for(const [name,body] of pages){await fs.mkdir(path.dirname(path.join(out,name)),{recursive:true});await fs.writeFile(path.join(out,name),body);}
  await fs.writeFile(manifestPath,JSON.stringify([...pages.keys()]));await copyTree(path.join(base,'assets'),path.join(out,'assets'),['uploads']);
  await copyPublishedMedia(base,out,pages);
  for(const name of ['CNAME','.nojekyll','robots.txt'])await fs.copyFile(path.join(base,name),path.join(out,name));
- const routes=['/','/thoughts/','/vibe-coding/','/archive/',...thoughts.map(d=>url('thoughts',d)),...vibes.map(d=>url('vibe-projects',d))];
+ const routes=['/','/thoughts/','/vibe-coding/','/archive/',...licensedDemoRoutes,...thoughts.map(d=>url('thoughts',d)),...vibes.map(d=>url('vibe-projects',d))];
  await fs.writeFile(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+routes.map(r=>'<url><loc>https://wenxv.com'+r+'</loc></url>').join('')+'</urlset>');
  let llms=await fs.readFile(path.join(base,'llms.txt'),'utf8');llms+='\n8. **Vibe Coding**：/vibe-coding/ — AI 创造作品与开发过程。\n9. **思考与文章**：/thoughts/ — AI 产品、技术观察与原创观点。\n';await fs.writeFile(path.join(out,'llms.txt'),llms);
  return {pages:pages.size,projects:projects.length,thoughts:thoughts.length,vibes:vibes.length,out};

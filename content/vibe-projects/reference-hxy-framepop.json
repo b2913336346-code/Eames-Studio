@@ -20,7 +20,7 @@
   "isOngoing": false,
   "createdDate": "",
   "publishDate": "",
-  "updatedDate": "",
+  "updatedDate": "2026-12-09",
   "featured": false,
   "sortOrder": 10,
   "developmentProcess": {},
@@ -28,12 +28,13 @@
   "tags": [
     "工作台设计"
   ],
-  "draft": true,
+  "draft": false,
   "sourceImport": {
     "url": "https://www.huangxiyuan.net/projects/framepop",
     "author": "黄锡源 / HXY",
     "reviewedDate": "2026-12-09",
     "resourceBoundary": "未找到公开源码或项目级复用许可；不复制其软件或完整介绍。",
-    "reviewOnly": true
+    "reviewOnly": false,
+    "approvedForPublication": "2026-12-09"
   }
 }

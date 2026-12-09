@@ -22,7 +22,7 @@
   "isOngoing": false,
   "createdDate": "",
   "publishDate": "",
-  "updatedDate": "",
+  "updatedDate": "2026-12-09",
   "featured": true,
   "sortOrder": 4,
   "developmentProcess": {},
@@ -30,14 +30,15 @@
   "tags": [
     "工作台设计"
   ],
-  "draft": true,
+  "draft": false,
   "sourceImport": {
     "url": "https://www.huangxiyuan.net/projects/tango",
     "author": "黄锡源 / HXY",
     "reviewedDate": "2026-12-09",
     "resourceBoundary": "未找到公开源码或项目级复用许可；仅整理原创简述与出处。",
-    "reviewOnly": true,
+    "reviewOnly": false,
     "previewMediaOnly": true,
-    "mediaReviewDate": "2026-12-09"
+    "mediaReviewDate": "2026-12-09",
+    "approvedForPublication": "2026-12-09"
   }
 }

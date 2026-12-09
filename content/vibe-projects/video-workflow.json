@@ -82,5 +82,6 @@
     ],
     "originalClaimsNotExecuted": true,
     "previewDetailLayout": "baida-original"
-  }
+  },
+  "presentation": "baida-demo"
 }

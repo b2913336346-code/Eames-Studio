@@ -38,7 +38,7 @@
   "isOngoing": false,
   "createdDate": "",
   "publishDate": "",
-  "updatedDate": "",
+  "updatedDate": "2026-12-09",
   "featured": true,
   "sortOrder": 1,
   "developmentProcess": {
@@ -54,13 +54,13 @@
     "知识管理",
     "MCP"
   ],
-  "draft": true,
+  "draft": false,
   "sourceImport": {
     "url": "https://www.huangxiyuan.net/projects/quicknote",
     "author": "黄锡源 / HXY",
     "reviewedDate": "2026-12-09",
     "resourceBoundary": "源码仓库公开，但仓库根目录未见项目级 LICENSE；README 只提到部分依赖许可证，不据此认定整个项目可再分发。",
-    "reviewOnly": true,
+    "reviewOnly": false,
     "sourceReview": {
       "date": "2026-12-09",
       "repository": "hxy940219220-collab/QuickNote-IOS",
@@ -80,6 +80,7 @@
       "verification": "源码阅读；未构建 macOS 应用，未运行上游测试"
     },
     "previewMediaOnly": true,
-    "mediaReviewDate": "2026-12-09"
+    "mediaReviewDate": "2026-12-09",
+    "approvedForPublication": "2026-12-09"
   }
 }

@@ -4,8 +4,10 @@
   "description": "面向 macOS 的原生 AI 便签，把划词翻译、截图问答、语音转写与知识回存连成一条轻量流程。支持富文本和附件、本地全文与语义检索、带引用的便签问答；通过 Codex / MCP 整理授权笔记，写入前由用户确认。",
   "category": "效率工具",
   "status": "planned",
-  "cover": "/assets/uploads/hxy-reference/quicknote.svg",
-  "gallery": [],
+  "cover": "/assets/uploads/hxy-reference/quicknote-screen.webp",
+  "gallery": [
+    "/assets/uploads/hxy-reference/quicknote-note-ask.webp"
+  ],
   "features": [
     "划词翻译、解释与自定义提问",
     "截图识图，原图与分析结果分别存入便签",
@@ -76,6 +78,8 @@
         "QuickNote/AI/CodexLocalClient.swift"
       ],
       "verification": "源码阅读；未构建 macOS 应用，未运行上游测试"
-    }
+    },
+    "previewMediaOnly": true,
+    "mediaReviewDate": "2026-12-09"
   }
 }

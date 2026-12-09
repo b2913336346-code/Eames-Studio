@@ -4,8 +4,10 @@
   "description": "将竞品研究、商品文案和视觉交付放进协作式会话，是观察多角色交接和产物管理的一个参考。",
   "category": "工作台设计",
   "status": "planned",
-  "cover": "/assets/uploads/hxy-reference/tango.svg",
-  "gallery": [],
+  "cover": "/assets/uploads/hxy-reference/tango-screen.webp",
+  "gallery": [
+    "/assets/uploads/hxy-reference/tango-deliverables.webp"
+  ],
   "features": [
     "专家分工",
     "任务交接",
@@ -34,6 +36,8 @@
     "author": "黄锡源 / HXY",
     "reviewedDate": "2026-12-09",
     "resourceBoundary": "未找到公开源码或项目级复用许可；仅整理原创简述与出处。",
-    "reviewOnly": true
+    "reviewOnly": true,
+    "previewMediaOnly": true,
+    "mediaReviewDate": "2026-12-09"
   }
 }

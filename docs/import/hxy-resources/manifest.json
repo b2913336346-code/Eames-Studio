@@ -71,5 +71,54 @@
       "功能封面"
     ],
     "upstreamBuildAndTestsRun": false
-  }
+  },
+  "previewVisible": 5,
+  "previewExcluded": [
+    "claude-signal",
+    "eureka",
+    "hr-studio"
+  ],
+  "coverMedia": [
+    {
+      "file": "call-home-photo.webp",
+      "source": "/call-home-project-card.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "file": "quicknote-screen.webp",
+      "source": "/projects/quicknote/recognition-scenes.webp",
+      "size": [
+        1672,
+        941
+      ]
+    },
+    {
+      "file": "quicknote-note-ask.webp",
+      "source": "/projects/quicknote/current-note-ask.webp",
+      "size": [
+        1184,
+        594
+      ]
+    },
+    {
+      "file": "tango-screen.webp",
+      "source": "/projects/tango/home.webp",
+      "size": [
+        1800,
+        1125
+      ]
+    },
+    {
+      "file": "tango-deliverables.webp",
+      "source": "/projects/tango/workflow-deliverables.webp",
+      "size": [
+        1800,
+        1125
+      ]
+    }
+  ],
+  "coverMediaPolicy": "按用户要求保存的公开图片，仅本地审核预览；保留内部来源记录，未认定未附许可项目可公开再分发。"
 }

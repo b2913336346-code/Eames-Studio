@@ -34,6 +34,7 @@
     "author": "黄锡源 / HXY",
     "reviewedDate": "2026-12-09",
     "resourceBoundary": "未找到公开源码或项目级复用许可；仅作外部案例参考，不替换 Pally。",
-    "reviewOnly": true
+    "reviewOnly": true,
+    "previewHidden": true
   }
 }

@@ -34,6 +34,7 @@
     "author": "黄锡源 / HXY",
     "reviewedDate": "2026-12-09",
     "resourceBoundary": "原站明确源码仓库为私有，未尝试访问未授权资源。",
-    "reviewOnly": true
+    "reviewOnly": true,
+    "previewHidden": true
   }
 }

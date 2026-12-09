@@ -4,7 +4,7 @@
   "description": "将靠近、唤醒与拿起听筒分为交互状态，可作为低门槛实体联系入口的设计参考。",
   "category": "硬件交互",
   "status": "planned",
-  "cover": "/assets/uploads/hxy-reference/call-home.svg",
+  "cover": "/assets/uploads/hxy-reference/call-home-photo.webp",
   "gallery": [],
   "features": [
     "距离感知",
@@ -34,6 +34,8 @@
     "author": "黄锡源 / HXY",
     "reviewedDate": "2026-12-09",
     "resourceBoundary": "仅见实物介绍；无可安装的网页项目，不将实物成果描述为本人制作。",
-    "reviewOnly": true
+    "reviewOnly": true,
+    "previewMediaOnly": true,
+    "mediaReviewDate": "2026-12-09"
   }
 }

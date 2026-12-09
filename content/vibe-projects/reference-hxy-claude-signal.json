@@ -34,6 +34,7 @@
     "author": "黄锡源 / HXY",
     "reviewedDate": "2026-12-09",
     "resourceBoundary": "仅见硬件原型介绍；未找到公开固件或完整复用许可。",
-    "reviewOnly": true
+    "reviewOnly": true,
+    "previewHidden": true
   }
 }

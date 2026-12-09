@@ -4,7 +4,7 @@
   "description": "面向课程、直播和访谈长录像的本地 AI 剪辑工作台，串联转写、选片、竖屏剪辑、字幕、文案、封面与多平台排期。默认在选片、看片、选封面和发布授权四处等待确认，并记录修改意见、卡住提醒与发布后的数据复盘。",
   "category": "AI 工作流",
   "status": "in_progress",
-  "cover": "/assets/uploads/vibe/shizhen-workbench.svg",
+  "cover": "/assets/uploads/vibe/baida-clip-cover.png",
   "gallery": [],
   "features": [
     "长录像整理、本机转写与完整话题筛选",

@@ -75,7 +75,7 @@ export async function build({base=ROOT,out=path.join(base,'dist')}={}){
  home=home.replace('      <!-- Section 3: AI Tool Stack',homeModule('vibe-projects',vibes)+homeModule('thoughts',thoughts)+'\n      <!-- Section 3: AI Tool Stack');
  home=home.replace('</head>','<link rel="alternate" type="application/rss+xml" title="EAMES 更新" href="/feed.xml"><link rel="stylesheet" href="./assets/content.css">\n</head>');
  // Footer links track project slugs rather than stale numeric positions after CMS sorting.
- home=home.replace(/data-open-acc="(\d+)"/g,(_,i)=>{const idx=projects.findIndex(p=>p.slug===['zdt-maintenance','xpeng-parking','netease-bot'][+i]);return idx>=0?'data-open-acc="'+idx+'"':'';});
+ home=home.replace(/data-open-acc="(\d+)"/g,(_,i)=>{const idx=projects.findIndex(p=>p.slug===['shannian-notes','xpeng-parking','netease-bot'][+i]);return idx>=0?'data-open-acc="'+idx+'"':'';});
  if(base===ROOT)await fs.writeFile(path.join(base,'index.html'),home);
  await fs.mkdir(out,{recursive:true}); // Never delete user files; prune only known generated detail pages below.
  const manifestPath=path.join(out,'.generated-pages.json');let previous=[];try{previous=JSON.parse(await fs.readFile(manifestPath,'utf8'));}catch{}

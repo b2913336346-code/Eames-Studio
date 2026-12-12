@@ -1,0 +1,1337 @@
+{
+  "anchorDate": "2026-12-12",
+  "timezone": "Asia/Shanghai",
+  "weekDefinition": "周一至周日",
+  "publishedArticles": 94,
+  "weeks": 47,
+  "policy": "每周随机两个不同日期；相邻周不重复同一星期组合；本周仅使用今天及以前的日期；保留原先文章先后顺序，只修改 publishDate。",
+  "unchangedFields": [
+    "createdDate",
+    "updatedDate",
+    "body",
+    "draft"
+  ],
+  "draftsUntouched": 11,
+  "firstPublishDate": "2026-01-21",
+  "lastPublishDate": "2026-12-11",
+  "calendar": [
+    {
+      "monday": "2026-01-19",
+      "sunday": "2026-01-25",
+      "dates": [
+        "2026-01-21",
+        "2026-01-22"
+      ],
+      "weekdayNames": [
+        "周三",
+        "周四"
+      ]
+    },
+    {
+      "monday": "2026-01-26",
+      "sunday": "2026-02-01",
+      "dates": [
+        "2026-01-29",
+        "2026-02-01"
+      ],
+      "weekdayNames": [
+        "周四",
+        "周日"
+      ]
+    },
+    {
+      "monday": "2026-02-02",
+      "sunday": "2026-02-08",
+      "dates": [
+        "2026-02-03",
+        "2026-02-05"
+      ],
+      "weekdayNames": [
+        "周二",
+        "周四"
+      ]
+    },
+    {
+      "monday": "2026-02-09",
+      "sunday": "2026-02-15",
+      "dates": [
+        "2026-02-13",
+        "2026-02-14"
+      ],
+      "weekdayNames": [
+        "周五",
+        "周六"
+      ]
+    },
+    {
+      "monday": "2026-02-16",
+      "sunday": "2026-02-22",
+      "dates": [
+        "2026-02-16",
+        "2026-02-22"
+      ],
+      "weekdayNames": [
+        "周一",
+        "周日"
+      ]
+    },
+    {
+      "monday": "2026-02-23",
+      "sunday": "2026-03-01",
+      "dates": [
+        "2026-02-24",
+        "2026-03-01"
+      ],
+      "weekdayNames": [
+        "周二",
+        "周日"
+      ]
+    },
+    {
+      "monday": "2026-03-02",
+      "sunday": "2026-03-08",
+      "dates": [
+        "2026-03-03",
+        "2026-03-06"
+      ],
+      "weekdayNames": [
+        "周二",
+        "周五"
+      ]
+    },
+    {
+      "monday": "2026-03-09",
+      "sunday": "2026-03-15",
+      "dates": [
+        "2026-03-13",
+        "2026-03-14"
+      ],
+      "weekdayNames": [
+        "周五",
+        "周六"
+      ]
+    },
+    {
+      "monday": "2026-03-16",
+      "sunday": "2026-03-22",
+      "dates": [
+        "2026-03-16",
+        "2026-03-21"
+      ],
+      "weekdayNames": [
+        "周一",
+        "周六"
+      ]
+    },
+    {
+      "monday": "2026-03-23",
+      "sunday": "2026-03-29",
+      "dates": [
+        "2026-03-25",
+        "2026-03-29"
+      ],
+      "weekdayNames": [
+        "周三",
+        "周日"
+      ]
+    },
+    {
+      "monday": "2026-03-30",
+      "sunday": "2026-04-05",
+      "dates": [
+        "2026-04-04",
+        "2026-04-05"
+      ],
+      "weekdayNames": [
+        "周六",
+        "周日"
+      ]
+    },
+    {
+      "monday": "2026-04-06",
+      "sunday": "2026-04-12",
+      "dates": [
+        "2026-04-08",
+        "2026-04-11"
+      ],
+      "weekdayNames": [
+        "周三",
+        "周六"
+      ]
+    },
+    {
+      "monday": "2026-04-13",
+      "sunday": "2026-04-19",
+      "dates": [
+        "2026-04-17",
+        "2026-04-18"
+      ],
+      "weekdayNames": [
+        "周五",
+        "周六"
+      ]
+    },
+    {
+      "monday": "2026-04-20",
+      "sunday": "2026-04-26",
+      "dates": [
+        "2026-04-20",
+        "2026-04-22"
+      ],
+      "weekdayNames": [
+        "周一",
+        "周三"
+      ]
+    },
+    {
+      "monday": "2026-04-27",
+      "sunday": "2026-05-03",
+      "dates": [
+        "2026-04-28",
+        "2026-05-01"
+      ],
+      "weekdayNames": [
+        "周二",
+        "周五"
+      ]
+    },
+    {
+      "monday": "2026-05-04",
+      "sunday": "2026-05-10",
+      "dates": [
+        "2026-05-04",
+        "2026-05-08"
+      ],
+      "weekdayNames": [
+        "周一",
+        "周五"
+      ]
+    },
+    {
+      "monday": "2026-05-11",
+      "sunday": "2026-05-17",
+      "dates": [
+        "2026-05-12",
+        "2026-05-16"
+      ],
+      "weekdayNames": [
+        "周二",
+        "周六"
+      ]
+    },
+    {
+      "monday": "2026-05-18",
+      "sunday": "2026-05-24",
+      "dates": [
+        "2026-05-19",
+        "2026-05-20"
+      ],
+      "weekdayNames": [
+        "周二",
+        "周三"
+      ]
+    },
+    {
+      "monday": "2026-05-25",
+      "sunday": "2026-05-31",
+      "dates": [
+        "2026-05-26",
+        "2026-05-29"
+      ],
+      "weekdayNames": [
+        "周二",
+        "周五"
+      ]
+    },
+    {
+      "monday": "2026-06-01",
+      "sunday": "2026-06-07",
+      "dates": [
+        "2026-06-03",
+        "2026-06-07"
+      ],
+      "weekdayNames": [
+        "周三",
+        "周日"
+      ]
+    },
+    {
+      "monday": "2026-06-08",
+      "sunday": "2026-06-14",
+      "dates": [
+        "2026-06-11",
+        "2026-06-13"
+      ],
+      "weekdayNames": [
+        "周四",
+        "周六"
+      ]
+    },
+    {
+      "monday": "2026-06-15",
+      "sunday": "2026-06-21",
+      "dates": [
+        "2026-06-15",
+        "2026-06-20"
+      ],
+      "weekdayNames": [
+        "周一",
+        "周六"
+      ]
+    },
+    {
+      "monday": "2026-06-22",
+      "sunday": "2026-06-28",
+      "dates": [
+        "2026-06-24",
+        "2026-06-27"
+      ],
+      "weekdayNames": [
+        "周三",
+        "周六"
+      ]
+    },
+    {
+      "monday": "2026-06-29",
+      "sunday": "2026-07-05",
+      "dates": [
+        "2026-06-30",
+        "2026-07-03"
+      ],
+      "weekdayNames": [
+        "周二",
+        "周五"
+      ]
+    },
+    {
+      "monday": "2026-07-06",
+      "sunday": "2026-07-12",
+      "dates": [
+        "2026-07-09",
+        "2026-07-12"
+      ],
+      "weekdayNames": [
+        "周四",
+        "周日"
+      ]
+    },
+    {
+      "monday": "2026-07-13",
+      "sunday": "2026-07-19",
+      "dates": [
+        "2026-07-13",
+        "2026-07-18"
+      ],
+      "weekdayNames": [
+        "周一",
+        "周六"
+      ]
+    },
+    {
+      "monday": "2026-07-20",
+      "sunday": "2026-07-26",
+      "dates": [
+        "2026-07-24",
+        "2026-07-25"
+      ],
+      "weekdayNames": [
+        "周五",
+        "周六"
+      ]
+    },
+    {
+      "monday": "2026-07-27",
+      "sunday": "2026-08-02",
+      "dates": [
+        "2026-07-27",
+        "2026-07-31"
+      ],
+      "weekdayNames": [
+        "周一",
+        "周五"
+      ]
+    },
+    {
+      "monday": "2026-08-03",
+      "sunday": "2026-08-09",
+      "dates": [
+        "2026-08-07",
+        "2026-08-08"
+      ],
+      "weekdayNames": [
+        "周五",
+        "周六"
+      ]
+    },
+    {
+      "monday": "2026-08-10",
+      "sunday": "2026-08-16",
+      "dates": [
+        "2026-08-13",
+        "2026-08-15"
+      ],
+      "weekdayNames": [
+        "周四",
+        "周六"
+      ]
+    },
+    {
+      "monday": "2026-08-17",
+      "sunday": "2026-08-23",
+      "dates": [
+        "2026-08-18",
+        "2026-08-20"
+      ],
+      "weekdayNames": [
+        "周二",
+        "周四"
+      ]
+    },
+    {
+      "monday": "2026-08-24",
+      "sunday": "2026-08-30",
+      "dates": [
+        "2026-08-26",
+        "2026-08-30"
+      ],
+      "weekdayNames": [
+        "周三",
+        "周日"
+      ]
+    },
+    {
+      "monday": "2026-08-31",
+      "sunday": "2026-09-06",
+      "dates": [
+        "2026-09-01",
+        "2026-09-05"
+      ],
+      "weekdayNames": [
+        "周二",
+        "周六"
+      ]
+    },
+    {
+      "monday": "2026-09-07",
+      "sunday": "2026-09-13",
+      "dates": [
+        "2026-09-08",
+        "2026-09-09"
+      ],
+      "weekdayNames": [
+        "周二",
+        "周三"
+      ]
+    },
+    {
+      "monday": "2026-09-14",
+      "sunday": "2026-09-20",
+      "dates": [
+        "2026-09-18",
+        "2026-09-20"
+      ],
+      "weekdayNames": [
+        "周五",
+        "周日"
+      ]
+    },
+    {
+      "monday": "2026-09-21",
+      "sunday": "2026-09-27",
+      "dates": [
+        "2026-09-25",
+        "2026-09-26"
+      ],
+      "weekdayNames": [
+        "周五",
+        "周六"
+      ]
+    },
+    {
+      "monday": "2026-09-28",
+      "sunday": "2026-10-04",
+      "dates": [
+        "2026-09-29",
+        "2026-10-04"
+      ],
+      "weekdayNames": [
+        "周二",
+        "周日"
+      ]
+    },
+    {
+      "monday": "2026-10-05",
+      "sunday": "2026-10-11",
+      "dates": [
+        "2026-10-08",
+        "2026-10-09"
+      ],
+      "weekdayNames": [
+        "周四",
+        "周五"
+      ]
+    },
+    {
+      "monday": "2026-10-12",
+      "sunday": "2026-10-18",
+      "dates": [
+        "2026-10-13",
+        "2026-10-15"
+      ],
+      "weekdayNames": [
+        "周二",
+        "周四"
+      ]
+    },
+    {
+      "monday": "2026-10-19",
+      "sunday": "2026-10-25",
+      "dates": [
+        "2026-10-19",
+        "2026-10-20"
+      ],
+      "weekdayNames": [
+        "周一",
+        "周二"
+      ]
+    },
+    {
+      "monday": "2026-10-26",
+      "sunday": "2026-11-01",
+      "dates": [
+        "2026-10-26",
+        "2026-10-29"
+      ],
+      "weekdayNames": [
+        "周一",
+        "周四"
+      ]
+    },
+    {
+      "monday": "2026-11-02",
+      "sunday": "2026-11-08",
+      "dates": [
+        "2026-11-03",
+        "2026-11-04"
+      ],
+      "weekdayNames": [
+        "周二",
+        "周三"
+      ]
+    },
+    {
+      "monday": "2026-11-09",
+      "sunday": "2026-11-15",
+      "dates": [
+        "2026-11-10",
+        "2026-11-14"
+      ],
+      "weekdayNames": [
+        "周二",
+        "周六"
+      ]
+    },
+    {
+      "monday": "2026-11-16",
+      "sunday": "2026-11-22",
+      "dates": [
+        "2026-11-21",
+        "2026-11-22"
+      ],
+      "weekdayNames": [
+        "周六",
+        "周日"
+      ]
+    },
+    {
+      "monday": "2026-11-23",
+      "sunday": "2026-11-29",
+      "dates": [
+        "2026-11-23",
+        "2026-11-29"
+      ],
+      "weekdayNames": [
+        "周一",
+        "周日"
+      ]
+    },
+    {
+      "monday": "2026-11-30",
+      "sunday": "2026-12-06",
+      "dates": [
+        "2026-12-02",
+        "2026-12-03"
+      ],
+      "weekdayNames": [
+        "周三",
+        "周四"
+      ]
+    },
+    {
+      "monday": "2026-12-07",
+      "sunday": "2026-12-13",
+      "dates": [
+        "2026-12-09",
+        "2026-12-11"
+      ],
+      "weekdayNames": [
+        "周三",
+        "周五"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "file": "yexin-logging-in-to-animal-crossing-every-day.json",
+      "slug": "yexin-logging-in-to-animal-crossing-every-day",
+      "title": "动物森友会，每天上线看看就走",
+      "originalPublishDate": "2025-03-16",
+      "publishDate": "2026-01-21",
+      "beforeSHA256": "1b72c8b8344354b99e79d0f969fc43d37edfdba0fa95b4a312dcaec625588693"
+    },
+    {
+      "file": "yexin-the-document-was-there-but-the-answer-was-wrong.json",
+      "slug": "yexin-the-document-was-there-but-the-answer-was-wrong",
+      "title": "PRD 放进 Dify 了，答的还是不对",
+      "originalPublishDate": "2025-05-25",
+      "publishDate": "2026-01-22",
+      "beforeSHA256": "1b1bb561b1be676ef1b02732ea9000996e253566f6b37fce47a06ec7b4f3f119"
+    },
+    {
+      "file": "yexin-who-takes-the-blame-when-ai-gets-it-wrong.json",
+      "slug": "yexin-who-takes-the-blame-when-ai-gets-it-wrong",
+      "title": "说 AI 会取代产品经理的那篇文章，漏了一个问题",
+      "originalPublishDate": "2025-07-13",
+      "publishDate": "2026-01-29",
+      "beforeSHA256": "5781c5381456714a2e241416703c3ffef4df00d52f78f1549d6426d61fa2d6d9"
+    },
+    {
+      "file": "yexin-leaving-the-laptop-at-home.json",
+      "slug": "yexin-leaving-the-laptop-at-home",
+      "title": "这次出去一周，没带电脑",
+      "originalPublishDate": "2025-10-07",
+      "publishDate": "2026-02-01",
+      "beforeSHA256": "c4fb25263859b77d567f3eea2ba7a98b627a46a2c1725b6d2022cdb64994ea4d"
+    },
+    {
+      "file": "yexin-meeting-notes-before-calendar-events.json",
+      "slug": "yexin-meeting-notes-before-calendar-events",
+      "title": "Dify 纪要助手接上飞书日历以后，我先停了一步",
+      "originalPublishDate": "2025-11-15",
+      "publishDate": "2026-02-03",
+      "beforeSHA256": "28bd93818d86c3855a7a151776e71dd28415d14e3c84a854d655b3e26d2aa71d"
+    },
+    {
+      "file": "yexin-should-i-still-use-sd-15.json",
+      "slug": "yexin-should-i-still-use-sd-15",
+      "title": "基座还是 SD 1.5，换模型这笔账我算过",
+      "originalPublishDate": "2025-12-20",
+      "publishDate": "2026-02-05",
+      "beforeSHA256": "4a9c5a8a12f3bdb7284b1f0eee18a0369161c6753f0f985444db8d62232b65e6"
+    },
+    {
+      "file": "yexin-ai-user-research-5-steps.json",
+      "slug": "yexin-ai-user-research-5-steps",
+      "title": "访谈录音自己整理过一遍，再让 AI 帮忙就知道该防什么",
+      "originalPublishDate": "2025-12-28",
+      "publishDate": "2026-02-13",
+      "beforeSHA256": "19f3d578b1af9a5982d9a62dd6734fedc86cf38e2733b6daab6426c0a3295d07"
+    },
+    {
+      "file": "yexin-ai-scenario-simulation.json",
+      "slug": "yexin-ai-scenario-simulation",
+      "title": "让 Claude 扮演小红书读者之后，我更想见真人了",
+      "originalPublishDate": "2026-01-01",
+      "publishDate": "2026-02-14",
+      "beforeSHA256": "b7a7309c518e7a4f721343e20997e2c2a966d2db8b6a23c798c32ced610f6e8d"
+    },
+    {
+      "file": "yexin-ai-pm-evolution-model-taming.json",
+      "slug": "yexin-ai-pm-evolution-model-taming",
+      "title": "写下“支持智能生成”之前，我得先答三个问题",
+      "originalPublishDate": "2026-01-10",
+      "publishDate": "2026-02-16",
+      "beforeSHA256": "8e44d2a6e940c85bbbd10c1d754b5caa78fa4eafb20cf0e1e4b7274695f68bbf"
+    },
+    {
+      "file": "yexin-mai-ui-open-source-pm-guide.json",
+      "slug": "yexin-mai-ui-open-source-pm-guide",
+      "title": "MAI-UI 要是能替我报销，先得过这三关",
+      "originalPublishDate": "2026-01-18",
+      "publishDate": "2026-02-22",
+      "beforeSHA256": "dcd2f1631c2fa95a2010fd7533cacf2a5a8b028b172c837ff25cad77c3acb53e"
+    },
+    {
+      "file": "yexin-alibaba-ai-reshuffle-2026.json",
+      "slug": "yexin-alibaba-ai-reshuffle-2026",
+      "title": "用千问点了一次外卖，顺利，然后呢",
+      "originalPublishDate": "2026-01-18",
+      "publishDate": "2026-02-24",
+      "beforeSHA256": "8969c6f4bf9378c3fa88d179dfcefcd53764231d0231d6e8d0b71c7f899a0635"
+    },
+    {
+      "file": "yexin-stop-treating-llm-as-chatbot.json",
+      "slug": "yexin-stop-treating-llm-as-chatbot",
+      "title": "商品图生成工具 一个对话框都没放",
+      "originalPublishDate": "2026-01-22",
+      "publishDate": "2026-03-01",
+      "beforeSHA256": "b3d7091010b6be03a8e86e67171ecd739407578dcc8dcbc4d3a2f6064688190e"
+    },
+    {
+      "file": "yexin-notebooklm-deep-guide.json",
+      "slug": "yexin-notebooklm-deep-guide",
+      "title": "我用 NotebookLM 做的三件事，都是为了能回去看原文",
+      "originalPublishDate": "2026-01-22",
+      "publishDate": "2026-03-03",
+      "beforeSHA256": "02a847c97989e7517cb5e817c533908e99262bc0895d610599d49e8b48885e20"
+    },
+    {
+      "file": "yexin-competitive-analysis-2026.json",
+      "slug": "yexin-competitive-analysis-2026",
+      "title": "比完几家商拍工具，那张表没告诉我们要不要自己做",
+      "originalPublishDate": "2026-01-22",
+      "publishDate": "2026-03-06",
+      "beforeSHA256": "22be4fce593f781d7db3bb252cd4f06932e8b8172959b49693c8028e381f4061"
+    },
+    {
+      "file": "yexin-four-words-of-agent-industrialization.json",
+      "slug": "yexin-four-words-of-agent-industrialization",
+      "title": "Agent 工业化的四个词，我觉得说早了",
+      "originalPublishDate": "2026-03-12",
+      "publishDate": "2026-03-13",
+      "beforeSHA256": "f15b66d3548ebecbbd77098a9478193be706c82e87f13d958d3f691ccc703d5b"
+    },
+    {
+      "file": "yexin-what-changed-in-the-product-update.json",
+      "slug": "yexin-what-changed-in-the-product-update",
+      "title": "用 Dify 盯竞品更新，我要的不是又一份摘要",
+      "originalPublishDate": "2026-03-15",
+      "publishDate": "2026-03-14",
+      "beforeSHA256": "d60785972cce50f5307d04662ad5bf51f0cba702a98a048986c0892622fa3eab"
+    },
+    {
+      "file": "yexin-firered-crop-and-stitch-works-fusion-doesnt.json",
+      "slug": "yexin-firered-crop-and-stitch-works-fusion-doesnt",
+      "title": "小红书那个图像编辑模型，裁剪拼接好用，融合不行",
+      "originalPublishDate": "2026-03-18",
+      "publishDate": "2026-03-16",
+      "beforeSHA256": "cd61390ee8cf98b2717fd1528a1220372c77d20d51051790e7ce289f3dce3bb3"
+    },
+    {
+      "file": "yexin-cheaper-context-still-split-the-docs.json",
+      "slug": "yexin-cheaper-context-still-split-the-docs",
+      "title": "上下文便宜了，知识库答错旧参数的问题还在",
+      "originalPublishDate": "2026-03-24",
+      "publishDate": "2026-03-21",
+      "beforeSHA256": "ed1dd78e17c99e47cced14178f977d6c9a406eb2534e5d76b88448e4f645383f"
+    },
+    {
+      "file": "yexin-when-chinese-models-passed-in-usage.json",
+      "slug": "yexin-when-chinese-models-passed-in-usage",
+      "title": "国产模型调用量反超那周，我想起了当时选 GPT-4o mini 的理由",
+      "originalPublishDate": "2026-03-30",
+      "publishDate": "2026-03-25",
+      "beforeSHA256": "991afd029a5007886478d7afc606be60e343315a2f6978611f62ec1ceea20b83"
+    },
+    {
+      "file": "yexin-what-a-managed-agent-should-remember.json",
+      "slug": "yexin-what-a-managed-agent-should-remember",
+      "title": "托管 Agent 有了记忆，纪要助手最该记住上次的待办",
+      "originalPublishDate": "2026-04-25",
+      "publishDate": "2026-03-29",
+      "beforeSHA256": "9970ff1aaf908870c67eb09c074ffe17aa4797da6cf16c0a43f5f0045c303cbf"
+    },
+    {
+      "file": "yexin-cost-fell-35x-what-i-need-to-recount.json",
+      "slug": "yexin-cost-fell-35x-what-i-need-to-recount",
+      "title": "成本降了三十五倍，文案模块的难处本来就不在钱上",
+      "originalPublishDate": "2026-04-28",
+      "publishDate": "2026-04-04",
+      "beforeSHA256": "1753e4f64fc9963287624520f251eeb4e31ade78d5592eac6c38afb51cbdea5a"
+    },
+    {
+      "file": "yexin-a-chat-box-in-the-designers-toolchain.json",
+      "slug": "yexin-a-chat-box-in-the-designers-toolchain",
+      "title": "设计师的工具链里进了一个对话框，我们的设计同事用的是 C4D",
+      "originalPublishDate": "2026-05-01",
+      "publishDate": "2026-04-05",
+      "beforeSHA256": "265d3842bb165dd3f37ee519062f1e54015ca620615d006b6fbdf4012a1b4bda"
+    },
+    {
+      "file": "yexin-deepseek-v4-and-moving-qa-back-inside.json",
+      "slug": "yexin-deepseek-v4-and-moving-qa-back-inside",
+      "title": "DeepSeek V4 开源以后，我想把内部知识问答搬回内网",
+      "originalPublishDate": "2026-05-03",
+      "publishDate": "2026-04-08",
+      "beforeSHA256": "0dd0919cb6eb9584443089524da6a0d2e021ada103946e96f5c08a97b60e7b3c"
+    },
+    {
+      "file": "yexin-one-agent-per-task-we-already-did-that.json",
+      "slug": "yexin-one-agent-per-task-we-already-did-that",
+      "title": "每个任务一个 Agent，我最担心的是出错难查",
+      "originalPublishDate": "2026-05-07",
+      "publishDate": "2026-04-11",
+      "beforeSHA256": "72f70005ba2f8e98ebb5895b7f21ce5fce69d6cf1c43f17688c2859d1d15e22f"
+    },
+    {
+      "file": "yexin-when-the-system-lets-users-pick-the-model.json",
+      "slug": "yexin-when-the-system-lets-users-pick-the-model",
+      "title": "系统让用户选模型，产品经理还要不要替用户选",
+      "originalPublishDate": "2026-05-09",
+      "publishDate": "2026-04-17",
+      "beforeSHA256": "58cbc2bc7b5581fc48e1fd4b57764df15167a898df8d818d677959bb691f92c1"
+    },
+    {
+      "file": "yexin-ai-in-excel-but-not-on-the-company-laptop.json",
+      "slug": "yexin-ai-in-excel-but-not-on-the-company-laptop",
+      "title": "Excel 里能直接问 AI 了，公司电脑不让装",
+      "originalPublishDate": "2026-05-12",
+      "publishDate": "2026-04-18",
+      "beforeSHA256": "8c3b932a17fb9cc9f92cedee0354ac112da5ac6245cddbb453f20fed1bf942ee"
+    },
+    {
+      "file": "yexin-letting-codex-do-my-expense-report.json",
+      "slug": "yexin-letting-codex-do-my-expense-report",
+      "title": "让 Codex 替我报销，点对了，比我慢一倍",
+      "originalPublishDate": "2026-05-15",
+      "publishDate": "2026-04-20",
+      "beforeSHA256": "20c3da7ac8f8bfa3c608e0ac7157b359a52567113023b25090a76c8840261af5"
+    },
+    {
+      "file": "yexin-a-small-tool-for-my-family.json",
+      "slug": "yexin-a-small-tool-for-my-family",
+      "title": "给伴侣做的小 App，只查天气、公交和限行",
+      "originalPublishDate": "2026-05-17",
+      "publishDate": "2026-04-22",
+      "beforeSHA256": "a37110f0acc5f773e8929800545c21caa6afde444b8b6db150b6f6480e477066"
+    },
+    {
+      "file": "yexin-ants-climb-a-tree-classification.json",
+      "slug": "yexin-ants-climb-a-tree-classification",
+      "title": "蚂蚁上树有肉，排饮食计划时却要先算碳水",
+      "originalPublishDate": "2026-05-20",
+      "publishDate": "2026-04-28",
+      "beforeSHA256": "9c67fbf6edbe498092614c74bab7140ea8d4b58909d3901c8a68a11d89f9809c"
+    },
+    {
+      "file": "yexin-what-ecommerce-asset-agents-actually-skip.json",
+      "slug": "yexin-what-ecommerce-asset-agents-actually-skip",
+      "title": "电商素材全流程 Agent，省掉的是哪一段",
+      "originalPublishDate": "2026-05-22",
+      "publishDate": "2026-05-01",
+      "beforeSHA256": "ec35099708f44dbd3be522dd4bfa557d8207284761e3f74b0c8b92ca3dc06c23"
+    },
+    {
+      "file": "yexin-one-sentence-to-a-design-file.json",
+      "slug": "yexin-one-sentence-to-a-design-file",
+      "title": "一句话到设计稿，我最担心的是它看起来太完整",
+      "originalPublishDate": "2026-05-24",
+      "publishDate": "2026-05-04",
+      "beforeSHA256": "32b1daf81be13459723c91614ec2b8201a7783e81f18db0e42f30e0abd7c5075"
+    },
+    {
+      "file": "yexin-one-sentence-video-edit-changes-the-whole-clip.json",
+      "slug": "yexin-one-sentence-video-edit-changes-the-whole-clip",
+      "title": "一句话改视频，改的是整段，不是那一秒",
+      "originalPublishDate": "2026-05-27",
+      "publishDate": "2026-05-08",
+      "beforeSHA256": "d6fe9883f6229e7e08fadb228ba9e105a912490620ef9ceb6fb61635bf0a3e8e"
+    },
+    {
+      "file": "yexin-what-is-left-for-a-junior-pm.json",
+      "slug": "yexin-what-is-left-for-a-junior-pm",
+      "title": "入门级的活被接走以后，新人产品经理少了一个听的位置",
+      "originalPublishDate": "2026-05-31",
+      "publishDate": "2026-05-12",
+      "beforeSHA256": "7a9812336267f443d2a45f525a647ff3800cf8f9aa56afc7588c4cccd4fa89ac"
+    },
+    {
+      "file": "yexin-family-meal-constraints.json",
+      "slug": "yexin-family-meal-constraints",
+      "title": "一家人吃同一顿饭，饮食限制却各不相同",
+      "originalPublishDate": "2026-05-31",
+      "publishDate": "2026-05-16",
+      "beforeSHA256": "cbe7a28cc5d7d59e9f1d76210989d826424b159399c2d93e8882a32daf64b120"
+    },
+    {
+      "file": "yexin-nano-banana-2-better-per-image-worse-per-batch.json",
+      "slug": "yexin-nano-banana-2-better-per-image-worse-per-batch",
+      "title": "Nano Banana 2 单张比我们好，一组就不行",
+      "originalPublishDate": "2026-06-04",
+      "publishDate": "2026-05-19",
+      "beforeSHA256": "bd1685eab6a737e4ad5b9d46793ab90c2bd77c431a7f4c8f66e65e9e02223e2d"
+    },
+    {
+      "file": "yexin-realtime-translation-and-the-listing-pipeline.json",
+      "slug": "yexin-realtime-translation-and-the-listing-pipeline",
+      "title": "实时翻译再快，Listing 还是走原来的流程",
+      "originalPublishDate": "2026-06-08",
+      "publishDate": "2026-05-20",
+      "beforeSHA256": "eaaa461fe481325de822272f422c2db83ca08ba962b06654a082659e4b67c210"
+    },
+    {
+      "file": "yexin-apple-labels-siri-beta.json",
+      "slug": "yexin-apple-labels-siri-beta",
+      "title": "苹果把 Siri 标成 Beta，一家大公司承认没做完",
+      "originalPublishDate": "2026-06-11",
+      "publishDate": "2026-05-26",
+      "beforeSHA256": "9cd98fb68876cfc2633e770de2fde3bb7688829ffbd1bcbcec62ffb8dbbd34f5"
+    },
+    {
+      "file": "yexin-notebooklm-citations-now-point-to-the-paragraph.json",
+      "slug": "yexin-notebooklm-citations-now-point-to-the-paragraph",
+      "title": "NotebookLM 的引用能定位到段了，我反而看出了几处不对",
+      "originalPublishDate": "2026-06-14",
+      "publishDate": "2026-05-29",
+      "beforeSHA256": "fa2b0492ccf8cc02508e614cd6319dad42f4247a57ae31529d4c2d351b2d4186"
+    },
+    {
+      "file": "yexin-it-remembered-my-preferences-and-got-one-wrong.json",
+      "slug": "yexin-it-remembered-my-preferences-and-got-one-wrong",
+      "title": "它记住了我的偏好，也记错过一次",
+      "originalPublishDate": "2026-06-20",
+      "publishDate": "2026-06-03",
+      "beforeSHA256": "150812b1cc957f65f788baad99c846fa34a8f6fed124a9ec72e1b0151513bb82"
+    },
+    {
+      "file": "yexin-agents-in-photoshop-and-why-smart-photo-exists.json",
+      "slug": "yexin-agents-in-photoshop-and-why-smart-photo-exists",
+      "title": "设计同事的 PS 里有了 Agent，商品图生成工具 的存在理由变没变",
+      "originalPublishDate": "2026-06-23",
+      "publishDate": "2026-06-07",
+      "beforeSHA256": "aea3716b00784282fc0d892285f46a3e93eb3a9d58dbc19e91799819c1e6f2c4"
+    },
+    {
+      "file": "yexin-nutritionist-edit-user-adoption.json",
+      "slug": "yexin-nutritionist-edit-user-adoption",
+      "title": "AI 起草、营养师精修，都不能替用户说“就按这个吃”",
+      "originalPublishDate": "2026-06-29",
+      "publishDate": "2026-06-11",
+      "beforeSHA256": "d55f71f086e4ca54a2f69cda93327f395116694691721b5210b5bde29dea8245"
+    },
+    {
+      "file": "yexin-keeping-qwen-ime-polish-on.json",
+      "slug": "yexin-keeping-qwen-ime-polish-on",
+      "title": "千问输入法的润色，我留着了",
+      "originalPublishDate": "2026-07-05",
+      "publishDate": "2026-06-13",
+      "beforeSHA256": "fffda0002ae95496dbacb612af481893f0b4ccefd8e01d4d052afc8972fdd609"
+    },
+    {
+      "file": "yexin-interrupting-a-voice-and-the-bar-screen.json",
+      "slug": "yexin-interrupting-a-voice-and-the-bar-screen",
+      "title": "语音终于能打断了，我以前因为打断不了放弃过",
+      "originalPublishDate": "2026-07-10",
+      "publishDate": "2026-06-15",
+      "beforeSHA256": "eee7690e6a9a46f7433f1e0c56b9c80ae4fb8d90dc4b817def664caeeeb286fe"
+    },
+    {
+      "file": "yexin-the-line-i-drew-after-the-miit-notice.json",
+      "slug": "yexin-the-line-i-drew-after-the-miit-notice",
+      "title": "工信部提示 Claude Code 后门风险，我没怎么当回事",
+      "originalPublishDate": "2026-07-12",
+      "publishDate": "2026-06-20",
+      "beforeSHA256": "d73e3e077955ba5048eb204356ec99eba53e8e33b7a9f252fcd193fe4aa58f29"
+    },
+    {
+      "file": "yexin-cross-app-work-what-i-would-hand-over-first.json",
+      "slug": "yexin-cross-app-work-what-i-would-hand-over-first",
+      "title": "跨应用自主工作，我第一个想交出去的是每周那份报表",
+      "originalPublishDate": "2026-07-17",
+      "publishDate": "2026-06-24",
+      "beforeSHA256": "1bd901d2009604600a8b0e2b56420bc8c8cf63000650786eeeaab983488aacc4"
+    },
+    {
+      "file": "yexin-rationing-claude-code-after-the-quota.json",
+      "slug": "yexin-rationing-claude-code-after-the-quota",
+      "title": "Claude Code 改成月度额度以后，我开始算着用",
+      "originalPublishDate": "2026-07-20",
+      "publishDate": "2026-06-27",
+      "beforeSHA256": "3aa69b15558ebc3c4b0cf47b612dc49dd8b94b57541492b5ea88348671563751"
+    },
+    {
+      "file": "zhihu-2104994265101291736.json",
+      "slug": "zhihu-2104994265101291736",
+      "title": "学了很多 AI 工具，为什么还是不会做 AI 产品？",
+      "originalPublishDate": "2026-07-23",
+      "publishDate": "2026-06-30",
+      "beforeSHA256": "9a8607e73a7667369145a64abbd52011cc37492bf976a9049ea795544f77f622"
+    },
+    {
+      "file": "yexin-two-trillion-open-weights-and-me.json",
+      "slug": "yexin-two-trillion-open-weights-and-me",
+      "title": "Kimi K3 2.8 万亿、Qwen3.8 2.4 万亿，开源对我意味着什么",
+      "originalPublishDate": "2026-07-23",
+      "publishDate": "2026-07-03",
+      "beforeSHA256": "0627d384b80b3affdf82eceaa8360baf372f597ebce5e59fbacb4834918e3274"
+    },
+    {
+      "file": "yexin-ads-in-the-chat-box.json",
+      "slug": "yexin-ads-in-the-chat-box",
+      "title": "对话框里有了广告，我无所谓，前提是有标记",
+      "originalPublishDate": "2026-07-26",
+      "publishDate": "2026-07-09",
+      "beforeSHA256": "76ec0dee37f223f7ac4c5ea4f588dbcb0b39363ac27d64893f6872f6606ea535"
+    },
+    {
+      "file": "yexin-qwen-image-3-is-real-but-i-cant-edit-it.json",
+      "slug": "yexin-qwen-image-3-is-real-but-i-cant-edit-it",
+      "title": "Qwen-Image-3.0 确实实，可我挪不动它的背景",
+      "originalPublishDate": "2026-07-29",
+      "publishDate": "2026-07-12",
+      "beforeSHA256": "3d908de93c4d5ee32a51b92222a55822b2278a9b13e71b40ad311a5bd84b1b97"
+    },
+    {
+      "file": "zhihu-2105350156958934910.json",
+      "slug": "zhihu-2105350156958934910",
+      "title": "同一个模型，换个产品就像换了个助手？",
+      "originalPublishDate": "2026-07-30",
+      "publishDate": "2026-07-13",
+      "beforeSHA256": "2402652893d4b4a1224311f4a71275af026ccc50ac0f89e4a0a1ced40c067ef8"
+    },
+    {
+      "file": "yexin-would-i-give-it-my-medical-records.json",
+      "slug": "yexin-would-i-give-it-my-medical-records",
+      "title": "我会不会把体检报告交给它",
+      "originalPublishDate": "2026-07-31",
+      "publishDate": "2026-07-18",
+      "beforeSHA256": "93c1ee7b06d2a9771b317c84c83fb279521aa3cd50b741749f9cb8251f4abbf9"
+    },
+    {
+      "file": "yexin-record-once-become-a-skill-rules-or-actions.json",
+      "slug": "yexin-record-once-become-a-skill-rules-or-actions",
+      "title": "做一遍就成 Skill，我想拿审校试试它学到了什么",
+      "originalPublishDate": "2026-08-02",
+      "publishDate": "2026-07-24",
+      "beforeSHA256": "47e1c3ea51a2577e71f1e0e22487661c1fc25ac6de6d060571963eb1b4b62e09"
+    },
+    {
+      "file": "yexin-sharing-credentials-with-agents.json",
+      "slug": "yexin-sharing-credentials-with-agents",
+      "title": "给 Agent 共享凭证这件事，我的几个工具用的是同一把钥匙",
+      "originalPublishDate": "2026-08-05",
+      "publishDate": "2026-07-25",
+      "beforeSHA256": "15c0f15097ef392ab92675abc83b5ac48398190a3594bfffa3e80edbbaa4ea98"
+    },
+    {
+      "file": "zhihu-2105734010026603110.json",
+      "slug": "zhihu-2105734010026603110",
+      "title": "一句“让模型回答得更好”，怎么变成一批可验收的数据？",
+      "originalPublishDate": "2026-08-06",
+      "publishDate": "2026-07-27",
+      "beforeSHA256": "f0fb5aae172506253b8d9b6785e094c4135985ee8b1111972cba09ecf84be806"
+    },
+    {
+      "file": "yexin-shopping-agents-back-on-amazon-who-sees-the-image.json",
+      "slug": "yexin-shopping-agents-back-on-amazon-who-sees-the-image",
+      "title": "购物 Agent 回到亚马逊，商品页要给谁看",
+      "originalPublishDate": "2026-08-10",
+      "publishDate": "2026-07-31",
+      "beforeSHA256": "fc6f2f7546a83268f94e87044b1ae8865aaabb515aaf1d1f5ecd658584b53293"
+    },
+    {
+      "file": "zhihu-2106019728569521602.json",
+      "slug": "zhihu-2106019728569521602",
+      "title": "新版模型赢率更高，为什么我还不敢上线？",
+      "originalPublishDate": "2026-08-13",
+      "publishDate": "2026-08-07",
+      "beforeSHA256": "7a0a87427e47ba81bdee956b5cf2c20e8abada3eb8a02452c855470dc993c8f7"
+    },
+    {
+      "file": "yexin-price-war-and-what-i-still-pay-for.json",
+      "slug": "yexin-price-war-and-what-i-still-pay-for",
+      "title": "降价不再是新闻以后，我每个月还在 AI 上花两千多",
+      "originalPublishDate": "2026-08-15",
+      "publishDate": "2026-08-08",
+      "beforeSHA256": "0ad050af7de202cb1853df3d5ac66100342e90ef846e1714180293167b289de0"
+    },
+    {
+      "file": "yexin-membership-expiry-existing-meals.json",
+      "slug": "yexin-membership-expiry-existing-meals",
+      "title": "食养会员到期，不该让已确认的共餐安排作废",
+      "originalPublishDate": "2026-08-16",
+      "publishDate": "2026-08-13",
+      "beforeSHA256": "8de6f40e7c0986e1a312f80231265e5dc848381d7d165a939f8fccd2f53121dd"
+    },
+    {
+      "file": "yexin-cursor-this-summer-and-whether-i-switch.json",
+      "slug": "yexin-cursor-this-summer-and-whether-i-switch",
+      "title": "Cursor 这个夏天，离我很远",
+      "originalPublishDate": "2026-08-18",
+      "publishDate": "2026-08-15",
+      "beforeSHA256": "b84cdb29462c48b65168966dfc39b7102b6474413d86f1fe3b9d70b4c9c1424f"
+    },
+    {
+      "file": "zhihu-2106396295350989314.json",
+      "slug": "zhihu-2106396295350989314",
+      "title": "模型权重都开了，为什么同一个模型还会答出两种结果？",
+      "originalPublishDate": "2026-08-20",
+      "publishDate": "2026-08-18",
+      "beforeSHA256": "1dd77134a30e0c88f3fb8964a3b5458a34fbb5fc853a185e51735c860c043de4"
+    },
+    {
+      "file": "yexin-scheduled-tasks-became-standard.json",
+      "slug": "yexin-scheduled-tasks-became-standard",
+      "title": "定时任务成了标配，我拿它盯了一两周 ChatGPT、Claude 和 Gemini",
+      "originalPublishDate": "2026-08-20",
+      "publishDate": "2026-08-20",
+      "beforeSHA256": "f4aa866d2939a0b4d23f41a701714bfb45e90d2cc9319e053a49fd9f353e13e0"
+    },
+    {
+      "file": "yexin-qwen-ui-agent-clicked-the-wrong-button.json",
+      "slug": "yexin-qwen-ui-agent-clicked-the-wrong-button",
+      "title": "让 Qwen-UI-Agent 操作 商品图生成工具 的后台，它选错过一次商品",
+      "originalPublishDate": "2026-08-24",
+      "publishDate": "2026-08-26",
+      "beforeSHA256": "12d00fa1b03fced00e4633985693bb8bf331f3ffa6525b9a1c89e0cd2c0a350a"
+    },
+    {
+      "file": "yexin-family-health-profile-ownership.json",
+      "slug": "yexin-family-health-profile-ownership",
+      "title": "替家人建好健康档案，等本人加入时该归谁",
+      "originalPublishDate": "2026-08-24",
+      "publishDate": "2026-08-30",
+      "beforeSHA256": "31909c7ecc83005b828c9b323dfcd0e8d7c65f57b0337edaa2d29a0cfd19e6ab"
+    },
+    {
+      "file": "zhihu-2106694513964143448.json",
+      "slug": "zhihu-2106694513964143448",
+      "title": "拿到模型权重之后，产品团队还要验证什么？",
+      "originalPublishDate": "2026-08-27",
+      "publishDate": "2026-09-01",
+      "beforeSHA256": "d44ddb22ec5e318331daa42d48b16b9f4415ee7ba6d262c62b2b467d045c0848"
+    },
+    {
+      "file": "yexin-cheap-and-small-becoming-default.json",
+      "slug": "yexin-cheap-and-small-becoming-default",
+      "title": "便宜四十倍的模型，和四百兆的翻译模型，同一天",
+      "originalPublishDate": "2026-08-27",
+      "publishDate": "2026-09-05",
+      "beforeSHA256": "a0fd038d6314fc828b5aef92ca500b1d0b4c3f2f2a26f538ead9735724ce8a40"
+    },
+    {
+      "file": "yexin-memory-you-can-edit-line-by-line.json",
+      "slug": "yexin-memory-you-can-edit-line-by-line",
+      "title": "记忆能逐条改了，我删掉的是过时的项目",
+      "originalPublishDate": "2026-08-29",
+      "publishDate": "2026-09-08",
+      "beforeSHA256": "79fe31d88ac379842b0695098c5295da59681017861cc3cf23f8f512eade3170"
+    },
+    {
+      "file": "yexin-claude-in-chrome-first-real-task.json",
+      "slug": "yexin-claude-in-chrome-first-real-task",
+      "title": "浏览器里的 Agent 替我做的第一件真事",
+      "originalPublishDate": "2026-08-31",
+      "publishDate": "2026-09-09",
+      "beforeSHA256": "278255c55fade78a2418a2d65f5e26a77e802edfd7d443f9d46bef77474761ed"
+    },
+    {
+      "file": "yexin-the-copyright-bill-and-our-product-images.json",
+      "slug": "yexin-the-copyright-bill-and-our-product-images",
+      "title": "训练数据的版权账开始算了，我们的商品图算谁的",
+      "originalPublishDate": "2026-09-02",
+      "publishDate": "2026-09-18",
+      "beforeSHA256": "bc89904d2f5d4d43e5975c8c1d52ea4ed1f3a14af1e631fea6738a0ff1df059b"
+    },
+    {
+      "file": "zhihu-2107124394459977080.json",
+      "slug": "zhihu-2107124394459977080",
+      "title": "Dify 跑通了，为什么 AI 应用上线还会卡住？",
+      "originalPublishDate": "2026-09-03",
+      "publishDate": "2026-09-20",
+      "beforeSHA256": "14bcbdc360c3fe311d7b4a63f61579197a180857245a3e37e1eca34c57bbb8ec"
+    },
+    {
+      "file": "yexin-when-ai-should-stay-quiet.json",
+      "slug": "yexin-when-ai-should-stay-quiet",
+      "title": "AI 要开口提醒前，得先承认自己不知道你吃没吃",
+      "originalPublishDate": "2026-09-03",
+      "publishDate": "2026-09-25",
+      "beforeSHA256": "14b51952a5ae30ec6b2792567581832f92877ac68cad3822b2cd5a1e1bb47134"
+    },
+    {
+      "file": "yexin-commerce-agents-beyond-the-demo.json",
+      "slug": "yexin-commerce-agents-beyond-the-demo",
+      "title": "读完 Anthropic 的商业 Agent 指南，饮食规划应用 我重新搭了一遍",
+      "originalPublishDate": "2026-09-04",
+      "publishDate": "2026-09-26",
+      "beforeSHA256": "5f9bbe9fa3f037a550dd0d248aae5cf05625cea26538fde5824a862f84ac9e02"
+    },
+    {
+      "file": "yexin-when-ai-explains-it-too-clearly.json",
+      "slug": "yexin-when-ai-explains-it-too-clearly",
+      "title": "工具调用和 MCP，我听懂了，然后呢",
+      "originalPublishDate": "2026-09-06",
+      "publishDate": "2026-09-29",
+      "beforeSHA256": "8155f9ecf515fdce07e335f8dacf5c9902b7871aaac613aef074a800c66f570d"
+    },
+    {
+      "file": "yexin-astra-rollout-chaos-and-the-apology.json",
+      "slug": "yexin-astra-rollout-chaos-and-the-apology",
+      "title": "Astra 发布混乱，奥尔特曼道歉，我想的是三轮灰度",
+      "originalPublishDate": "2026-09-06",
+      "publishDate": "2026-10-04",
+      "beforeSHA256": "d892f90752660be5563bc4569dcef5589359c7b2ae2da0b8dbd4d58aa1c7ff31"
+    },
+    {
+      "file": "yexin-when-interfaces-are-generated-live.json",
+      "slug": "yexin-when-interfaces-are-generated-live",
+      "title": "界面能被实时生成以后，原型里最不能交出去的是异常情况",
+      "originalPublishDate": "2026-09-07",
+      "publishDate": "2026-10-08",
+      "beforeSHA256": "2be2276fc4721a12dbd3cbae60dbc3b5d9fc400b0ed25cf752f11092090a793c"
+    },
+    {
+      "file": "yexin-what-practice-remains-with-ai.json",
+      "slug": "yexin-what-practice-remains-with-ai",
+      "title": "GPT-6 Astra 帮我省掉的，会不会也包括学习？",
+      "originalPublishDate": "2026-09-09",
+      "publishDate": "2026-10-09",
+      "beforeSHA256": "cb508c9fddc629db970faa7b5ac909a29e4dda31439641ed761c86fe5d396083"
+    },
+    {
+      "file": "zhihu-2107463382693695524.json",
+      "slug": "zhihu-2107463382693695524",
+      "title": "AI 陪伴产品开始增长，什么时候该考虑租算力？",
+      "originalPublishDate": "2026-09-10",
+      "publishDate": "2026-10-13",
+      "beforeSHA256": "432e1e3d963553e75e8f4255321190bdaa09c0f956d58d1da21afc101b50579a"
+    },
+    {
+      "file": "yexin-steelman-prompt-on-my-own-question.json",
+      "slug": "yexin-steelman-prompt-on-my-own-question",
+      "title": "卡兹克那个双向钢人 Prompt，我拿自己的问题跑了一遍",
+      "originalPublishDate": "2026-09-11",
+      "publishDate": "2026-10-15",
+      "beforeSHA256": "08ce53728843f9cf2b8b90dc9de585eb722f33e048fd2cf1adb4b8ad1bf725bf"
+    },
+    {
+      "file": "yexin-two-weeks-of-releases-what-changed-in-my-toolchain.json",
+      "slug": "yexin-two-weeks-of-releases-what-changed-in-my-toolchain",
+      "title": "两周里四家发新模型，我把日常换成了 Astra",
+      "originalPublishDate": "2026-09-14",
+      "publishDate": "2026-10-19",
+      "beforeSHA256": "c882f00445bb8c1be383f0e4659c47b81e0a030bff4a98491ac5a979e1169294"
+    },
+    {
+      "file": "yexin-iris-and-the-search-step-my-agent-doesnt-have.json",
+      "slug": "yexin-iris-and-the-search-step-my-agent-doesnt-have",
+      "title": "小红书开源了搜索 Agent，我的竞品监控只看我给的那几页",
+      "originalPublishDate": "2026-09-15",
+      "publishDate": "2026-10-20",
+      "beforeSHA256": "51459e4a4a73c7e962374c4061f80805678c51c7addb8d7a386a1c965cbc9910"
+    },
+    {
+      "file": "zhihu-2107474497259554247.json",
+      "slug": "zhihu-2107474497259554247",
+      "title": "政务内网要上大模型，部署方案应该从哪里开始？",
+      "originalPublishDate": "2026-09-17",
+      "publishDate": "2026-10-26",
+      "beforeSHA256": "33e30c750a43c558f6f43ac2322c552bdfff9ebdb18c8c3456d2acaca29d5b93"
+    },
+    {
+      "file": "yexin-nutritionist-service-delivery.json",
+      "slug": "yexin-nutritionist-service-delivery",
+      "title": "设计营养师服务，不能把下单当成交付",
+      "originalPublishDate": "2026-09-23",
+      "publishDate": "2026-10-29",
+      "beforeSHA256": "75106d00697b8f568681805a33ad337c41ec22e67467733ecb58d5676c7e8243"
+    },
+    {
+      "file": "zhihu-2107916952899528107.json",
+      "slug": "zhihu-2107916952899528107",
+      "title": "一条提示词能写完种草文，为什么还要拆成工作流？",
+      "originalPublishDate": "2026-09-24",
+      "publishDate": "2026-11-03",
+      "beforeSHA256": "525c795e006837b20b22325332ad493631b3d28ebbb2bf9ebbbd9e12b4eafc38"
+    },
+    {
+      "file": "zhihu-2108517483963589949.json",
+      "slug": "zhihu-2108517483963589949",
+      "title": "竞品看了一圈，第一版还是不知道做什么？一份能指导决策的 AI 竞品分析",
+      "originalPublishDate": "2026-10-08",
+      "publishDate": "2026-11-04",
+      "beforeSHA256": "fd1b4558f507b864b12a8b3edfb12f1c1537f7c7996cf93be075e734b05c7160"
+    },
+    {
+      "file": "zhihu-2108915105186443326.json",
+      "slug": "zhihu-2108915105186443326",
+      "title": "脚本、Prompt、Workflow、Agent、微调，AI 产品第一版该怎么选？",
+      "originalPublishDate": "2026-10-15",
+      "publishDate": "2026-11-10",
+      "beforeSHA256": "cb8b46b3c167cb99056f4fa4c7648d9cc6d6d37a9423dcb007f1126afd3c72ea"
+    },
+    {
+      "file": "zhihu-2109272257789022759.json",
+      "slug": "zhihu-2109272257789022759",
+      "title": "从用户反馈到产品上线：每一步判断，都要能追溯到最初的问题",
+      "originalPublishDate": "2026-10-22",
+      "publishDate": "2026-11-14",
+      "beforeSHA256": "1de0b7577d637b5facdea68c86371b288b8f29c850546966c0c9aec213a4689c"
+    },
+    {
+      "file": "zhihu-2109273904455929950.json",
+      "slug": "zhihu-2109273904455929950",
+      "title": "做企业 AI 产品，先把一个岗位的一项任务讲清楚",
+      "originalPublishDate": "2026-10-29",
+      "publishDate": "2026-11-21",
+      "beforeSHA256": "a54b51f04b2bdefd23c6ee4ec4fa4b275f5c43d1b96c3134e69ca057accaf42c"
+    },
+    {
+      "file": "zhihu-2108144639425385042.json",
+      "slug": "zhihu-2108144639425385042",
+      "title": "AI 产品从想法到上线，最容易卡在哪？拆解产品经理的 5 个工作阶段",
+      "originalPublishDate": "2026-11-01",
+      "publishDate": "2026-11-22",
+      "beforeSHA256": "a9064f8c460435aab2a65f0447ad1cf71dd6a57b5b3439c8e008561ce6acb670"
+    },
+    {
+      "file": "zhihu-2109988571448861581.json",
+      "slug": "zhihu-2109988571448861581",
+      "title": "怎样把产品想法写成 AI 能执行的开发说明？",
+      "originalPublishDate": "2026-11-05",
+      "publishDate": "2026-11-23",
+      "beforeSHA256": "e135eea62b50883d2d46a5d4f302046347e522fab370b8ee491ff2739be5a981"
+    },
+    {
+      "file": "zhihu-2109993899146200365.json",
+      "slug": "zhihu-2109993899146200365",
+      "title": "产品经理如何做好 Vibe Coding：从一句想法到可交付产品",
+      "originalPublishDate": "2026-11-12",
+      "publishDate": "2026-11-29",
+      "beforeSHA256": "6cbe611011d1dec2f1ad3e9ddc13d3dd83628e3435d80aea4e6bf2027f96baa3"
+    },
+    {
+      "file": "zhihu-2110785875743356784.json",
+      "slug": "zhihu-2110785875743356784",
+      "title": "Vibe Coding 做出网页之后，产品经理还要管什么？",
+      "originalPublishDate": "2026-11-19",
+      "publishDate": "2026-12-02",
+      "beforeSHA256": "34ed67803fd06c7fcba3922cf863960a258010db9535dc53cf8e38b9e21653c4"
+    },
+    {
+      "file": "zhihu-2110787906835109618.json",
+      "slug": "zhihu-2110787906835109618",
+      "title": "把个人网站交给 AI 之后，怎样掌握代码、版本和发布？",
+      "originalPublishDate": "2026-11-26",
+      "publishDate": "2026-12-03",
+      "beforeSHA256": "fad334dfdbf63ee77ebbe583f9c461d8d3ca2ff2a0bac277889bfd9d125f0ee6"
+    },
+    {
+      "file": "zhihu-2110786995740058976.json",
+      "slug": "zhihu-2110786995740058976",
+      "title": "AI 开始写代码，产品经理应该先交出怎样的开发说明？",
+      "originalPublishDate": "2026-12-03",
+      "publishDate": "2026-12-09",
+      "beforeSHA256": "d57a4a6d20ee1445e6db6d43ff8318a810a2b1d0c863297b14db6fb430bbb693"
+    },
+    {
+      "file": "xhs-6b05716600000000220394f1.json",
+      "slug": "xhs-6b05716600000000220394f1",
+      "title": "选AI模型别只看排行榜！📊",
+      "originalPublishDate": "2026-12-04",
+      "publishDate": "2026-12-11",
+      "beforeSHA256": "bc7af6db002cfeac46821dfa913af5425d504ff28f729d32422149e7a1bde1b7"
+    }
+  ]
+}

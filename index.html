@@ -2153,58 +2153,25 @@
 
 ## 技术与验证范围
 
-本条依据实际源码模块整理，未复制应用源码或重新打包安装程序。macOS 原生交互、系统权限、模型账号、语音模型资源与签名构建需要在符合要求的 Mac 上进一步验证。仓库中的测试文件存在，不等于本次已经执行并通过这些测试。 效率工具 效率工具 知识管理 MCP Codex CLI SenseVoice Swift 6 SwiftUI AppKit SwiftData RTFD MCP" data-tags="[&quot;效率工具&quot;,&quot;知识管理&quot;,&quot;MCP&quot;]" data-series="" data-status="planned" data-tech="[&quot;Swift 6&quot;,&quot;SwiftUI&quot;,&quot;AppKit&quot;,&quot;SwiftData&quot;,&quot;RTFD&quot;,&quot;MCP&quot;]" data-ai="[&quot;Codex CLI&quot;,&quot;SenseVoice&quot;]"><img class="content-cover" src="/assets/uploads/hxy-reference/quicknote-screen.webp" alt="QuickNote · macOS AI 便签" loading="lazy"><div class="content-card-inner"><p class="content-eyebrow">规划中 · 效率工具</p><h3><a href="/vibe-coding/reference-hxy-quicknote/">QuickNote · macOS AI 便签</a></h3><p class="content-description">面向 macOS 的原生 AI 便签，把划词翻译、截图问答、语音转写与知识回存连成一条轻量流程。支持富文本和附件、本地全文与语义检索、带引用的便签问答；通过 Codex / MCP 整理授权笔记，写入前由用户确认。</p><div class="content-tags"><span class="content-tag">Swift 6</span><span class="content-tag">SwiftUI</span><span class="content-tag">AppKit</span><span class="content-tag">SwiftData</span><span class="content-tag">RTFD</span><span class="content-tag">MCP</span></div><p class="content-meta">更新于 2026.12.09</p><a class="content-text-link" href="/vibe-coding/reference-hxy-quicknote/">查看作品 <span aria-hidden="true">↗</span></a></div></article><article class="content-card" data-kind="vibe" data-category="AI 工作流" data-search="百搭剪辑 · AI 剪辑工作台 面向课程、直播和访谈长录像的本地 AI 剪辑工作台，串联转写、选片、竖屏剪辑、字幕、文案、封面与多平台排期。默认在选片、看片、选封面和发布授权四处等待确认，并记录修改意见、卡住提醒与发布后的数据复盘。 ## 一场录像怎样变成可交付短片
+本条依据实际源码模块整理，未复制应用源码或重新打包安装程序。macOS 原生交互、系统权限、模型账号、语音模型资源与签名构建需要在符合要求的 Mac 上进一步验证。仓库中的测试文件存在，不等于本次已经执行并通过这些测试。 效率工具 效率工具 知识管理 MCP Codex CLI SenseVoice Swift 6 SwiftUI AppKit SwiftData RTFD MCP" data-tags="[&quot;效率工具&quot;,&quot;知识管理&quot;,&quot;MCP&quot;]" data-series="" data-status="planned" data-tech="[&quot;Swift 6&quot;,&quot;SwiftUI&quot;,&quot;AppKit&quot;,&quot;SwiftData&quot;,&quot;RTFD&quot;,&quot;MCP&quot;]" data-ai="[&quot;Codex CLI&quot;,&quot;SenseVoice&quot;]"><img class="content-cover" src="/assets/uploads/hxy-reference/quicknote-screen.webp" alt="QuickNote · macOS AI 便签" loading="lazy"><div class="content-card-inner"><p class="content-eyebrow">规划中 · 效率工具</p><h3><a href="/vibe-coding/reference-hxy-quicknote/">QuickNote · macOS AI 便签</a></h3><p class="content-description">面向 macOS 的原生 AI 便签，把划词翻译、截图问答、语音转写与知识回存连成一条轻量流程。支持富文本和附件、本地全文与语义检索、带引用的便签问答；通过 Codex / MCP 整理授权笔记，写入前由用户确认。</p><div class="content-tags"><span class="content-tag">Swift 6</span><span class="content-tag">SwiftUI</span><span class="content-tag">AppKit</span><span class="content-tag">SwiftData</span><span class="content-tag">RTFD</span><span class="content-tag">MCP</span></div><p class="content-meta">更新于 2026.12.09</p><a class="content-text-link" href="/vibe-coding/reference-hxy-quicknote/">查看作品 <span aria-hidden="true">↗</span></a></div></article><article class="content-card" data-kind="vibe" data-category="工作台设计" data-search="PostPilot · AI 内容策划与排期 将内容策划、排版预览、视觉制作及发布日历连接起来，适合研究创作任务怎样从建议转为可交付材料。 ## 项目概览
 
-### 先把话题讲完整
+本页整理项目公开资料，具体功能尚未在本地完整验证。
 
-整理素材并转写后，先提出候选片段、起止时间和推荐理由。片段以话题完整为先，默认目标时长为 1–3 分钟；没有合适内容时可以不剪，不为凑数量硬拆。
+将内容策划、排版预览、视觉制作及发布日历连接起来，适合研究创作任务怎样从建议转为可交付材料。
 
-### 再形成成片和发布材料
+## 可参考的设计问题
 
-选定片段后组织竖屏剪辑、去停顿、字幕与标题栏。标题、简介和话题标签按目标平台分别准备；封面以文字和图形为主，提供横竖版候选。修改意见随片段保留，重剪时可逐条核对。
+- 内容策划
+- 排版预览
+- 发布排期
 
-## 四个人工判断关卡
+## 资源与验证范围
 
-1. 挑片段：决定哪些内容值得继续。
-2. 看成片：通过或给出具体修改意见。
-3. 选封面：核对信息是否清楚、风格是否合适。
-4. 发布授权：确认平台、内容与定时时间。
+公开仓库采用 MIT 许可；已下载 10 张仓库内的展示截图，保留版权与许可。 本次没有安装模型、配置 API 密钥、连接社媒账号或执行真实业务操作。
 
-AI 代审是可选能力；平台授权和费用确认仍需明确处理，不能因为选择自动化就略过账号与发布权限。
+相关版权声明与完整条款保留在随附的 MIT 许可文件中。
 
-## 任务控制与持续调整
-
-流程保留取消、恢复和重试入口，排队或处理过久的任务进入待处理。采纳与否定反馈分别记录，区分工具故障和内容偏好，避免把一次执行失败误学成创作者口味。发布后的数据用于复盘与提出改进建议，规则是否调整仍由使用者确认。
-
-## 常见问题
-
-### 需要什么环境
-
-原版当前面向 Apple 芯片 Mac，需要 ChatCut 及一种支持的 AI Agent。网页展示不等于 Windows 上已经能直接运行整套流程。
-
-### 哪些素材更适合
-
-课程、访谈、直播回放和论坛等长录像更适合。片长、风格与目标平台可以配置，仍以内容完整和可独立观看为准。
-
-### 有哪些费用
-
-工作流以 MIT 协议开放；AI 账号额度、模型调用或 ChatCut 积分可能产生费用。涉及消耗时应先确认，不能把工作流免费理解为所有第三方服务免费。
-
-### 发布平台支持到什么程度
-
-原版说明中抖音流程较成熟，视频号、小红书、B 站和快手仍标注为实验范围，可能需要人工补充步骤。定时设置后要回到平台核对是否实际排上；平台每日排期限制满后顺延，不等于已经发布成功。
-
-### 能用手机查看吗
-
-可选开放同一 Wi-Fi 下的局域网工作台，开放前必须设置密码，默认只在本机访问。这不是无条件开放的公网服务。
-
-## 数据与操作边界
-
-原始录像保留，不因流程执行而删除或改写；本地状态与转写在设备上管理。使用外部剪辑、模型或发布服务时，还需分别核对相应的数据处理和授权。原版展示动画和统计为模拟案例，本次未运行真实端到端任务。
-
-## 协议说明
-
-按 MIT 开源工作流整理展示，必要的版权及许可信息保留在资源记录中。 AI 工作流 人机协作 内容生产 Claude Code Codex Cursor CLI Pi Python SQLite FFmpeg ChatCut" data-tags="[&quot;人机协作&quot;,&quot;内容生产&quot;]" data-series="" data-status="in_progress" data-tech="[&quot;Python&quot;,&quot;SQLite&quot;,&quot;FFmpeg&quot;,&quot;ChatCut&quot;]" data-ai="[&quot;Claude Code&quot;,&quot;Codex&quot;,&quot;Cursor CLI&quot;,&quot;Pi&quot;]"><img class="content-cover" src="/assets/uploads/vibe/baida-clip-cover.png" alt="百搭剪辑 · AI 剪辑工作台" loading="lazy"><div class="content-card-inner"><p class="content-eyebrow">开发中 · AI 工作流</p><h3><a href="/vibe-coding/video-workflow/">百搭剪辑 · AI 剪辑工作台</a></h3><p class="content-description">面向课程、直播和访谈长录像的本地 AI 剪辑工作台，串联转写、选片、竖屏剪辑、字幕、文案、封面与多平台排期。默认在选片、看片、选封面和发布授权四处等待确认，并记录修改意见、卡住提醒与发布后的数据复盘。</p><div class="content-tags"><span class="content-tag">Python</span><span class="content-tag">SQLite</span><span class="content-tag">FFmpeg</span><span class="content-tag">ChatCut</span></div><p class="content-meta">更新于 2026.12.09</p><a class="content-text-link" href="/vibe-coding/video-workflow/">查看作品 <span aria-hidden="true">↗</span></a></div></article></div></section><section class="content-section" id="thoughts-preview" aria-label="思考与文章精选"><div class="content-section-heading"><div><p class="content-eyebrow">THOUGHTS & WRITING</p><h2>思考与文章</h2><p class="content-description">记录思考，沉淀观点，探索 AI 产品的更多可能。</p></div><a class="content-text-link" href="/thoughts/">查看全部 <span aria-hidden="true">↗</span></a></div><div class="content-grid"><article class="content-card" data-kind="thought" data-category="模型选型与评测" data-search="选AI模型别只看排行榜！📊 🎯 真正适合你的 AI，不一定是跑分最高的，而是能够稳定完成任务、减少返工、控制成本的模型。 ![配图 1](/assets/uploads/articles/xhs-6b05716600000000220394f1-1.png)
+[打开本地展示页](/reference/postpilot/) 工作台设计 工作台设计" data-tags="[&quot;工作台设计&quot;]" data-series="" data-status="planned" data-tech="[]" data-ai="[]"><img class="content-cover" src="/assets/uploads/hxy-reference/postpilot/layout-workshop.webp" alt="PostPilot · AI 内容策划与排期" loading="lazy"><div class="content-card-inner"><p class="content-eyebrow">规划中 · 工作台设计</p><h3><a href="/vibe-coding/reference-hxy-postpilot/">PostPilot · AI 内容策划与排期</a></h3><p class="content-description">将内容策划、排版预览、视觉制作及发布日历连接起来，适合研究创作任务怎样从建议转为可交付材料。</p><div class="content-tags"></div><p class="content-meta">更新于 2026.12.09</p><a class="content-text-link" href="/vibe-coding/reference-hxy-postpilot/">查看作品 <span aria-hidden="true">↗</span></a></div></article></div></section><section class="content-section" id="thoughts-preview" aria-label="思考与文章精选"><div class="content-section-heading"><div><p class="content-eyebrow">THOUGHTS & WRITING</p><h2>思考与文章</h2><p class="content-description">记录思考，沉淀观点，探索 AI 产品的更多可能。</p></div><a class="content-text-link" href="/thoughts/">查看全部 <span aria-hidden="true">↗</span></a></div><div class="content-grid"><article class="content-card" data-kind="thought" data-category="模型选型与评测" data-search="选AI模型别只看排行榜！📊 🎯 真正适合你的 AI，不一定是跑分最高的，而是能够稳定完成任务、减少返工、控制成本的模型。 ![配图 1](/assets/uploads/articles/xhs-6b05716600000000220394f1-1.png)
 
 🚀 现在 AI 模型更新越来越快！
 

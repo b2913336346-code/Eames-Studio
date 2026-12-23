@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<link rel="canonical" href="https://wenxv.com/vibe-coding/jianke/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>剪刻 · 把长录像剪成你的风格</title>
+<meta name="description" content="剪刻是一款开源的本地 AI 剪辑工作台。从课程、直播和访谈中挑片段，按单片风格剪辑、做封面、写文案，再通过 ChatCut 定时发布和复盘作品数据。">
+<meta property="og:title" content="剪刻 · 把长录像剪成你的风格">
+<meta property="og:description" content="在工作台直接看流程、改标准。选片、成片、封面、文案可以跟随项目默认，也可以为每条片子单独选择。">
+<meta name="theme-color" content="#faf9f6">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%2320242c%22%2F%3E%3Cpath%20fill%3D%22%23ffbc46%22%20d%3D%22M17%2045V15Q17%2010%2022%2013L34%2020Z%22%2F%3E%3Cpath%20fill%3D%22%23fff5df%22%20d%3D%22M19%2052L39%2023L52%2030Q56%2032%2052%2035L23%2052Q21%2053%2019%2052Z%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{
+  --bg:#faf9f6;--bg2:#f1f0eb;--card:#ffffff;--line:#e2e0da;--line2:#cbc9c2;
+  --tx:#20242c;--tx2:#485361;--tx3:#606975;
+  --gold:#985000;--gold2:#783900;--goldbg:rgba(196,122,20,.10);
+  --me:#165ea3;--mebg:rgba(26,103,180,.10);--ok:#13734d;
+  --r:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.gold{color:var(--gold)}
+.dim{color:var(--tx2)}
+section{padding:94px 0;position:relative;scroll-margin-top:64px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.12em;color:var(--gold);font-weight:600;margin-bottom:18px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--gold);border-radius:2px}
+h2{font-size:clamp(30px,4.4vw,48px);line-height:1.2;font-weight:800;letter-spacing:-.01em;margin-bottom:18px}
+.lead{font-size:18px;color:var(--tx2);max-width:680px}
+
+/* 导航 */
+nav{position:sticky;top:0;z-index:50;background:rgba(250,249,246,.94);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(255,255,255,.05)}
+nav .wrap{display:flex;align-items:center;height:64px;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.02em}
+.logo svg{width:28px;height:28px}
+nav .links{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--tx2)}
+nav .links a:hover{color:var(--tx)}
+
+/* 首屏 */
+.hero{padding:84px 0 96px;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:-200px -200px auto auto;width:760px;height:760px;background:radial-gradient(closest-side,rgba(196,122,20,.16),transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.tag{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:999px;background:var(--goldbg);border:1px solid rgba(196,122,20,.25);color:var(--gold2);font-size:13px;margin-bottom:26px}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(19,115,77,.18);font-style:normal}
+h1,h2,.lead,.hero p.sub,.look-notes p{text-wrap:balance}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.12;font-weight:900;letter-spacing:-.02em;margin-bottom:22px}
+.hero p.sub{font-size:19px;color:var(--tx2);margin-bottom:34px;max-width:560px}
+.hero p.sub b{color:var(--tx);font-weight:600}
+
+.btn{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;background:var(--gold);color:#ffffff;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:transform .15s,background .2s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn svg{width:17px;height:17px}
+.btn.done{background:var(--ok)}
+.hint{font-size:13px;color:var(--tx3);margin-top:12px}
+.agents{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;align-items:center;font-size:13px;color:var(--tx3)}
+
+
+/* 首屏动画:迷你工作台 */
+.demo{background:linear-gradient(180deg,#ffffff,#f5f6f8);border:1px solid var(--line2);border-radius:20px;box-shadow:0 40px 100px -40px rgba(35,45,65,.12),0 0 0 1px rgba(255,255,255,.02) inset;overflow:hidden}
+.demo .bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--tx3)}
+.demo .bar i{width:11px;height:11px;border-radius:50%;background:#c7ccd4}
+.demo .bar i:nth-child(1){background:#ff5f57}.demo .bar i:nth-child(2){background:#febc2e}.demo .bar i:nth-child(3){background:#28c840}
+.demo .bar span{margin-left:10px}
+.demo .file{margin:16px 16px 6px;display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--bg2);border:1px dashed var(--line2);border-radius:12px;font-size:13.5px;transition:all .4s}
+.demo .file .ic{width:34px;height:34px;border-radius:9px;background:var(--goldbg);display:grid;place-items:center;font-size:17px}
+.demo .file small{display:block;color:var(--tx3);font-size:12px}
+.demo .file.in{border-style:solid;border-color:rgba(196,122,20,.45)}
+.steps{list-style:none;padding:8px 16px 4px}
+.steps li{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;font-size:14px;color:var(--tx3);transition:all .35s}
+.steps li .n{font-size:15px;text-align:center;filter:grayscale(1);opacity:.55;transition:all .35s}
+.steps li .who{font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--tx3)}
+.steps li.me .who{color:var(--me);border-color:rgba(26,103,180,.3)}
+.steps li .st{font-size:12px;min-width:64px;text-align:right;color:var(--tx3)}
+.steps li.run{background:var(--goldbg);color:var(--tx)}
+.steps li.run .n{filter:none;opacity:1}
+.steps li.run .st{color:var(--gold)}
+.steps li.ok{color:var(--tx2)}
+.steps li.ok .n{filter:none;opacity:.9}
+.steps li.ok .st{color:var(--ok)}
+.steps li.me.run{background:var(--mebg)}
+.steps li.me.run .st{color:var(--me)}
+.plats{display:flex;gap:8px;padding:10px 16px 16px;flex-wrap:wrap}
+.plats span{font-size:12px;padding:5px 10px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);color:var(--tx3);transition:all .4s}
+.plats span.on{color:#ffffff;background:var(--ok);border-color:var(--ok);font-weight:600}
+.demo .log{border-top:1px solid var(--line);padding:11px 16px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--tx3);min-height:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo .log b{color:var(--gold);font-weight:500}
+
+/* 名字 */
+.name{padding:0 0 30px}
+.name .wrap{display:flex;gap:14px;align-items:center;justify-content:center;color:var(--tx3);font-size:14px;flex-wrap:wrap;text-align:center}
+.name b{color:var(--tx2);font-weight:600}
+
+/* ===== 通用:演示里的光标、封面、手机 ===== */
+.cursor{position:absolute;left:0;top:0;width:24px;height:24px;z-index:20;pointer-events:none;opacity:0;transform:translate(85%,85%);transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .3s}
+.cursor.show{opacity:1}
+.cursor svg{width:24px;height:24px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.cursor::after{content:"";position:absolute;left:-8px;top:-8px;width:20px;height:20px;border-radius:50%;border:2px solid var(--gold);opacity:0}
+.cursor.down::after{animation:ripple .45s ease-out}
+@keyframes ripple{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(1.8)}}
+.cov{position:relative;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 72% 28%,#3b2c0b,#0e0e13 62%);border:1px solid #2c2c36;display:flex;flex-direction:column;justify-content:flex-end;padding:9%;font-size:12px}
+.cov b{position:relative;z-index:1;font-weight:900;color:#fff;line-height:1.15;font-size:1.15em;letter-spacing:-.01em}
+.cov b em{font-style:normal;color:var(--gold)}
+.cov .shp{position:absolute;top:11%;right:11%;width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff1c2,#f5c04a 42%,#7a4f00);box-shadow:0 10px 26px rgba(196,122,20,.35)}
+.cov .shp.cube{border-radius:18%;transform:rotate(14deg);background:linear-gradient(140deg,#ffe8a6,#f5c04a 45%,#8a5a00)}
+.cov .shp.ring{background:none;border:7px solid var(--gold);box-shadow:0 0 20px rgba(196,122,20,.4),inset 0 0 14px rgba(196,122,20,.4)}
+.cov .shp.bars{border-radius:4px;background:linear-gradient(90deg,var(--gold) 0 22%,transparent 22% 39%,#c99528 39% 61%,transparent 61% 78%,#8a5a00 78%);clip-path:polygon(0 60%,22% 60%,22% 30%,39% 30%,39% 30%,61% 30%,61% 0,78% 0,78% 100%,0 100%)}
+.phone{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:linear-gradient(165deg,#2a2a36,#111117 70%);border:1px solid var(--line2)}
+.phone .pt{position:absolute;top:9%;left:6%;right:6%;background:var(--gold);color:#ffffff;font-weight:800;font-size:9.5px;white-space:nowrap;overflow:hidden;line-height:1.3;padding:4px 6px;border-radius:4px;text-align:center}
+.phone .blob{position:absolute;left:50%;top:44%;width:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 35%,#4a4a5a,#22222b);opacity:.9}
+.phone .blob::after{content:"";position:absolute;left:50%;top:100%;width:150%;height:70%;transform:translateX(-50%);border-radius:50% 50% 0 0;background:#2a2a35}
+.phone .sb{position:absolute;bottom:14%;left:8%;right:8%;text-align:center;font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000}
+.phone .pb{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.08)}
+.phone .pb i{display:block;height:100%;width:0;background:var(--gold)}
+.dtag{position:absolute;top:12px;right:14px;font-size:11px;color:var(--tx3);border:1px solid var(--line);border-radius:6px;padding:1px 7px;z-index:5}
+
+/* ===== 它能做什么:四段可视化 ===== */
+.feat{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center;margin-top:80px}
+.feat.rev .ftxt{order:2}
+.ftxt .fno{font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--gold);letter-spacing:.12em;margin-bottom:12px}
+.ftxt h3{font-size:clamp(24px,2.8vw,31px);line-height:1.35;margin-bottom:14px;font-weight:800}
+.ftxt p{color:var(--tx2);font-size:16px}
+.pts{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:8px}
+.pts li{font-size:14.5px;color:var(--tx2);padding-left:24px;position:relative}
+.pts li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.fvis{position:relative;background:linear-gradient(180deg,#ffffff,#f5f6f8);border:1px solid var(--line2);border-radius:20px;padding:42px 26px 26px;min-height:350px;overflow:hidden;box-shadow:0 30px 80px -40px rgba(35,45,65,.12)}
+.fvis .cap{font-size:12.5px;color:var(--tx3);margin-bottom:8px}
+
+/* A 全自动 */
+.tl{position:relative;height:58px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:24px}
+.wave{position:absolute;inset:9px 10px;display:flex;align-items:center;gap:2px}
+.wave i{flex:1;background:#c7ccd4;border-radius:2px}
+.sg{position:absolute;top:0;bottom:0;border:2px solid transparent;border-radius:6px;transition:all .5s}
+.g1{left:15%;width:9%}.g2{left:46%;width:11%}.g3{left:75%;width:8%}
+.scA.s2 .sg{background:rgba(196,122,20,.26);border-color:var(--gold)}
+.scan{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--gold);box-shadow:0 0 12px var(--gold);opacity:0}
+.scA.s1 .scan{opacity:1;animation:scan 1.5s linear forwards}
+.scA.s2 .scan{opacity:0}
+@keyframes scan{to{left:100%}}
+.scA .phones{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:300px;margin:0 auto 22px}
+.scA .phone{opacity:0;transform:translateY(-40px) scale(.5);transition:all .6s cubic-bezier(.2,.8,.2,1.15)}
+.scA .phone:nth-child(2){transition-delay:.12s}.scA .phone:nth-child(3){transition-delay:.24s}
+.scA.s3 .phone{opacity:1;transform:none}
+.scA.s3 .phone .pb i{animation:fill 2.4s .6s linear forwards}
+@keyframes fill{to{width:100%}}
+.pl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pl span{font-size:12px;padding:5px 11px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);color:var(--tx3);transition:all .35s}
+.scA.s4 .pl span{background:var(--ok);border-color:var(--ok);color:#ffffff;font-weight:600}
+.scA.s4 .pl span:nth-child(2){transition-delay:.12s}.scA.s4 .pl span:nth-child(3){transition-delay:.24s}.scA.s4 .pl span:nth-child(4){transition-delay:.36s}.scA.s4 .pl span:nth-child(5){transition-delay:.48s}
+.pl em{width:100%;text-align:center;font-style:normal;font-size:12.5px;color:var(--ok);opacity:0;transition:opacity .4s .6s;margin-top:4px}
+.scA.s4 .pl em{opacity:1}
+
+/* B 自我迭代 */
+.scB .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cand{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:14px;transition:opacity .4s}
+.cand .ct{font-weight:600;font-size:14px;line-height:1.5}
+.cand .cm{font-size:12px;color:var(--tx3);margin:4px 0 12px}
+.cb{display:flex;gap:8px}
+.cb span{flex:1;text-align:center;padding:6px;border-radius:8px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx2);font-size:13px;transition:all .2s}
+.cb .no.tapped{background:rgba(255,95,87,.16);border-color:#ff5f57;color:#b1332c}
+.scB.s2 .cand{opacity:.5}
+.note{margin-top:12px;font-size:13px;line-height:1.6;background:var(--mebg);border:1px solid rgba(26,103,180,.3);color:#174f85;border-radius:10px;padding:10px 12px;opacity:0;transform:translateY(8px);transition:all .4s}
+.scB.s2 .note{opacity:1;transform:none}
+.pref,.std{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px}
+.pref{margin-bottom:12px}
+.pref b,.std b{display:block;font-size:12.5px;color:var(--tx2);margin-bottom:6px}
+.pr{display:flex;justify-content:space-between;padding:3px 0;color:var(--tx3)}
+.pr em{font-style:normal;color:var(--gold);font-weight:700}
+.scB.s3 .pr.hot{color:var(--tx)}
+.scB.s3 .pr.hot em{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.6)}}
+.std .ln{color:var(--tx3);padding:2px 0}
+.std .ln.new{color:var(--gold);font-weight:600;max-height:0;opacity:0;overflow:hidden;transition:all .5s}
+.scB.s4 .std .ln.new{max-height:40px;opacity:1}
+.std .ok{font-size:11.5px;color:var(--tx3);margin-top:6px;opacity:0;transition:opacity .4s .4s}
+.scB.s4 .std .ok{opacity:1}
+
+/* C 学习能力 */
+.scC .cgrid{display:grid;grid-template-columns:1.15fr auto 1fr;gap:16px;align-items:center}
+.refs{background:var(--bg2);border:1px dashed var(--line2);border-radius:12px;padding:12px;transition:border-color .4s}
+.refs .fd{font-size:12px;color:var(--tx3);margin-bottom:10px}
+.refs .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.refs .cov{font-size:9px;opacity:0;transform:translateY(-26px) rotate(-8deg);transition:all .5s cubic-bezier(.2,.8,.2,1.1)}
+.refs .cov:nth-child(2){transition-delay:.15s}.refs .cov:nth-child(3){transition-delay:.3s}
+.scC.s1 .refs{border-color:rgba(196,122,20,.5)}
+.scC.s1 .refs .cov{opacity:1;transform:none}
+.arw{font-size:24px;color:var(--gold);opacity:.2;transition:opacity .4s}
+.scC.s2 .arw{opacity:1}
+.prof{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12.5px;margin-bottom:12px}
+.prof b{display:block;color:var(--tx2);margin-bottom:4px}
+.chip{display:inline-block;margin:5px 4px 0 0;padding:2px 9px;border-radius:999px;background:var(--goldbg);color:var(--gold2);font-size:11.5px;opacity:0;transform:scale(.7);transition:all .3s}
+.scC.s2 .chip{opacity:1;transform:none}
+.scC.s2 .chip:nth-of-type(2){transition-delay:.2s}.scC.s2 .chip:nth-of-type(3){transition-delay:.4s}.scC.s2 .chip:nth-of-type(4){transition-delay:.6s}
+.gen{text-align:center}
+.gen .cov{width:62%;margin:0 auto;font-size:14px;opacity:0;filter:blur(12px);transform:scale(.9);transition:all .8s}
+.scC.s3 .gen .cov{opacity:1;filter:none;transform:none;box-shadow:0 0 0 2px var(--gold),0 16px 40px -10px rgba(196,122,20,.5)}
+.gen small{display:block;margin-top:8px;font-size:12px;color:var(--tx3);opacity:0;transition:opacity .4s .5s}
+.scC.s3 .gen small{opacity:1;color:var(--gold)}
+
+/* D 数据 */
+.scD .dgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+.vr{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:8px 12px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;margin-bottom:8px;color:var(--tx2)}
+.vr .vn{color:var(--tx);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{margin-top:14px;font-size:12.5px;color:var(--tx2)}
+.br{display:grid;grid-template-columns:70px 1fr 36px;align-items:center;gap:8px;margin:8px 0}
+.br i{display:block;height:12px;border-radius:6px;background:var(--gold);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.br.lo i{background:#667080}
+.br b{font-weight:600;color:var(--tx)}
+.scD.s2 .br i{width:var(--w)}
+.prop{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:14px;font-size:13px;opacity:0;transform:translateY(10px);transition:all .45s}
+.scD.s3 .prop{opacity:1;transform:none}
+.prop b{display:block;color:var(--gold);margin-bottom:6px}
+.prop p{color:var(--tx2);line-height:1.6;margin-bottom:12px}
+.prop .cb .yes.tapped{background:var(--ok);border-color:var(--ok);color:#ffffff;font-weight:600}
+.ver{margin-top:12px;font-size:13px;color:var(--ok);text-align:center;opacity:0;transition:opacity .4s}
+.scD.s5 .ver{opacity:1}
+
+/* ===== 你能拿到什么 ===== */
+.ba{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;margin-top:48px}
+.before,.after{border-radius:20px;padding:26px 28px;border:1px solid var(--line2)}
+.before{background:var(--bg2)}
+.after{background:linear-gradient(180deg,rgba(196,122,20,.08),var(--card));border-color:rgba(196,122,20,.3);display:flex;flex-direction:column}
+.bah{font-size:14px;font-weight:700;color:var(--tx2);margin-bottom:16px;letter-spacing:.04em}
+.after .bah{color:var(--gold)}
+.chores{list-style:none;counter-reset:c;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px}
+.chores li{counter-increment:c;position:relative;padding:8px 10px 8px 34px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--tx);transition:color .4s var(--d),background .4s var(--d),border-color .4s var(--d)}
+.chores li::before{content:counter(c);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:17px;height:17px;border-radius:50%;background:#dce0e6;color:var(--tx3);font-size:10.5px;display:grid;place-items:center;font-weight:700;transition:all .4s var(--d)}
+.chores li::after{content:"";position:absolute;left:34px;right:10px;top:50%;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--d)}
+.scE.s1 .chores li{color:var(--tx3);background:transparent;border-color:transparent}
+.scE.s1 .chores li::after{transform:scaleX(1)}
+.scE.s1 .chores li::before{content:"✓";background:var(--goldbg);color:var(--gold)}
+.taps{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}
+.tp{border-radius:14px;background:var(--card);border:1px solid var(--line2);padding:16px;display:flex;flex-direction:column;gap:2px;opacity:.35;transform:scale(.96);transition:all .45s var(--d)}
+.tp span{font-size:24px;margin-bottom:6px}
+.tp b{font-size:17px}
+.tp small{font-size:12.5px;color:var(--tx3)}
+.scE.s1 .tp{opacity:1;transform:none;border-color:rgba(26,103,180,.45);box-shadow:0 10px 30px -18px rgba(26,103,180,.6)}
+.aih{margin-top:16px;text-align:center;font-size:14px;color:var(--ok);opacity:0;transition:opacity .5s 3.1s}
+.scE.s1 .aih{opacity:1}
+.geth{font-size:clamp(22px,2.6vw,28px);font-weight:800;margin:76px 0 24px}
+.deliv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dv{min-width:0}
+.dv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 20px;transition:border-color .25s,transform .25s}
+.dv:hover{border-color:rgba(196,122,20,.4);transform:translateY(-3px)}
+.dvv{height:190px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);margin-bottom:16px;display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden}
+.dv>b{display:block;font-size:16.5px;margin-bottom:6px}
+.dv>p{font-size:13.5px;color:var(--tx2)}
+.mini3{display:flex;gap:6px;height:100%;justify-content:center;min-width:0}
+.mini3 .phone{height:100%;width:auto;flex:0 1 auto;aspect-ratio:9/16}
+.mini3 .phone .pt{font-size:7.5px;padding:3px 4px}
+.mini3 .phone .sb{font-size:7.5px}
+.covs{display:flex;gap:8px;align-items:center;justify-content:center;height:100%;min-width:0}
+.covs .cov{height:100%;font-size:10px;flex:none}
+.covs .cov.h{height:auto;width:52%;flex:none;aspect-ratio:16/9;font-size:11px}
+.covs .cov.h .shp{width:30%;top:12%;right:7%}
+.cps{width:100%;min-width:0;display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:var(--tx)}
+.cps div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cps i{font-style:normal;color:var(--gold);font-weight:700;margin-right:6px;font-size:11px}
+.sch{width:100%;display:flex;flex-direction:column;gap:7px;font-size:12.5px}
+.sch div{display:flex;justify-content:space-between;background:var(--card);border:1px solid rgba(19,115,77,.3);border-radius:8px;padding:8px 10px}
+.sch em{font-style:normal;color:var(--ok);font-weight:600}
+@media (max-width:1000px){
+  .ba{grid-template-columns:1fr}
+  .deliv{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .chores{grid-template-columns:1fr}
+  .deliv{grid-template-columns:1fr}
+  .before,.after{padding:20px 16px}
+}
+
+/* ===== 怎么跑:模拟工作台 ===== */
+.sim{position:relative;margin-top:44px;background:linear-gradient(180deg,#ffffff,#f6f7fa);border:1px solid var(--line2);border-radius:22px;overflow:hidden;box-shadow:0 40px 100px -50px rgba(35,45,65,.12)}
+.simbar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--tx3);flex-wrap:wrap}
+.simbar .dots{display:flex;gap:6px}.simbar .dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.simbar .dots i:nth-child(2){background:#febc2e}.simbar .dots i:nth-child(3){background:#28c840}
+.simbar .ctl{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sbtn{padding:5px 12px;border-radius:8px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx2);font-size:13px;cursor:pointer;font-family:inherit}
+.sbtn:hover{border-color:var(--gold);color:var(--gold)}
+.toggle{display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--tx2);cursor:pointer;user-select:none}
+.toggle .sw{width:50px;height:28px;border-radius:999px;background:#dce0e6;position:relative;transition:background .25s;flex:none}
+.toggle .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .25s}
+.toggle.on .sw{background:var(--gold)}
+.toggle.on .sw::after{transform:translateX(22px)}
+.toggle.sm{font-size:13px;gap:8px}
+.toggle.sm .sw{width:40px;height:22px}
+.toggle.sm .sw::after{width:16px;height:16px}
+.toggle.sm.on .sw::after{transform:translateX(18px)}
+.rail{display:grid;grid-template-columns:repeat(12,minmax(70px,1fr));gap:6px;padding:14px 16px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rc{position:relative;border-radius:10px;padding:10px 4px 8px;text-align:center;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:all .3s;font-size:12px;color:var(--tx3)}
+.rc .e{font-size:18px;display:block;filter:grayscale(1);opacity:.45;transition:all .3s}
+.rc .n{display:block;font-weight:600;margin-top:4px;white-space:nowrap}
+.rc .w{display:block;font-size:10.5px;margin-top:2px;color:var(--tx3)}
+.rc.me .w{color:var(--me)}
+.rc.me.aion .w{color:var(--gold)}
+.rc.done{color:var(--tx2)}
+.rc.done .e{filter:none;opacity:.85}
+.rc.done::after{content:"✓";position:absolute;top:3px;right:6px;font-size:10px;color:var(--ok)}
+.rc.cur{border-color:var(--gold);background:var(--goldbg);color:var(--tx);transform:translateY(-2px);box-shadow:0 8px 20px -10px rgba(196,122,20,.6)}
+.rc.cur .e{filter:none;opacity:1}
+.rc.cur.me:not(.aion){border-color:var(--me);background:var(--mebg);box-shadow:0 8px 20px -10px rgba(26,103,180,.6)}
+.stage{position:relative;padding:22px 26px 28px;min-height:440px}
+.say{display:flex;align-items:center;gap:10px;font-size:15.5px;margin-bottom:18px;min-height:30px;color:var(--tx)}
+.say .who{font-size:12px;padding:3px 10px;border-radius:6px;background:var(--goldbg);color:var(--gold);font-weight:700;flex:none}
+.say.me .who{background:var(--mebg);color:var(--me)}
+.screen{min-height:340px;display:flex;align-items:center;justify-content:center}
+.screen>*{animation:pop .45s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+.sprog{height:3px;background:var(--line)}
+.sprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s}
+.stage.aimode .who{background:var(--goldbg)!important;color:var(--gold)!important}
+
+.sbody{display:grid;grid-template-columns:minmax(0,1fr) 0;gap:0;transition:grid-template-columns .5s ease,gap .5s ease}
+.stage.withcap .sbody{grid-template-columns:minmax(0,1fr) 310px;gap:22px}
+.capw{min-width:0;overflow:hidden;display:flex;align-items:center}
+.capc{width:310px;flex:none;background:linear-gradient(180deg,rgba(196,122,20,.13),var(--card) 70%);border:1px solid rgba(196,122,20,.5);border-radius:16px;padding:18px 18px 20px;animation:capin .55s ease both;box-shadow:0 24px 60px -28px rgba(196,122,20,.6)}
+@keyframes capin{from{opacity:0;transform:translateX(40px)}}
+.ctag{display:inline-block;font-size:12px;font-weight:800;color:#ffffff;background:var(--gold);border-radius:6px;padding:2px 9px;margin-bottom:10px}
+.capc h4{font-size:18px;margin-bottom:6px;line-height:1.4}
+.capc p{font-size:13.5px;color:var(--tx2);line-height:1.7}
+.capc .mx{margin-top:12px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px}
+.capc .mx .r{display:flex;justify-content:space-between;color:var(--tx2);padding:2px 0}
+.capc .mx .r em{font-style:normal;color:var(--gold);font-weight:700}
+.capc .mx .nw{color:var(--gold);font-weight:700}
+.capc .mx .r+.nw{margin-top:6px}
+.capc .refs3{display:flex;gap:6px;margin-top:12px}
+.capc .refs3 .cov{flex:1;font-size:8px}
+.capc .chips{margin-top:8px}
+.capc .chip{opacity:1;transform:none}
+.capc .cb{margin-top:12px}
+.capc .cb .yes.tapped{background:var(--ok);border-color:var(--ok);color:#ffffff;font-weight:600}
+.capc .done{margin-top:10px;color:var(--ok);font-size:13px;display:none}
+.capc.ok .done{display:block}
+.dat.one{grid-template-columns:1fr;width:min(540px,100%)}
+@media (max-width:1000px){
+  .sbody,.stage.withcap .sbody{grid-template-columns:1fr;gap:16px}
+  .capc{width:100%}
+}
+
+/* 各步画面 */
+.drop{display:flex;gap:46px;align-items:center}
+.fz{width:190px;height:140px;border-radius:16px;border:2px dashed var(--line2);display:grid;place-items:center;color:var(--tx3);font-size:14px;text-align:center;transition:all .4s;padding:10px}
+.fz.got{border-color:var(--gold);color:var(--gold);background:var(--goldbg)}
+.fly{padding:14px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line2);font-size:14px;transition:transform .9s cubic-bezier(.5,0,.3,1),opacity .9s}
+.fly small{display:block;color:var(--tx3);font-size:12px;margin-top:2px}
+.fly.in{transform:translate(-230px,0) scale(.5);opacity:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:12px 30px;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 30px;min-width:380px}
+.kv dt{color:var(--tx3)}
+.kv dd{color:var(--tx)}
+.kv>*{animation:pop .4s both}
+.kv .okc{color:var(--ok)}
+.ts{width:min(580px,100%);height:270px;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:14px;position:relative;font:13px/2 ui-monospace,SFMono-Regular,Menlo,monospace}
+.ts .in{padding:14px 18px;animation:roll 3.6s linear forwards}
+@keyframes roll{to{transform:translateY(-42%)}}
+.ts p{color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts p span{color:#667080;margin-right:8px}
+.ts p.hl{color:var(--tx);background:var(--goldbg);border-left:2px solid var(--gold);padding-left:8px;border-radius:0 6px 6px 0}
+.ts .cnt{position:absolute;bottom:0;left:0;right:0;padding:26px 18px 12px;background:linear-gradient(transparent,#ffffff 45%);color:var(--gold);font-size:13px;opacity:0;transition:opacity .4s}
+.ts .cnt.on{opacity:1}
+.cl{width:min(640px,100%);display:flex;flex-direction:column;gap:7px}
+.ci{display:grid;grid-template-columns:20px 1fr auto auto;gap:12px;align-items:center;padding:9px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14px;transition:all .3s}
+.ci .bx{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line2);display:grid;place-items:center;font-size:12px;font-weight:800;color:#ffffff}
+.ci .tm{color:var(--tx3);font-size:12px;white-space:nowrap}
+.ci .st{color:var(--gold);font-size:11px;letter-spacing:1px;white-space:nowrap}
+.ci.on{border-color:rgba(26,103,180,.5);background:var(--mebg)}
+.ci.on .bx{background:var(--me);border-color:var(--me)}
+.ci.on .bx::after{content:"✓"}
+.stage.aimode .ci.on{border-color:rgba(196,122,20,.5);background:var(--goldbg)}
+.stage.aimode .ci.on .bx{background:var(--gold);border-color:var(--gold);color:#ffffff}
+.go{align-self:flex-end;margin-top:6px;padding:9px 20px;border-radius:10px;background:var(--me);color:#ffffff;font-weight:700;font-size:14px;transition:transform .15s}
+.stage.aimode .go{background:var(--gold);color:#ffffff}
+.go.tapped{transform:scale(.93)}
+.ph3{display:flex;gap:26px;align-items:flex-end}
+.ph3 .item{width:128px;text-align:center;font-size:12px;color:var(--tx3)}
+.ph3 .phone{margin-bottom:10px}
+.ph3 .phone .pb i{animation:fill 3s linear forwards}
+.ph3 .item:nth-child(2) .pb i{animation-delay:.3s}.ph3 .item:nth-child(3) .pb i{animation-delay:.6s}
+.revw{display:flex;gap:36px;align-items:center}
+.revw .phone{width:160px}
+.revw .phone .pt{font-size:11.5px}
+.revw .phone .sb{font-size:11.5px}
+.revw .phone .sb span{position:absolute;left:0;right:0;opacity:0;animation:subs 3.6s infinite}
+.revw .phone .sb span:nth-child(2){animation-delay:1.2s}.revw .phone .sb span:nth-child(3){animation-delay:2.4s}
+@keyframes subs{0%,4%{opacity:0}8%,30%{opacity:1}34%,100%{opacity:0}}
+.revw .phone .pb i{animation:fill 3.8s linear forwards}
+.rbox{display:flex;flex-direction:column;gap:10px;min-width:200px}
+.rbox .meta{font-size:13px;color:var(--tx3);line-height:1.8}
+.rbox .meta b{color:var(--tx);font-weight:600}
+.rbtn{padding:10px 14px;border-radius:10px;text-align:center;font-weight:700;font-size:14px;border:1px solid var(--line2);color:var(--tx2);transition:all .2s}
+.rbtn.pass{background:var(--me);border-color:var(--me);color:#ffffff}
+.stage.aimode .rbtn.pass{background:var(--gold);border-color:var(--gold);color:#ffffff}
+.rbtn.tapped{transform:scale(.94);box-shadow:0 0 0 4px rgba(26,103,180,.25)}
+.cp{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(640px,100%)}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px;animation:pop .45s both}
+.cc:nth-child(2){animation-delay:.35s}.cc:nth-child(3){animation-delay:.7s}.cc:nth-child(4){animation-delay:1.05s}
+.cc b{display:block;font-size:12px;color:var(--gold);margin-bottom:6px}
+.cc .t{color:var(--tx);font-weight:600;font-size:14px;line-height:1.5}
+.cc .d{color:var(--tx3);font-size:12px;margin-top:6px}
+.cv3{display:flex;gap:22px}
+.cv3 .cw{width:150px;text-align:center;font-size:12px;color:var(--tx3)}
+.cv3 .cov{font-size:15px;margin-bottom:8px;transition:box-shadow .3s,transform .3s}
+.cv3 .cov.mk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#ffffff 30%,#e7ebef 50%,#ffffff 70%);background-size:300% 100%;animation:shim 1.1s linear infinite}
+@keyframes shim{from{background-position:100% 0}to{background-position:-100% 0}}
+.cv3 .cov.picked{box-shadow:0 0 0 3px var(--me),0 16px 40px -12px rgba(26,103,180,.6);transform:translateY(-4px)}
+.stage.aimode .cv3 .cov.picked{box-shadow:0 0 0 3px var(--gold),0 16px 40px -12px rgba(196,122,20,.6)}
+.cv3 .pk{opacity:0;color:var(--me);font-weight:700;transition:opacity .3s}
+.stage.aimode .cv3 .pk{color:var(--gold)}
+.cv3 .cw.sel .pk{opacity:1}
+.pubc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;width:min(460px,100%);font-size:14px}
+.pubc h4{font-size:15px;margin-bottom:12px}
+.prow{display:grid;grid-template-columns:20px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.prow .bx{width:18px;height:18px;border-radius:5px;background:var(--me);display:grid;place-items:center;font-size:12px;font-weight:800;color:#ffffff}
+.stage.aimode .prow .bx{background:var(--gold);color:#ffffff}
+.prow .bx::after{content:"✓"}
+.prow .tm{color:var(--tx2);font-size:13px}
+.pubc .nt{font-size:12px;color:var(--tx3);margin:12px 0}
+.pubc .go{display:block;text-align:center;margin:0}
+.sched{width:min(500px,100%);display:flex;flex-direction:column;gap:9px}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.srow .stt{font-size:13px;color:var(--tx3);transition:color .3s}
+.srow.ok{border-color:rgba(19,115,77,.35)}
+.srow.ok .stt{color:var(--ok);font-weight:600}
+.sched .nt{text-align:center;font-size:12.5px;color:var(--tx3);margin-top:6px}
+.dat{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;width:min(700px,100%);align-items:stretch}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:12px;color:var(--tx3)}
+.chart .cb2{display:flex;gap:18px;align-items:flex-end;height:150px;margin:12px 0 8px;border-bottom:1px solid var(--line2)}
+.chart .grp{flex:1;display:flex;gap:4px;align-items:flex-end;height:100%}
+.chart .grp i{flex:1;border-radius:4px 4px 0 0;height:0;animation:grow 1s cubic-bezier(.2,.8,.2,1) forwards}
+.chart .grp i:nth-child(1){background:#efc882}.chart .grp i:nth-child(2){background:#cc8938;animation-delay:.25s}.chart .grp i:nth-child(3){background:var(--gold);animation-delay:.5s}
+@keyframes grow{to{height:var(--h)}}
+.chart .lb{display:flex;gap:18px}.chart .lb span{flex:1;text-align:center}
+.chart .lg{margin-top:8px;display:flex;gap:12px}
+.chart .lg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.dprop{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:16px 18px;font-size:13.5px;animation:pop .5s 1.2s both}
+.dprop b{display:block;color:var(--gold);margin-bottom:8px}
+.dprop p{color:var(--tx2);line-height:1.7}
+.dprop .wt{margin-top:12px;font-size:12px;color:var(--me)}
+
+@media (max-width:1000px){
+  .feat{grid-template-columns:1fr;gap:28px;margin-top:64px}
+  .feat.rev .ftxt{order:0}
+}
+@media (max-width:600px){
+  .fvis{padding:28px 16px 18px;min-height:0}
+  .scB .bgrid,.scD .dgrid{grid-template-columns:1fr}
+  .scC .cgrid{grid-template-columns:1fr}
+  .arw{transform:rotate(90deg);text-align:center}
+  .gen .cov{width:42%}
+  .stage{padding:18px 14px 22px;min-height:460px}
+  .say{font-size:14px}
+  .drop{flex-direction:column;gap:20px}
+  .fly.in{transform:translate(0,-150px) scale(.5)}
+  .kv{min-width:0;width:100%;padding:18px;font-size:14px;gap:10px 18px}
+  .ci{grid-template-columns:18px 1fr auto;font-size:13px;padding:8px 10px;gap:8px}
+  .ci .st{display:none}
+  .ph3{gap:10px}.ph3 .item{width:30%}
+  .revw{flex-direction:column;gap:16px}.revw .phone{width:120px}
+  .rbox{min-width:0;width:100%}
+  .cp,.dat{grid-template-columns:1fr}
+  .cv3{gap:10px}.cv3 .cw{width:31%}.cv3 .cov{font-size:12px}
+}
+
+/* 成长闭环 */
+.grow{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:52px}
+.loops{display:flex;flex-direction:column;gap:14px}
+.loop{display:grid;grid-template-columns:52px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.loop .k{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:var(--goldbg)}
+.loop h3{font-size:17px;margin-bottom:4px}
+.loop p{font-size:14.5px;color:var(--tx2)}
+.loop .ex{margin-top:10px;font-size:13px;color:var(--tx3);border-left:2px solid var(--line2);padding-left:10px}
+.ring{position:relative;aspect-ratio:1;max-width:460px;margin:0 auto;width:100%}
+.ring svg{width:100%;height:100%;overflow:visible}
+.ring .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+.ring .center b{display:block;font-size:30px;font-weight:900;line-height:1.2}
+.ring .center .cs{font-size:14px;color:var(--tx2);display:block;margin-top:8px}
+.node{font-size:14px;font-weight:600;fill:var(--tx)}
+.nodesub{font-size:12px;fill:var(--tx3)}
+@keyframes dash{to{stroke-dashoffset:-60}}
+.flowline{stroke-dasharray:6 14;animation:dash 2.4s linear infinite}
+
+/* 用同一段素材对照项目默认与单片选择 */
+#form{padding-top:56px}
+#form .lead{max-width:760px}
+.studio{display:grid;grid-template-columns:206px minmax(0,1fr);margin-top:34px;border:1px solid var(--line2);background:var(--card);border-radius:20px;overflow:hidden}
+.studio button{background:none;border:0;color:var(--tx2);font:inherit;cursor:pointer;border-radius:9px;min-height:44px}
+.studio button[aria-pressed=false]:hover{color:var(--tx);background:#1825350a}
+.kinds{padding:25px 16px;background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:7px}
+.kinds button{display:flex;align-items:center;padding:13px 18px;font-size:15px;font-weight:600}
+.kinds svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;margin-right:12px}
+.kinds [aria-pressed=true]{color:var(--gold2);background:var(--goldbg)}
+.example{padding:22px 26px 24px;min-width:0}
+.scope{margin:0 auto 20px;display:flex;max-width:264px;border:1px solid var(--line2);padding:3px;border-radius:12px;background:var(--bg)}
+.scope button{flex:1;font-size:14px;min-height:38px;font-weight:600}
+.scope [aria-pressed=true]{background:#e1e6ee;color:var(--tx)}
+#look-art{display:grid;place-items:center;background:#0c0d12;border-radius:12px;overflow:hidden;min-height:clamp(208px,24vw,300px)}
+#look-art svg{display:block;width:100%;max-width:680px;height:auto}
+.look-notes{display:flex;justify-content:space-between;gap:10px 22px;align-items:center;flex-wrap:wrap;padding-top:18px}
+.look-notes h3{font-size:18px;line-height:1.5}
+.look-notes p,.demo-note{font-size:14px;color:var(--tx2)}
+.look-notes p{margin-top:4px}
+.look-notes a{color:var(--gold2);font-size:14px}
+.demo-note{margin-top:18px}
+.look-text{padding:24px 28px;border-inline-start:3px solid var(--gold);max-width:90%}
+.look-text b{font-size:clamp(18px,2.4vw,28px);line-height:1.5}
+.look-text p{color:var(--tx2);font-size:clamp(13px,1.5vw,17px);margin-top:10px}
+.look-text.alt{border-color:var(--me)}
+a:focus-visible,button:focus-visible,[role="switch"]:focus-visible{outline:2px solid var(--me);outline-offset:3px}
+.look-notes a:hover,.tag:hover,.vb a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:820px){
+  .studio{grid-template-columns:minmax(0,1fr)}
+  .kinds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:10px;border:0;border-bottom:1px solid var(--line)}
+  .kinds button{justify-content:center;font-size:14px;padding:8px 0}
+  .kinds svg{margin-right:6px;width:18px}
+  .example{padding:16px}
+}
+@media(max-width:580px){
+  .kinds button span{display:none}
+  #look-art{min-height:166px}
+  .look-text{padding:8px 12px}
+  .look-notes{padding-top:14px}
+  .look-notes h3{font-size:16px}
+  .scope{margin-bottom:14px}
+  #form{padding-top:24px}
+}
+
+/* 安心 */
+.safe{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:46px}
+.safe div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 18px}
+.safe .e{font-size:24px;margin-bottom:12px;display:block}
+.safe b{display:block;font-size:15.5px;margin-bottom:6px}
+.safe p{font-size:13.5px;color:var(--tx2)}
+
+/* 版本记录 */
+.vlog{max-width:860px;margin:46px auto 0;border-left:2px solid var(--line);padding-left:26px}
+.ve{position:relative;display:grid;grid-template-columns:130px 1fr;gap:18px;padding:0 0 30px}
+.ve::before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--line2);border:2px solid var(--bg)}
+.ve.new::before{background:var(--gold);box-shadow:0 0 0 5px rgba(196,122,20,.18)}
+.vd{font-size:14px;color:var(--tx3);font-variant-numeric:tabular-nums;padding-top:2px}
+.vd span{display:inline-block;margin-left:8px;font-size:12px;color:#ffffff;background:var(--gold);border-radius:10px;padding:0 8px;font-weight:600}
+.vb b{display:block;font-size:16.5px;margin-bottom:6px}
+.vb p,.vb li{font-size:14.5px;color:var(--tx2)}
+.vb ul{padding-left:18px;display:grid;gap:7px}
+.vb li b{display:inline;font-size:inherit;color:var(--tx);margin:0}
+.ve.new .vb{background:var(--card);border:1px solid rgba(196,122,20,.35);border-radius:var(--r);padding:18px 20px}
+@media (max-width:600px){.ve{grid-template-columns:1fr;gap:6px}}
+
+/* FAQ */
+.faq{max-width:820px;margin:46px auto 0}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-size:17px;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;font-weight:300;color:var(--tx3);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg);color:var(--gold)}
+details p{padding:0 40px 20px 0;color:var(--tx2);font-size:15px}
+
+/* 结尾 */
+.end{text-align:center;padding:120px 0 100px}
+.end h2{margin-bottom:14px}
+.req{margin-top:30px;font-size:14px;color:var(--tx3)}
+
+.hero-links{display:flex;align-items:center;gap:24px;margin:0 0 26px;font-size:16px;font-weight:650}
+.hero-links a{padding:10px 0;color:var(--tx)}
+.hero-links a:first-child{color:var(--gold2);border-bottom:2px solid var(--gold)}
+.hero-links a:hover{color:var(--gold)}
+.hero .hint,.hero .agents,.demo .bar,.demo .file small,.demo .steps li,.demo .steps .st{color:var(--tx2)}
+.hero .agents{margin-top:16px}
+.hero .steps li{padding:5px 9px;grid-template-columns:14px 1fr auto;gap:12px}
+.hero .steps .n{width:8px;height:8px;margin:auto;border:1.5px solid currentColor;border-radius:50%;filter:none}
+.hero .steps .me .n,.hero .steps .me:not(.ok) .st{color:var(--me);opacity:1}
+.hero .steps .ok .n,.hero .steps .ok .st{color:var(--ok)}
+.hero .steps .run .n,.hero .steps .ok .n{background:currentColor}
+.hero .steps .run .st{color:var(--gold)}
+.hero .steps .me.run .st{color:var(--me)}
+.hero .steps .run{color:var(--tx)}
+.demo .file svg{width:20px;stroke:var(--gold);fill:none;stroke-width:1.6}
+#release-2026-12-22{scroll-margin-top:100px}
+.vlog .ve{grid-template-columns:146px minmax(0,1fr)}
+.vlog .vd{color:var(--tx2)}
+.vlog .vd span{margin-left:6px}
+#form .lead{text-wrap:pretty}
+@media(max-width:600px){
+  .vlog .ve{grid-template-columns:1fr}
+  .vlog{padding-left:18px}
+  .vlog .ve::before{left:-25px}
+  .vlog .ve.new .vb{padding:14px}
+}
+
+/* 进场 */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.vis{opacity:1;transform:none}
+
+/* 手机 */
+@media (max-width:1000px){
+  .hero .wrap,.grow{grid-template-columns:1fr}
+  .safe{grid-template-columns:1fr 1fr}
+  nav .links{display:none}
+}
+@media (max-width:600px){
+  section{padding:80px 0}
+  .hero{padding:56px 0 70px}
+  .safe{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+
+.cov,.phone,#look-art{--gold:#f5c04a;--gold2:#ffdf8a;--tx:#fff;--tx2:#e1e5ef}.phone .pt{color:#241900}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#20242c"/><path fill="#ffbc46" d="M17 45V15Q17 10 22 13L34 20Z"/><path fill="#fff5df" d="M19 52L39 23L52 30Q56 32 52 35L23 52Q21 53 19 52Z"/></svg>
+      剪刻
+    </a>
+    <div class="links">
+      <a href="#form">风格选择</a>
+      <a href="#how">流程演示</a>
+      <a href="#get">能拿到什么</a>
+      <a href="#log">版本记录</a>
+      <a href="#faq">常见问题</a>
+    </div>
+
+  </div>
+</nav>
+
+<!-- 首屏 -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <a class="tag" href="#log"><i></i>12 月 22 日更新 · 查看版本记录</a>
+      <h1>把长录像<br>剪成你的风格</h1>
+      <p class="sub">把课程、直播和访谈剪成竖屏短片。<b>每条片子都能单独选风格</b>，从审核、定时发布到复盘都在同一个工作台。</p>
+      <div class="hero-links"><a href="#form">试试单片风格</a><a href="#how">看完整流程</a></div>
+    </div>
+
+    <div class="demo" aria-label="工作台流程演示">
+      <div class="bar"><i></i><i></i><i></i><span>剪刻 · 流程演示</span></div>
+      <div class="file" id="dfile"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg></div><div><span id="dname">直播回放-2小时.mp4</span><small id="dsub">等待导入录像…</small></div></div>
+      <ul class="steps" id="dsteps"></ul>
+      <div class="plats" id="dplats"><span>抖音</span><span>视频号</span><span>小红书</span><span>B站</span><span>快手</span></div>
+      <div class="log" id="dlog">&nbsp;</div>
+    </div>
+  </div>
+</header>
+
+<!-- 交互演示只用网页内的示例，不连接本地工作台 -->
+<section id="form">
+  <div class="wrap">
+    <h2>只给这一条换个风格</h2>
+    <p class="lead">选片、成片、封面、文案各有一个「标准版」。试着切换下方的「跟随默认」和「只改这条」，看看同一段内容的两种做法。</p>
+    <div class="studio" id="style-demo">
+      <div class="kinds" role="group" aria-label="预览风格类别">
+        <button type="button" data-kind="pick" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 12M8 16 21 4"/></svg>选片<span>风格</span></button>
+        <button type="button" data-kind="edit" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 5v14M18 5v14M2 10h4m-4 4h4m12-4h4m-4 4h4"/></svg>成片<span>风格</span></button>
+        <button type="button" data-kind="cover" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m3 17 5-4 3 2 5-6 5 6"/></svg>封面<span>风格</span></button>
+        <button type="button" data-kind="copy" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4M13 21h8"/></svg>文案<span>风格</span></button>
+      </div>
+      <div class="example">
+        <div class="scope" role="group" aria-label="切换风格示例">
+          <button type="button" data-mode="default" aria-pressed="true">跟随默认</button>
+          <button type="button" data-mode="custom" aria-pressed="false">只改这条</button>
+        </div>
+        <div id="look-art" aria-hidden="true"></div>
+        <div class="look-notes">
+          <div aria-live="polite" aria-atomic="true"><h3 id="look-title">封面风格 · 标准版</h3><p id="look-note">用两行大字突出标题，搭配与主题直接相关的图形。</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="demo-note">「只改这条」演示自定义风格。你可以在工作台新建、编辑或删除风格，也可以拖入视频、图片或文字，让 Codex 学习。每套风格单独保存在本机。</p>
+  </div>
+</section>
+
+<!-- 怎么跑 -->
+<section id="how" style="padding-top:70px">
+  <div class="wrap">
+    <h2 class="rv">从两小时直播课到三条短片</h2>
+    <p class="lead rv">点选任一环节，看看这场模拟剪辑的进度。<span style="color:var(--me)">蓝色</span>标出四个审核环节。你可以在演示里打开 AI 代审，看看流程如何变化。</p>
+    <div class="sim rv" id="sim">
+      <div class="simbar">
+        <div class="dots"><i></i><i></i><i></i></div><span>剪刻 · 工作台（模拟案例）</span>
+        <div class="ctl">
+          <div class="toggle sm" id="tg" role="switch" aria-checked="false" tabindex="0"><span>AI 代审</span><span class="sw"></span></div>
+          <button class="sbtn" id="pp">⏸ 暂停</button><button class="sbtn" id="rp">↺ 重播</button>
+        </div>
+      </div>
+      <div class="rail" id="rail"></div>
+      <div class="stage" id="stage">
+        <div class="say" id="say"><span class="who">AI</span><span id="sayt"></span></div>
+        <div class="sbody"><div class="screen" id="screen"></div><div class="capw" id="capw"></div></div>
+        <div class="cursor" id="simcur"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+      </div>
+      <div class="sprog"><i id="sprog"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 你能拿到什么 -->
+<section id="get">
+  <div class="wrap">
+    <div class="eyebrow rv">你能拿到什么</div>
+    <h2 class="rv">四个环节，由你拍板</h2>
+    <p class="lead rv">剪辑审核按环节列出待办。你可以预览片段、核对成片、挑选封面，最后确认发布账号、文案和定时时间。</p>
+
+    <div class="ba sc scE rv">
+      <div class="before">
+        <div class="bah">以前，你自己来</div>
+        <ol class="chores">
+          <li style="--d:0s">把 2 小时录像从头听一遍</li>
+          <li style="--d:.18s">记下哪几段能用</li>
+          <li style="--d:.36s">一段段剪出来，去掉口误和停顿</li>
+          <li style="--d:.54s">加字幕、加标题栏</li>
+          <li style="--d:.72s">每个平台各想一版标题和文案</li>
+          <li style="--d:.9s">做竖版、横版封面</li>
+          <li style="--d:1.08s">登录好几个平台，一个个上传</li>
+          <li style="--d:1.26s">设好时间，千万别手滑立即发</li>
+          <li style="--d:1.44s">过几天回去翻数据</li>
+          <li style="--d:1.62s">琢磨下次怎么改</li>
+        </ol>
+      </div>
+      <div class="after">
+        <div class="bah">在工作台集中审核</div>
+        <div class="taps">
+          <div class="tp" style="--d:2.1s"><span>👆</span><b>挑片段</b><small>从候选里勾几条</small></div>
+          <div class="tp" style="--d:2.3s"><span>👀</span><b>看成片</b><small>满意就点通过</small></div>
+          <div class="tp" style="--d:2.5s"><span>🖼️</span><b>选封面</b><small>三张里挑一张</small></div>
+          <div class="tp" style="--d:2.7s"><span>✅</span><b>确认发布</b><small>确认定时发布</small></div>
+        </div>
+        <div class="aih">每个环节都可单独开启 AI 代审</div>
+      </div>
+    </div>
+
+    <h3 class="geth rv">最后，你拿到的是这些</h3>
+    <div class="deliv">
+      <div class="dv rv">
+        <div class="dvv"><div class="mini3">
+          <div class="phone"><div class="pt">第一句就问错了</div><div class="blob"></div><div class="sb">90% 的人都这样用</div><div class="pb"><i style="width:100%"></i></div></div>
+          <div class="phone"><div class="pt">新手 3 个坑</div><div class="blob"></div><div class="sb">第一个坑是……</div><div class="pb"><i style="width:100%"></i></div></div>
+          <div class="phone"><div class="pt">别让 AI 写废话</div><div class="blob"></div><div class="sb">换个问法就行</div><div class="pb"><i style="width:100%"></i></div></div>
+        </div></div>
+        <b>一条录像 → 好几条成片</b><p>按本片选中的风格精剪，校对字幕，交付竖屏视频和同名字幕文件。</p>
+      </div>
+      <div class="dv rv">
+        <div class="dvv"><div class="covs">
+          <div class="cov"><span class="shp cube"></span><b>第一句就<em>问错了</em></b></div>
+          <div class="cov h"><span class="shp cube"></span><b>第一句就<em>问错了</em></b></div>
+        </div></div>
+        <b>竖版 + 横版封面</b><p>按你的参考风格，用文字和图形做封面，备好各平台需要的尺寸。</p>
+      </div>
+      <div class="dv rv">
+        <div class="dvv"><div class="cps">
+          <div><i>抖音</i>90% 的人用 AI，第一句就问错了</div>
+          <div><i>视频号</i>用 AI 之前，先改掉这个习惯</div>
+          <div><i>小红书</i>AI 新手必看｜第一句话决定一切 ✨</div>
+          <div><i>B站</i>【AI 入门】为什么你的 AI 总答非所问？</div>
+        </div></div>
+        <b>每个平台一版文案</b><p>标题、简介和话题标签按各平台的阅读习惯分别写。</p>
+      </div>
+      <div class="dv rv">
+        <div class="dvv"><div class="sch">
+          <div><span>抖音</span><em>明天 10:00 ✓</em></div>
+          <div><span>视频号</span><em>明天 10:00 ✓</em></div>
+          <div><span>小红书</span><em>明天 12:00 ✓</em></div>
+          <div><span>B站</span><em>明天 12:00 ✓</em></div>
+        </div></div>
+        <b>排好的定时发布</b><p>通过 ChatCut 逐条定时提交。在「作品数据」里核对排期，发布后跟踪播放和互动表现。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 安心 -->
+<section id="safe">
+  <div class="wrap">
+    <div class="eyebrow rv">放心交给它</div>
+    <h2 class="rv">自动，但有边界</h2>
+    <p class="lead rv">这些规矩写在流程最前面，交给哪个 AI 都一样要守。</p>
+    <div class="safe">
+      <div class="rv"><span class="e">⏰</span><b>只定时，不手滑</b><p>只会设成定时发布，绝不会立即发出去。</p></div>
+      <div class="rv"><span class="e">🔒</span><b>账号你自己管</b><p>不碰密码，不代填账号。登录、扫码、验证码都由你来。</p></div>
+      <div class="rv"><span class="e">💰</span><b>要花钱就停</b><p>任何会扣积分、要付费的地方，都先停下问你。</p></div>
+      <div class="rv"><span class="e">🎞️</span><b>原片不动</b><p>原始录像只挪位置做归档，不删除、不修改。</p></div>
+      <div class="rv"><span class="e">💻</span><b>本地保存，按需分析</b><p>本机转写并保存任务记录。使用 AI 分析时，相关文字、参考帧或汇总指标会交给相应服务处理。</p></div>
+      <div class="rv"><span class="e">🛑</span><b>随时喊停</b><p>任何一步觉得不对，点「不做了」就关掉；AI 正在做的会等它停下再关，以后还能改回来。</p></div>
+      <div class="rv"><span class="e">⏳</span><b>卡住会提醒</b><p>做太久、排太久、剪到一半断了，都会放进「等你处理」，不会悄悄卡在那。</p></div>
+      <div class="rv"><span class="e">🎯</span><b>宁缺毋滥</b><p>话说一半的、课前闲聊的不硬凑；一场里没有好段落，就告诉你“这场不剪”。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 版本记录 -->
+<section id="log" style="padding-top:40px">
+  <div class="wrap">
+    <h2 class="rv" style="text-align:center">版本记录</h2>
+    <div class="vlog">
+      <div class="ve new rv" id="release-2026-12-22"><div class="vd"><time datetime="2026-12-22">2026-12-22</time><span>最新</span></div><div class="vb">
+        <b>工作台更新 · 每条片子都能单独选风格</b>
+        <ul>
+          <li><b>四类风格独立管理。</b>选片、成片、封面和文案各带一个「标准版」。每套风格都能编辑、删除，也能拖入素材让 Codex 学习。<a class="gold" href="#form">试试风格选择</a></li>
+          <li><b>单片设置。</b>未指定时跟随项目默认。开剪时会保存这版成片标准，之后换风格，看片仍按原版验收。重剪时读取新选择。</li>
+          <li><b>流程与标准合并。</b>点进环节即可查看执行步骤和对应文件，直接编辑标准。需要三维演示时，可用 Blender 在本机渲染镜头。</li>
+          <li><b>审核与复盘。</b>在工作台查看每个环节的任务数、预览片段和封面。通过 ChatCut 同步发布账号与作品表现，也可用 T3 Code CLI 根据汇总指标生成建议。</li>
+        </ul>
+      </div></div>
+      <div class="ve rv"><div class="vd">2026-12-13</div><div class="vb"><b>极致瘦身 5 文件架构 · 5 大平台全切 ChatCut 0 积分自动发布</b>
+        <ul>
+          <li><b>项目极致瘦身（体积降超 99%）</b>：拆掉历史多层子目录与废弃浏览器脚本，全项目核心引擎压进 <code>框架/sop.py</code>、<code>server.py</code>、<code>index.html</code> 3 个文件，根目录清爽只留关键入口，代码总量不到 0.6 MB。</li>
+          <li><b>5 大平台全切 ChatCut 桌面连接器</b>：抖音、B站、视频号、小红书、快手全部升级为 ChatCut 0 积分单条串行定时发布 + 自动回填作品链接与 24h/72h/7d 播放数据，内置防重、僵尸队列自清理与本地定时兜底。</li>
+          <li><b>工作台改版升级</b>：新增「发布待处理」专属卡片集中展示半成功/需人工条目；顶部目录条平铺一键直达；侧边栏精简为「开始创作 / 流程总览 / 素材与数据」三栏；规则抽屉实时直读最新标准。</li>
+          <li><b>运行日志自动滚动</b>：后台自动保留最近 20 条运行日志，长期常驻不胀盘。</li>
+        </ul></div></div>
+      <div class="ve rv"><div class="vd">2026-11-29</div><div class="vb"><b>能喊停、会提醒、更懂你要什么</b>
+        <ul>
+          <li><b>AI 的每一步都能喊停</b>：排队整理、转写复盘、剪辑、写文案做封面，点「不做了」就关掉；原因分「AI 出问题」和「我不想要了」，只有后者算你的口味。关掉的随时能改回原来那一步。</li>
+          <li><b>卡住自动提醒</b>：做太久、排太久、剪到一半断了，会标成「可能卡住了」放进等你处理，可以一键重试。</li>
+          <li><b>好的、不好的分开写</b>：挑片段、看成片、选封面、确认发布都拆成两块，各有标签和批注，AI 学你口味不会混。</li>
+          <li><b>预览只播这一段</b>：一场有好几段录像时，片段会记住出自哪个文件，预览不再播错。</li>
+          <li><b>选片更挑</b>：话题要说完，连着讲的合成一条，按抖音的赞、藏、评来挑；一场里没有好段落就 0 条，等你确认整场不剪或重新复盘。成片默认 1–3 分钟，可以改。</li>
+          <li><b>发布更稳</b>：每个平台每天最多 2 条，满了顺延到第二天；新增快手（实验中）。</li>
+          <li><b>局域网访问</b>：可选打开，同一 Wi‑Fi 下用手机看工作台，必须设密码。</li>
+          <li>直播录屏的 mkv 没有时长信息也能正常整理；修了几处误报。</li>
+        </ul></div></div>
+      <div class="ve rv"><div class="vd">2026-11-28</div><div class="vb"><b>有了官网，改为 MIT 协议</b><p>上线这个介绍页：模拟工作台自动演示、一句话安装。</p></div></div>
+      <div class="ve rv"><div class="vd">2026-11-26</div><div class="vb"><b>看得见 AI 在干嘛，记得住你的选择</b><p>工作台左下角实时显示 AI 在做什么；一步做完自动接下一步；出错按条冷却、不拖累别的；每个关卡的采纳、否定和批注都记下来，定期总结成你的偏好。新增 Cursor CLI 和 Pi 两种驱动 AI。</p></div></div>
+      <div class="ve rv"><div class="vd">2026-11-25</div><div class="vb"><b>第一版工作台</b><p>所有文件放在项目里，本地网页工作台看全流程，可以定时自动运行；封面改成文字加图形、不放真人。随后加上驱动 AI 和剪辑工具切换、自动处理开关、AI 代审开关。</p></div></div>
+      <div class="ve rv"><div class="vd">2026-11-23</div><div class="vb"><b>第一次公开</b><p>把流程、标准、工具三层整理成任何 AI 都读得懂的模板。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div style="text-align:center"><div class="eyebrow rv">常见问题</div><h2 class="rv">你可能想问</h2></div>
+    <div class="faq">
+      <details class="rv"><summary>要花钱吗？</summary><p>项目按 MIT 协议开源，本机转写免费。AI 处理会使用你所选服务的额度。工作流只使用 ChatCut 的 0 积分工具。</p></details>
+      <details class="rv"><summary>需要什么电脑和软件？</summary><p>使用 Apple 芯片的 Mac 和 ChatCut 桌面端。示例配置默认用 Codex，也可切换到 Claude Code、Antigravity、Copilot、Grok CLI、Pi 或 Cursor CLI。风格学习需要 Codex，三维渲染和作品数据总结分别按需安装 Blender 和 T3 Code CLI。</p></details>
+      <details class="rv"><summary>换风格会影响已经剪好的片子吗？</summary><p>每条片子开始剪辑时都会保存本版成片标准。改项目默认或为单片换风格，只对之后开剪或重剪的版本生效。以前没有记录标准的成片，仍需人工核对。</p></details>
+      <details class="rv"><summary>适合什么样的视频？</summary><p>课程、直播、访谈、论坛这类长录像最合适，会被剪成竖屏短视频。默认每条 1–3 分钟，以把一个话题说完为准；剪多长、什么风格、发哪些平台，都可以在第一次启动时告诉它，之后也能随时改。</p></details>
+      <details class="rv"><summary>支持哪些平台？</summary><p>抖音、B站、视频号、小红书、快手 5 大国内平台均已支持通过 ChatCut 桌面连接器 0 积分单条串行定时发布与数据回填，登录扫码由你自己完成，想发哪几个在配置里随时勾选。</p></details>
+      <details class="rv"><summary>会不会自己乱发、乱改？</summary><p>不会。默认在挑片段、看成片、选封面、确认发布这 4 步等你拍板；发布只会设成定时；标准的修改只提建议，你同意后才生效。想更省心，可以逐个打开「AI 代审」开关。AI 做到一半觉得不对，也能随时点「不做了」关掉。</p></details>
+      <details class="rv"><summary>能在手机或另一台电脑上看工作台吗？</summary><p>可以。在配置里打开「工作台局域网」，同一个 Wi‑Fi 下的设备就能打开工作台；打开前必须先设一个密码，没设密码不让开。默认只有本机能看。</p></details>
+      <details class="rv"><summary>我不会写代码，能用吗？</summary><p>能。完成安装后，日常用本地的网页工作台点按钮就行，不用碰命令行。</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 结尾 -->
+<section class="end" id="start">
+  <div class="wrap">
+    <h2 class="rv">一句话，<span class="gold">开始养你的剪辑团队</span></h2>
+
+    <p class="req rv">Mac（Apple 芯片） · ChatCut · Codex 或其他受支持的 AI 驱动</p>
+  </div>
+</section>
+
+
+
+<script>
+/* 同一条片子的四项选择互不影响。示例不会改动工作台或请求用户素材。 */
+const looks={
+  pick:["选片","一条片段讲清一个话题，保留必要的前提、论据和结论。","直入案例","从现场的第一句提问开始，保留改写过程和回答前后的差别。"],
+  edit:["成片","以原声和现场画面为主，跟随讲述节奏剪辑。","逐步拆解","把提问过程拆成三步，每一步都在画面上标出要补充的信息。"],
+  cover:["封面","用两行大字突出标题，搭配与主题直接相关的图形。","蓝底问答","把问题放大，用一对对话框突出提问和回答。"],
+  copy:["文案","标题直说观众关心的问题，简介交代片中的具体做法。","对话开场","用课堂上的一句对话开头，再邀请读者试试同一个方法。"]
+};
+function exampleArt(kind,custom){
+  const ink=custom?"#8cc9ff":"#ffce64";
+  const svg=body=>`<svg viewBox="0 0 600 268" fill="#f5f5fa" font-weight="650">${body}</svg>`;
+  if(kind==="cover"){
+    const poster=(x,y,w,h)=>{
+      const tall=h>w, tx=tall?w/2:18, ty=tall?54:94;
+      return `<g transform="translate(${x} ${y})">
+        <rect width="${w}" height="${h}" rx="9" fill="${custom?"#154b9e":"#211e1b"}" stroke="${custom?"#4672b8":"#514431"}"/>
+        <g transform="translate(${tall?90:238} ${tall?166:108}) rotate(${custom?7:-8})">
+          <path d="M-40-32h63q11 0 11 11v28q0 11-11 11h-38l-22 14V18q-13 0-13-11v-28q0-11 10-11" fill="${custom?"#e8f7ff":"#a96a1e"}"/>
+          <path d="M-18 0h56q11 0 11 12v28q0 10-10 10v13L20 50h-38q-11 0-11-11V12q0-12 11-12" fill="${custom?"#81dafa":"#ffd870"}"/>
+          <path d="M-37-18h39m-39 10h25" stroke="${custom?"#2351a2":"#ffe3a1"}" stroke-width="4" stroke-linecap="round"/>
+          <g fill="#161923">${[-7,10,27].map(x=>`<circle cx="${x}" cy="25" r="4"/>`).join("")}</g>
+        </g>
+        <g text-anchor="${tall?"middle":"start"}" font-size="${tall?28:31}" font-weight="900">
+          <text x="${tx}" y="${ty}">${custom?"AI 答太泛？":"问 AI 之前"}</text>
+          <text x="${tx}" y="${ty+39}" fill="${custom?"#aeeaff":ink}">${custom?"这样追问":"先说清目标"}</text>
+        </g>
+      </g>`;
+    };
+    return svg(poster(38,14,180,240)+poster(258,20,304,228));
+  }
+  if(kind==="copy"){
+    return custom?`<div class="look-text alt"><b>“老师，为什么 AI 每次都答得这么空？”</b><p>我请他把同一个问题又问了一次。这回，只多说了要给谁看。</p></div>`:
+      `<div class="look-text"><b>AI 回答太笼统，怎么问才有用？</b><p>用一个课堂案例，演示怎样补上目标、读者和例子。</p></div>`;
+  }
+  if(kind==="pick"){
+    const a=custom?202:65,b=custom?519:556;
+    const wave=Array.from({length:134},(_,i)=>{
+      const x=32+4*i, h=6+Math.round(Math.abs(Math.sin(i*.45)*Math.cos(i*.071))*46);
+      return `<path d="M${x} ${131-h}v${2*h}" stroke="${x>a&&x<b?ink:"#444652"}" stroke-width="2.7"/>`;
+    }).join("");
+    return svg(`<rect x="${a}" y="66" width="${b-a}" height="130" rx="5" fill="${ink}" fill-opacity=".08" stroke="${ink}" stroke-width="2"/>
+      ${wave}<path d="M${a} 66v130M${b} 66v130" stroke="${ink}" stroke-width="7"/>
+      <g font-size="20" text-anchor="middle"><text x="300" y="40">${custom?"原提问　→　改写　→　对比回答":"交代背景　→　现场举例　→　总结方法"}</text></g>
+      <g fill="${ink}" font-size="19"><text x="${a-20}" y="232">${custom?"00:42":"00:12"}</text><text x="${b+18}" y="232" text-anchor="end">${custom?"01:54":"02:02"}</text></g>`);
+  }
+  const cuts=custom?["01 目标","02 读者","03 例子"]:["提问","现场讲解","回答"], widths=custom?[125,125,125]:[85,194,96];
+  let at=184;
+  return svg(`<rect x="25" y="10" width="137" height="244" rx="10" fill="#182330" stroke="#3c4d5f"/>
+    <rect x="26" y="69" width="135" height="83" fill="#81acc9"/>
+    <path d="M26 139l37-42 36 30 37-33 25 28v30H26Z" fill="#36516a"/><circle cx="116" cy="92" r="11" fill="#fff0bd"/>
+    <text x="94" y="48" fill="${ink}" font-size="18" text-anchor="middle">${custom?"02 读者":"怎么问 AI"}</text>
+    <text x="94" y="195" font-size="16" text-anchor="middle">这份写给谁看</text>
+    <g transform="translate(0 31)"><text x="184" y="16" font-size="18" fill="#c1c5ce">画面与字幕</text>
+      ${widths.map((w,i)=>{
+        const x=at;
+        at+=w+8;
+        return `<rect x="${x}" width="${w}" y="37" height="84" rx="6" fill="${ink}" opacity="${i===1?1:.25}"/>
+        <text x="${x+w/2}" y="85" fill="${i===1?"#16161c":"#fff"}" text-anchor="middle" font-size="19">${cuts[i]}</text>`;
+      }).join("")}
+      ${Array.from({length:97},(_,i)=>`<path d="M${187+4*i} 157v${Math.round(17*Math.cos(i*2.1)*Math.sin(i*.21))}" stroke="#80ccb5" stroke-width="2.8"/>`).join("")}
+      <path d="M368 25h18l-9 10Z" fill="white"/><path d="M377 27v156" stroke="white"/>
+      <text x="184" y="204" font-size="17" fill="#91cbbb">现场原声</text></g>`);
+}
+const studio=document.getElementById("style-demo"),overrides=new Set();
+let kind="cover";
+function renderExample(){
+  const custom=overrides.has(kind),[title,base,name,note]=looks[kind];
+  studio.querySelectorAll("[data-kind]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.kind===kind));
+  studio.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===(custom?"custom":"default")));
+  document.getElementById("look-art").innerHTML=exampleArt(kind,custom);
+  document.getElementById("look-title").textContent=title+"风格 · "+(custom?name+"（自定义示例）":"标准版");
+  document.getElementById("look-note").textContent=custom?note:base;
+}
+studio.addEventListener("click",e=>{
+  const b=e.target.closest("button");
+  if(!b)return;
+  if(b.dataset.kind)kind=b.dataset.kind;
+  else if(b.dataset.mode==="custom")overrides.add(kind);
+  else overrides.delete(kind);
+  renderExample();
+});
+renderExample();
+
+/* 首屏动画 */
+const STEPS=[
+  ["整理录像","AI","原片已归档，准备转写"],
+  ["转写与选片","AI","本机转写完成，找到 6 个候选片段"],
+  ["挑片段","你","选中 3 条，其中一条单独指定成片风格"],
+  ["创作成片","AI","按选中的风格精剪，保留本版标准"],
+  ["看成片","你","核对画面和字幕，3 条通过"],
+  ["撰写文案","AI","为不同平台准备标题和简介"],
+  ["制作封面","AI","按封面风格准备 3 张候选图"],
+  ["选封面","你","选定竖版，准备同款横版"],
+  ["确认发布","你","核对封面、文案、账号和定时时间"],
+  ["定时发布","AI","通过 ChatCut 逐条排期"],
+  ["数据复盘","AI","同步作品表现，比较播放和互动"],
+  ["偏好复盘","AI","<b>【完成】</b>整理出 2 条建议，等你确认"]
+];
+const ul=document.getElementById("dsteps");
+ul.innerHTML=STEPS.map(([t,w])=>`<li class="${w==="你"?"me":""}"><span class="n"></span><span>${t}</span><span class="st">${w==="你"?"你拍板":"排队"}</span></li>`).join("");
+const lis=[...ul.children],plats=[...document.querySelectorAll("#dplats span")],dfile=document.getElementById("dfile"),dsub=document.getElementById("dsub"),dlog=document.getElementById("dlog");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function reset(){lis.forEach((l,i)=>{l.classList.remove("run","ok");l.querySelector(".st").textContent=STEPS[i][1]==="你"?"你拍板":"排队"});plats.forEach(p=>p.classList.remove("on"));dfile.classList.remove("in");dsub.textContent="等待导入录像…";dlog.innerHTML="&nbsp;"}
+function finish(){lis.forEach(l=>{l.classList.add("ok");l.querySelector(".st").textContent="✓ 完成"});plats.forEach(p=>p.classList.add("on"));dfile.classList.add("in");dsub.textContent="已处理 · 3 条成片";dlog.innerHTML=STEPS[STEPS.length-1][2]}
+function run(){
+  if(reduce){finish();return}
+  reset();let i=-1;
+  setTimeout(()=>{dfile.classList.add("in");dsub.textContent="已导入 · 2:03:41"},500);
+  const tick=()=>{
+    if(i>=0){lis[i].classList.remove("run");lis[i].classList.add("ok");lis[i].querySelector(".st").textContent=STEPS[i][1]==="你"?"✓ 已拍板":"✓ 完成"}
+    i++;
+    if(i<lis.length){lis[i].classList.add("run");lis[i].querySelector(".st").textContent=STEPS[i][1]==="你"?"等你确认":"进行中…";dlog.innerHTML=STEPS[i][2];setTimeout(tick,i===lis.length-1?1100:1250)}
+    else{dsub.textContent="已处理 · 3 条成片";plats.forEach((p,k)=>setTimeout(()=>{p.classList.add("on");p.textContent=p.textContent.replace(/ ✓$/,"")+" ✓"},k*220));setTimeout(()=>{plats.forEach(p=>p.textContent=p.textContent.replace(/ ✓$/,""));run()},5200)}
+  };
+  setTimeout(tick,1300);
+}
+run();
+
+/* ===== 通用:光标 ===== */
+const reduceMo=reduce;
+function pointAt(box,cur,target){
+  if(!target)return;
+  const r=target.getBoundingClientRect(),b=box.getBoundingClientRect();
+  cur.style.transform=`translate(${r.left-b.left+r.width*.55}px,${r.top-b.top+r.height*.55}px)`;
+  cur.classList.add("show");
+}
+function tapCur(cur){cur.classList.remove("down");void cur.offsetWidth;cur.classList.add("down")}
+function homeCur(box,cur){cur.classList.remove("show","down");cur.style.transform=`translate(${box.clientWidth-40}px,${box.clientHeight-40}px)`}
+
+/* ===== 它能做什么:四段小演示 ===== */
+document.querySelectorAll(".scA .wave").forEach(w=>{w.innerHTML=Array.from({length:90},(_,i)=>`<i style="height:${18+Math.round(70*Math.abs(Math.sin(i*1.7)*Math.cos(i*.37)))}%"></i>`).join("")});
+function scene(el,plan,once){
+  const cur=el.querySelector(".cursor");let timers=[],on=false;
+  const reset=()=>{for(let i=1;i<=9;i++)el.classList.remove("s"+i);el.querySelectorAll(".tapped").forEach(x=>x.classList.remove("tapped"));el.querySelectorAll("[data-to]").forEach(n=>n.textContent="0");el.querySelectorAll("[data-from]").forEach(n=>n.textContent=n.dataset.from);if(cur)homeCur(el,cur)};
+  const ctx={el,cur,S:n=>el.classList.add("s"+n),point:sel=>pointAt(el,cur,el.querySelector(sel)),tap:sel=>{const t=el.querySelector(sel);t&&t.classList.add("tapped");tapCur(cur)},count:()=>el.querySelectorAll("[data-to]").forEach(n=>{const to=+n.dataset.to;let i=0;const k=setInterval(()=>{i++;n.textContent=(to*i/24).toFixed(1);if(i>=24)clearInterval(k)},45)})};
+  const play=()=>{timers.forEach(clearTimeout);timers=[];reset();let t=0;plan.forEach(([dt,fn])=>{t+=dt;timers.push(setTimeout(()=>fn(ctx),t))});if(!once)timers.push(setTimeout(()=>{if(on)play()},t+3000))};
+  if(reduceMo){plan.forEach(([,fn])=>{try{fn(ctx)}catch(e){}});if(cur)cur.classList.remove("show");return}
+  let done=false;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!on&&!(once&&done)){on=true;done=true;play()}else if(!e.isIntersecting&&on&&!once){on=false;timers.forEach(clearTimeout);timers=[]}}),{threshold:.35}).observe(el);
+}
+scene(document.querySelector(".scE"),[[300,c=>c.S(1)]],true);
+
+/* ===== 怎么跑:模拟工作台 ===== */
+const RAIL=[["📥","导入录像","ai"],["🗂","整理录像","ai"],["🎧","转写与选片","ai"],["👆","挑片段","me"],["✂️","创作成片","ai"],["👀","看成片","me"],["✍️","写文案","ai"],["🎨","做封面","ai"],["🖼️","选封面","me"],["✅","确认发布","me"],["⏰","定时发布","ai"],["📊","数据复盘","ai"]];
+const CANDS=[["90% 的人用 AI，第一句就问错了","00:12:20","1分52秒","★★★★★"],["一个好提示词，顶你十个助理","00:31:55","2分10秒","★★★★"],["新手最容易踩的 3 个坑","00:52:47","1分28秒","★★★★★"],["我一天剪 10 条视频的秘密","01:05:30","2分45秒","★★★"],["别再让 AI 给你写废话了","01:26:40","1分05秒","★★★★"],["AI 做 PPT，最强的不是排版","01:39:05","1分40秒","★★★"]];
+const TS=[["00:02:11","大家好，今天这节课我们聊 AI 工具……",0],["00:12:20","90% 的人用 AI，第一句话就问错了",1],["00:18:41","你把它当搜索引擎，它就只能给你搜索结果",0],["00:25:10","这里插一句，下周的课改到周四……",0],["00:31:55","一个好的提示词，能顶你十个助理",1],["00:40:02","（课间休息）",0],["00:52:47","新手最容易踩的 3 个坑，第一个是……",1],["01:05:30","我现在一天能剪 10 条视频，靠的是……",1],["01:17:12","有同学问免费版够不够用……",0],["01:26:40","别再让 AI 给你写废话了",1],["01:39:05","做 PPT，AI 最强的不是排版",1],["01:52:18","好，今天就到这里，下课",0]];
+const phone=(t,s)=>`<div class="phone"><div class="pt">${t}</div><div class="blob"></div><div class="sb">${s}</div><div class="pb"><i></i></div></div>`;
+const cover=(shp,t)=>`<div class="cov"><span class="shp ${shp}"></span><b>${t}</b></div>`;
+const PLATS=[["抖音","明天 10:00"],["视频号","明天 10:00"],["小红书","明天 12:00"],["B站","明天 12:00"]];
+const capbox=(tag,title,body,extra="")=>`<div class="capc"><span class="ctag">${tag}</span><h4>${title}</h4><p>${body}</p>${extra}</div>`;
+const CAP_ITER=capbox("🔁 自我迭代","没选的，它也记着","你勾了哪几条、跳过了哪几条、写过什么备注，都会记成你的偏好。同一个意见出现几次，它就提议写进标准。",`<div class="mx"><div class="r"><span>开头太慢</span><em>×3</em></div><div class="r"><span>标题里有具体数字</span><em>×5</em></div><div class="nw">→ 建议：前 3 秒必须抛出问题</div></div>`);
+const CAP_ITER_AI=capbox("🔁 自我迭代","它按你的口味替你挑","AI 代审挑片段时，用的就是你以前每次选择、每条备注攒下来的偏好。",`<div class="mx"><div class="r"><span>开头太慢的不要</span><em>×3</em></div><div class="r"><span>标题里有具体数字</span><em>×5</em></div></div>`);
+const CAP_LEARN=capbox("🧠 学习能力","照着你喜欢的风格做","在「风格选择」里拖入参考图，Codex 把构图、用色和标题层次写成一份标准。你可以设成默认，也可以只给这条片子用。",`<div class="refs3">${cover("","月入<em>3 万</em>")}${cover("cube","别再<em>瞎学</em>")}${cover("ring","<em>一招</em>搞定")}</div><div class="chips"><span class="chip">深色底</span><span class="chip">金色重点词</span><span class="chip">超粗大字</span><span class="chip">3D 图形</span></div>`);
+const CAP_AUTO=capbox("四个人审环节","你来决定哪条可以发","挑片段、看成片、选封面、确认发布。每一关都能分别开启 AI 代审。排期前，工作台会从 ChatCut 读取已连接的发布账号。");
+const CAP_AUTO_AI=capbox("代审示例","按你启用的关卡推进","这个示例开启了四个代审开关。需要登录、遇到风险或修改标准时，仍由你确认。");
+const CAP_DATA=capbox("作品数据","下一条试试换个开头","ChatCut 同步作品数据后，你可以让 T3 Code 分析汇总指标。这里是一条示例建议。",`<div class="mx"><div class="nw">下一条用提问开场，比较前几秒的留存。</div></div><div class="cb"><span class="no">稍后再看</span><span class="yes">查看建议</span></div><div class="done">可在「流程与标准」中决定如何调整</div>`);
+const SIM=[
+ {say:"在工作台左上角导入一场直播录像",h:`<div class="drop"><div class="fz" id="fz">📁 导入录像</div><div class="fly" id="fly">🎬 直播课-AI工具.mp4<small>2:03:41 · 3.8 GB</small></div></div>`,
+  a:[[700,s=>s.q("#fly").classList.add("in")],[1500,s=>{const f=s.q("#fz");f.classList.add("got");f.innerHTML="📁 已导入<br>1 条新录像 ✓"}]],d:3000},
+ {say:"整理：认出时长和画质，编好号，原片归档（不删不改）",h:`<dl class="kv"><dt>素材编号</dt><dd>直-1116</dd><dt>时长</dt><dd>2 小时 03 分</dd><dt>画面</dt><dd>1920×1080 横屏</dd><dt>来源</dt><dd>直播</dd><dt>原片</dt><dd class="okc">已归档 ✓</dd></dl>`,
+  a:[[0,s=>s.qa(".kv>*").forEach((x,i)=>x.style.animationDelay=(Math.floor(i/2)*.25)+"s")]],d:3000},
+ {say:"在你电脑上转写，读完写复盘，挑出 6 个候选片段",h:`<div class="ts"><div class="in">${TS.map(([t,x,h])=>`<p class="${h?"hl":""}"><span>${t}</span>${x}</p>`).join("")}</div><div class="cnt" id="cnt">✓ 转写完成 · 复盘写好了 · 找到 6 个候选片段</div></div>`,
+  a:[[3000,s=>s.q("#cnt").classList.add("on")]],d:4400},
+ {say:"等你拍板：6 个候选里，挑出要剪的",aiSay:"AI 代审：按你的选题标准，挑了最好的 3 条",h:`<div class="cl">${CANDS.map(([t,a,b,st])=>`<div class="ci"><span class="bx"></span><span>${t}</span><span class="tm">${a} · ${b}</span><span class="st">${st}</span></div>`).join("")}<div class="go">去剪这 3 条</div></div>`,
+  a:[[500,s=>s.point(".ci:nth-child(1) .bx")],[1100,s=>s.tap(".ci:nth-child(1)","on")],[1500,s=>s.point(".ci:nth-child(3) .bx")],[2100,s=>s.tap(".ci:nth-child(3)","on")],[2500,s=>s.point(".ci:nth-child(5) .bx")],[3100,s=>s.tap(".ci:nth-child(5)","on")],[3600,s=>s.point(".go")],[4200,s=>s.tap(".go","tapped")]],d:8600,cap:{t:4700,tAi:2500,h:CAP_ITER,hAi:CAP_ITER_AI},
+  ai:[[600,s=>s.q(".ci:nth-child(1)").classList.add("on")],[1000,s=>s.q(".ci:nth-child(3)").classList.add("on")],[1400,s=>s.q(".ci:nth-child(5)").classList.add("on")],[2100,s=>s.q(".go").classList.add("tapped")]],dAi:6400},
+ {say:"按单片风格剪辑，未指定的片子跟随项目默认",h:`<div class="ph3"><div class="item">${phone("第一句就问错了","90% 的人都这样用")}第 1 条 · 1分52秒</div><div class="item">${phone("新手 3 个坑","第一个坑是……")}第 2 条 · 1分28秒</div><div class="item">${phone("别让 AI 写废话","换个问法就行")}第 3 条 · 1分05秒</div></div>`,d:4000},
+ {say:"对照本版成片标准看片，需要重剪时填上原因",aiSay:"AI 代审按开剪时保存的成片标准逐条检查",h:`<div class="revw">${phone("第一句就问错了",'<span>90% 的人用 AI</span><span>第一句话就问错了</span><span>你是不是也这样？</span>')}<div class="rbox"><div class="meta">第 1 / 3 条<br><b>90% 的人用 AI，第一句就问错了</b><br>1分52秒 · 本版标准 · 标准版</div><div class="rbtn pass">✓ 通过</div><div class="rbtn">✗ 打回，写原因</div></div></div>`,
+  a:[[1500,s=>s.point(".rbtn.pass")],[2200,s=>s.tap(".rbtn.pass","tapped")],[2700,s=>{s.q(".meta").innerHTML="3 / 3 条都看完了<br><b>全部通过 ✓</b><br>打回的会带着原因重剪"}]],d:3800,
+  ai:[[1400,s=>s.q(".rbtn.pass").classList.add("tapped")],[1900,s=>{s.q(".meta").innerHTML="3 / 3 条检查完<br><b>全部合格 ✓</b><br>时长、字幕、开头都达标"}]],dAi:3000},
+ {say:"写文案：每个平台按自己的调性各写一版",h:`<div class="cp"><div class="cc"><b>抖音</b><div class="t">90% 的人用 AI，第一句就问错了</div><div class="d">#AI工具 #提示词 #效率</div></div><div class="cc"><b>视频号</b><div class="t">用 AI 之前，先改掉这个习惯</div><div class="d">第一句话，决定了 AI 给你的答案质量。</div></div><div class="cc"><b>小红书</b><div class="t">AI 新手必看｜第一句话决定一切 ✨</div><div class="d">#AI #打工人必备 #干货</div></div><div class="cc"><b>B站</b><div class="t">【AI 入门】为什么你的 AI 总是答非所问？</div><div class="d">分区：知识 · 科技</div></div></div>`,d:3800},
+ {say:"做封面：照你的参考风格出 3 张候选，只用文字和图形",h:`<div class="cv3"><div class="cw">${cover("","第一句就<em>问错了</em>")}矢量扁平</div><div class="cw">${cover("cube","第一句就<em>问错了</em>")}3D 立体</div><div class="cw">${cover("ring","第一句就<em>问错了</em>")}极简几何</div></div>`,
+  a:[[0,s=>s.qa(".cov").forEach(x=>x.classList.add("mk"))],[900,s=>s.qa(".cov")[0].classList.remove("mk")],[1400,s=>s.qa(".cov")[1].classList.remove("mk")],[1900,s=>s.qa(".cov")[2].classList.remove("mk")]],d:7000,cap:{t:2400,h:CAP_LEARN}},
+ {say:"等你选封面：点一下你最喜欢的那张",aiSay:"AI 代审：按封面标准，选了最清楚的一张",h:`<div class="cv3"><div class="cw">${cover("","第一句就<em>问错了</em>")}<span class="pk">✓ 已选</span></div><div class="cw">${cover("cube","第一句就<em>问错了</em>")}<span class="pk">✓ 已选</span></div><div class="cw">${cover("ring","第一句就<em>问错了</em>")}<span class="pk">✓ 已选</span></div></div>`,
+  a:[[900,s=>s.point(".cw:nth-child(2) .cov")],[1600,s=>{s.tap(".cw:nth-child(2) .cov","picked");s.q(".cw:nth-child(2)").classList.add("sel")}]],d:3000,
+  ai:[[1000,s=>{s.q(".cw:nth-child(2) .cov").classList.add("picked");s.q(".cw:nth-child(2)").classList.add("sel")}]],dAi:2400},
+ {say:"等你授权：确认平台和时间，它只会设成定时发布",aiSay:"AI 代审：平台和时间都核对无误，授权定时",h:`<div class="pubc"><h4>第 1 条 · 第一句就问错了</h4>${PLATS.map(([p,t])=>`<div class="prow"><span class="bx"></span><span>${p}</span><span class="tm">${t}</span></div>`).join("")}<div class="nt">另外 2 条自动排在后两天 · 只定时，绝不立即发</div><div class="go">授权定时发布</div></div>`,
+  a:[[1300,s=>s.point(".pubc .go")],[2000,s=>s.tap(".pubc .go","tapped")]],d:3000,
+  ai:[[1200,s=>s.q(".pubc .go").classList.add("tapped")]],dAi:2300},
+ {say:"通过 ChatCut 逐条定时提交，回到发布排期核对结果",h:`<div class="sched">${PLATS.map(([p,t])=>`<div class="srow"><span>${p}</span><span class="stt">设置中…</span></div>`).join("")}<div class="nt">登录和扫码由你自己来，它不碰账号密码</div></div>`,
+  a:PLATS.map(([p,t],i)=>[700+i*550,s=>{const r=s.qa(".srow")[i];r.classList.add("ok");r.querySelector(".stt").textContent=`已定时 ✓ ${t}`}]),d:7600,cap:{t:3300,h:CAP_AUTO,hAi:CAP_AUTO_AI}},
+ {say:"在「作品数据」里看发布后 24 小时、72 小时和 7 天的表现",h:`<div class="dat one"><div class="chart">3 条视频的播放量（示例数据）<div class="cb2"><div class="grp"><i style="--h:30%"></i><i style="--h:62%"></i><i style="--h:92%"></i></div><div class="grp"><i style="--h:14%"></i><i style="--h:22%"></i><i style="--h:28%"></i></div><div class="grp"><i style="--h:24%"></i><i style="--h:48%"></i><i style="--h:70%"></i></div></div><div class="lb"><span>第 1 条</span><span>第 2 条</span><span>第 3 条</span></div><div class="lg"><span><i style="background:#5a4a1c"></i>24 小时</span><span><i style="background:#a07a24"></i>72 小时</span><span><i style="background:var(--gold)"></i>7 天</span></div></div></div></div>`,cap:{t:1600,h:CAP_DATA},a:[[3800,s=>s.point(".capc .yes")],[4500,s=>{s.tap(".capc .yes","tapped");s.c(".capc").classList.add("ok")}]],d:8200}
+];
+const rail=document.getElementById("rail"),stage=document.getElementById("stage"),scr=document.getElementById("screen"),sayEl=document.getElementById("say"),sayt=document.getElementById("sayt"),simcur=document.getElementById("simcur"),prog=document.getElementById("sprog"),pp=document.getElementById("pp"),tg=document.getElementById("tg");
+rail.innerHTML=RAIL.map(([e,n,w],i)=>`<button type="button" class="rc ${w}" data-i="${i}"><span class="e" aria-hidden="true">${e}</span><span class="n">${n}</span><span class="w">${w==="me"?"你拍板":"AI"}</span></button>`).join("");
+const rcs=[...rail.children];
+let idx=0,playing=false,userPaused=false,aiOn=false,timers=[];
+const T=(f,ms)=>timers.push(setTimeout(f,ms));
+const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
+const capw=document.getElementById("capw");
+const S={q:sel=>scr.querySelector(sel),qa:sel=>[...scr.querySelectorAll(sel)],c:sel=>capw.querySelector(sel),point:sel=>pointAt(stage,simcur,stage.querySelector(sel)),tap:(sel,cls)=>{const t=stage.querySelector(sel);t&&t.classList.add(cls);tapCur(simcur)}};
+function show(i){
+  clearT();idx=i;const s=SIM[i],me=RAIL[i][2]==="me",byAI=me&&aiOn;
+  rcs.forEach((r,k)=>{r.classList.toggle("done",k<i);r.classList.toggle("cur",k===i);r.setAttribute("aria-pressed",k===i);r.classList.toggle("aion",aiOn)});
+  const r=rcs[i];rail.scrollTo({left:r.offsetLeft-rail.clientWidth/2+r.clientWidth/2,behavior:reduceMo?"instant":"smooth"});
+  stage.classList.toggle("aimode",byAI);
+  sayEl.classList.toggle("me",me&&!byAI);
+  sayEl.querySelector(".who").textContent=me?(byAI?"AI 代审":"等你"):"AI";
+  sayt.textContent=byAI?s.aiSay:s.say;
+  scr.innerHTML=s.h;homeCur(stage,simcur);
+  capw.innerHTML="";stage.classList.remove("withcap");
+  const capH=s.cap&&((aiOn&&s.cap.hAi)||s.cap.h);
+  const openCap=()=>{capw.innerHTML=capH;stage.classList.add("withcap");simcur.classList.remove("show")};
+  if(capH&&!playing)openCap();
+  prog.style.width=((i+1)/SIM.length*100)+"%";
+  if(!playing)return;
+  if(capH)T(openCap,(byAI&&s.cap.tAi)||s.cap.t);
+  (byAI?s.ai:s.a||[]).forEach(([t,f])=>T(()=>f(S),t));
+  T(()=>{if(i+1<SIM.length)show(i+1);else T(()=>show(0),2600)},byAI?s.dAi:s.d);
+}
+function setPlay(p){playing=p;pp.textContent=p?"⏸ 暂停":"▶ 继续";if(p)show(idx);else{clearT();simcur.classList.remove("show")}}
+pp.addEventListener("click",()=>{userPaused=playing;setPlay(!playing)});
+document.getElementById("rp").addEventListener("click",()=>{userPaused=false;idx=0;setPlay(true)});
+rcs.forEach(r=>r.addEventListener("click",()=>{idx=+r.dataset.i;if(reduceMo||userPaused){setPlay(false);show(idx)}else setPlay(true)}));
+function flip(){aiOn=!aiOn;tg.classList.toggle("on",aiOn);tg.setAttribute("aria-checked",aiOn);rcs.forEach(r=>{if(r.classList.contains("me")){r.classList.toggle("aion",aiOn);r.querySelector(".w").textContent=aiOn?"AI 代审":"你拍板"}});show(idx)}
+tg.addEventListener("click",flip);tg.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}});
+if(reduceMo){show(0);setPlay(false)}else{
+  show(0);
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!playing&&!userPaused)setPlay(true);else if(!e.isIntersecting&&playing)setPlay(false)}),{threshold:.3}).observe(document.getElementById("sim"));
+}
+
+/* 进场动画 */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

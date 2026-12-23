@@ -1,0 +1,34 @@
+{
+  "title": "剪刻剪辑",
+  "slug": "jianke",
+  "description": "把课程、直播和访谈剪成竖屏短片。选片、成片、封面和文案都能单独选风格，挑片、看片、选封面和确认发布由你把关。",
+  "category": "AI 工作流",
+  "status": "in_progress",
+  "cover": "/assets/uploads/vibe/jianke.png",
+  "gallery": [],
+  "features": [
+    "长录像转写与选片",
+    "单片风格设置",
+    "多平台定时发布与复盘"
+  ],
+  "aiTools": [
+    "Codex",
+    "ChatCut"
+  ],
+  "techStack": [
+    "Python",
+    "SQLite",
+    "FFmpeg",
+    "JavaScript"
+  ],
+  "tags": [
+    "视频剪辑",
+    "内容生产"
+  ],
+  "featured": true,
+  "sortOrder": 2,
+  "updatedDate": "2026-12-23",
+  "draft": false,
+  "presentation": "jianke-demo",
+  "body": "从长录像中挑选主题完整的片段，为每条短片设置风格，审核成片、封面和发布计划。作品页提供交互演示。"
+}

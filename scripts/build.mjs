@@ -84,7 +84,7 @@ export async function build({base=ROOT,out=path.join(base,'dist')}={}){
  for(const old of previous){if(typeof old==='string'&&!pages.has(old)&&/^(?:(thoughts|vibe-coding)\/[a-z0-9-]+\/index\.html|reference\/postpilot\/index\.html)$/.test(old))await fs.unlink(path.join(out,old)).catch(()=>{});}
  // Publish licensed standalone demos only when their portfolio entry is public.
  const licensedDemoRoutes=[];
- for(const demo of [{slug:'video-workflow',folder:'baida-clip',route:'vibe-coding/video-workflow',presentation:'baida-demo'},{slug:'reference-hxy-postpilot',folder:'hxy/postpilot',route:'reference/postpilot'}]){
+ for(const demo of [{slug:'jianke',folder:'jianke',route:'vibe-coding/jianke',presentation:'jianke-demo'},{slug:'video-workflow',folder:'baida-clip',route:'vibe-coding/video-workflow',presentation:'baida-demo'},{slug:'reference-hxy-postpilot',folder:'hxy/postpilot',route:'reference/postpilot'}]){
   const entry=vibes.find(d=>d.slug===demo.slug);if(!entry||(demo.presentation&&entry.presentation!==demo.presentation))continue;
   const source=path.join(ROOT,'previews',demo.folder);pages.set(demo.route+'/index.html',await fs.readFile(path.join(source,'index.html'),'utf8'));
   await fs.mkdir(path.join(out,demo.route),{recursive:true});await fs.copyFile(path.join(source,'LICENSE.txt'),path.join(out,demo.route,'LICENSE.txt'));
